@@ -28,6 +28,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      font-weight: 600;
     }
     main {
       max-width: 1040px;
@@ -68,13 +89,18 @@
     }
     @media (max-width: 768px) {
       .grid-item { grid-template-columns: 1fr; gap: 0.75rem; }
+      .nav-links { gap: 1rem; }
     }
   </style>
 </head>
 <body>
   <header>
-    <strong>JEEWON CHANG / UX RESEARCH</strong>
-    <span class="meta">PORTFOLIO</span>
+    <a class="brand" href="index.html">JEEWON CHANG / UX RESEARCH</a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a class="active" href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="resume.html">RESUME</a>
+    </nav>
   </header>
 
   <main>
@@ -96,3 +122,4 @@
   </main>
 </body>
 </html>
+
