@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeewon Chang — UX Research &amp; Human Factors</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --line: #e5e5e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Pretendard", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      padding: 1rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 3.5rem 6%;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      max-width: 22ch;
+    }
+    .intro {
+      color: var(--muted);
+      max-width: 62ch;
+      margin-bottom: 3rem;
+    }
+    .grid-item {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 2rem;
+      border-top: 1px solid var(--line);
+      padding: 2.25rem 0;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.35rem;
+    }
+    @media (max-width: 768px) {
+      .grid-item { grid-template-columns: 1fr; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>JEEWON CHANG / UX RESEARCH</strong>
+    <span class="meta">PORTFOLIO</span>
+  </header>
+
+  <main>
+    <div class="eyebrow">HUMAN FACTORS &amp; UX RESEARCH</div>
+    <h1>Evaluating complex systems and designing clearer human-centered experiences.</h1>
+    <p class="intro">
+      Case studies, usability evaluations, and research workflows across mobile interfaces, human-AI interaction, and mobility systems.
+    </p>
+
+    <section class="grid-item">
+      <div class="meta">01 / CASE STUDY</div>
+      <div>
+        <h2>Featured Research Project</h2>
+        <p class="intro" style="margin-bottom: 0;">
+          Add your problem statement, methodology, usability metrics, and redesign validation here.
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
