@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duolingo Redesign Research</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #161615;
+      --muted: #666560;
+      --accent: #161615;
+      --accent-soft: #f2f3f5;
+      --ok-bg: #eef7f0;
+      --ok-text: #1f6b37;
+      --err-bg: #fdf0f0;
+      --err-text: #9e2323;
+      --line: #e5e7eb;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .topbar-site {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-site a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .topbar-site .muted-link {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .app-container {
+      max-width: 1020px;
+      margin: 24px auto;
+      padding: 0 18px 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .app-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    body.no-anim .btn,
+    body.no-anim .option-card,
+    body.no-anim .progress-fill {
+      transition: none !important;
+    }
+
+    .btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .choice-btn {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      background: #fafafa;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--accent-soft);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .quick-settings {
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      background: #fafafa;
+      font-size: 13px;
+    }
+
+    .quick-settings label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .option-list {
+      display: grid;
+      gap: 9px;
+      margin: 12px 0;
+    }
+
+    .option-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #ffffff;
+      color: var(--text);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .option-card:hover {
+      border-color: var(--accent);
+    }
+
+    .feedback-box {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .feedback-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .feedback-err {
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .survey-row {
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .survey-row input,
+    .survey-row select {
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .log-box {
+      margin-top: 12px;
+      background: #141517;
+      color: #e5e7eb;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 12px;
+      border-radius: 10px;
+      height: 220px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-site">
+    <a href="index.html">← Back to Portfolio</a>
+    <div style="display:flex; gap:16px;">
+      <a class="muted-link" href="about.html">About</a>
+      <a class="muted-link" href="resume.html">Resume</a>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Left: Interactive Prototype -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <strong>Duolingo Redesign Research</strong>
+          <span class="badge">Prototype</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" id="restartOnboardingBtn">Onboarding</button>
+          <button class="btn btn-sm" id="resetAllBtn">Reset</button>
+        </div>
+      </div>
+
+      <!-- 3. Onboarding & Sign-up Simplification -->
+      <div id="onboardingView">
+        <div class="step-label" id="onboardingStepLabel">Step 1 / 3: Language Selection</div>
+        <h2 id="onboardingTitle" style="margin:4px 0 6px; font-size:22px;">Which language do you want to learn?</h2>
+        <p class="muted" id="onboardingDesc">
+          Start with essential setup and jump straight into learning. Optional details can be added later.
+        </p>
+
+        <div id="step1Content" class="choice-grid">
+          <button class="choice-btn selected" data-lang="Spanish">Spanish</button>
+          <button class="choice-btn" data-lang="Japanese">Japanese</button>
+          <button class="choice-btn" data-lang="Korean">Korean</button>
+          <button class="choice-btn" data-lang="French">French</button>
+        </div>
+
+        <div id="step2Content" class="choice-grid hidden">
+          <button class="choice-btn selected" data-level="Beginner">Beginner</button>
+          <button class="choice-btn" data-level="Basic">Basic</button>
+          <button class="choice-btn" data-level="Intermediate">Intermediate</button>
+          <button class="choice-btn" data-level="Placement">Placement Check</button>
+        </div>
+
+        <div id="step3Content" class="hidden">
+          <p class="muted">Save your progress with an email or skip to begin as a guest learner.</p>
+          <div class="survey-row">
+            <input id="userEmailInput" type="email" placeholder="Email (optional)" />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap:8px;">
+          <button class="btn" id="skipStepBtn">Skip Step</button>
+          <button class="btn btn-primary" id="nextStepBtn">Next</button>
+        </div>
+      </div>
+
+      <!-- 1 & 2. Main App View -->
+      <div id="mainAppView" class="hidden">
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-val" id="statStreak">1d</div>
+            <div class="stat-lbl">Streak</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statXp">0 XP</div>
+            <div class="stat-lbl">XP</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statWords">0</div>
+            <div class="stat-lbl">Words</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statLessons">0</div>
+            <div class="stat-lbl">Lessons</div>
+          </div>
+        </div>
+
+        <!-- 1. Navigation & Information Architecture (4 Sections) -->
+        <nav class="nav-tabs" aria-label="Main Navigation">
+          <button class="nav-tab active" data-tab="home">Home</button>
+          <button class="nav-tab" data-tab="review">Review</button>
+          <button class="nav-tab" data-tab="progress">Progress</button>
+          <button class="nav-tab" data-tab="profile">Profile</button>
+        </nav>
+
+        <!-- Home & Lesson Flow -->
+        <div id="tab-home">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong><span id="activeLangLabel">Spanish</span></strong>
+              <span class="muted">· <span id="activeLevelLabel">Beginner</span></span>
+            </div>
+            <button class="btn btn-sm" id="toggleSettingsBtn">Lesson Controls</button>
+          </div>
+
+          <!-- 2. Lesson Flow & Animation Control -->
+          <div class="quick-settings hidden" id="quickSettingsBox">
+            <strong>Lesson Flow &amp; Animation Controls</strong>
+            <label>
+              <span>Enable Animations</span>
+              <input type="checkbox" id="optAnimations" checked />
+            </label>
+            <label>
+              <span>Enable Sound Feedback</span>
+              <input type="checkbox" id="optSound" checked />
+            </label>
+            <label>
+              <span>Auto-advance After Correct Answer</span>
+              <input type="checkbox" id="optAutoAdvance" checked />
+            </label>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="lessonProgressFill"></div>
+          </div>
+
+          <div id="questionArea">
+            <div class="muted" id="questionCounter">Question 1 / 3</div>
+            <h3 id="questionPrompt" style="margin:6px 0 10px; font-size:18px;"></h3>
+            <div class="option-list" id="optionList"></div>
+            <div id="feedbackArea" class="feedback-box hidden"></div>
+            <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+              <button class="btn btn-primary hidden" id="manualNextBtn">Next Question</button>
+            </div>
+          </div>
+
+          <div id="lessonCompleteArea" class="hidden" style="text-align:center; padding:18px 0;">
+            <h3 style="margin:0 0 6px;">Lesson Complete</h3>
+            <p class="muted" id="lessonSummaryText"></p>
+            <button class="btn btn-primary" id="retryLessonBtn">Start Another Lesson</button>
+          </div>
+        </div>
+
+        <!-- Review -->
+        <div id="tab-review" class="hidden">
+          <h3 style="margin:0 0 6px;">Review</h3>
+          <p class="muted">Practice separated by skill area.</p>
+          <div class="choice-grid">
+            <button class="choice-btn" onclick="recordEvent('review_select', { skill: 'Vocabulary' }); alert('Vocabulary review loaded.');">
+              Vocabulary<br /><span class="muted">Word meaning</span>
+            </button>
+            <button class="choice-btn" onclick="recordEvent('review_select', { skill: 'Listening' }); alert('Listening review loaded.');">
+              Listening<br /><span class="muted">Audio practice</span>
+            </button>
+            <button class="choice-btn" onclick="recordEvent('review_select', { skill: 'Speaking' }); alert('Speaking review loaded.');">
+              Speaking<br /><span class="muted">Guided speech</span>
+            </button>
+            <button class="choice-btn" onclick="recordEvent('review_select', { skill: 'Mistakes' }); alert('Mistakes review loaded.');">
+              Mistakes<br /><span class="muted">Missed items</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div id="tab-progress" class="hidden">
+          <h3 style="margin:0 0 6px;">Progress</h3>
+          <p class="muted">Summary of learning activity and milestones.</p>
+          <ul style="padding-left:18px; margin:12px 0; font-size:14px;">
+            <li>Language: <strong id="progLang">Spanish</strong></li>
+            <li>Level: <strong id="progLevel">Beginner</strong></li>
+            <li>Words Learned: <strong id="progWords">0</strong></li>
+            <li>Completed Lessons: <strong id="progLessons">0</strong></li>
+            <li>Streak: <strong id="progStreak">1d</strong></li>
+            <li>XP: <strong id="progXp">0 XP</strong></li>
+          </ul>
+        </div>
+
+        <!-- Profile -->
+        <div id="tab-profile" class="hidden">
+          <h3 style="margin:0 0 6px;">Profile</h3>
+          <p class="muted">Account and course configuration.</p>
+          <p style="font-size:14px;">Learner: <strong id="profileUserLabel">Guest Learner</strong></p>
+          <button class="btn" id="openOnboardingFromProfileBtn">Update Language / Level</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Research Telemetry & Rating Log -->
+    <aside class="panel">
+      <h3 style="margin:0 0 6px;">Research Log &amp; Ratings</h3>
+      <p class="muted">Record participant ID, interaction events, and Likert ratings (1–5).</p>
+
+      <div class="survey-row">
+        <label for="participantId"><strong>Participant ID</strong></label>
+        <input id="participantId" type="text" value="P01" />
+      </div>
+
+      <div class="survey-row">
+        <label for="likertNav">1. Navigation &amp; IA clarity (1–5)</label>
+        <select id="likertNav">
+          <option value="">Select</option>
+          <option value="1">1 - Strongly Disagree</option>
+          <option value="2">2 - Disagree</option>
+          <option value="3">3 - Neutral</option>
+          <option value="4">4 - Agree</option>
+          <option value="5">5 - Strongly Agree</option>
+        </select>
+      </div>
+
+      <div class="survey-row">
+        <label for="likertLesson">2. Lesson flow &amp; control ease (1–5)</label>
+        <select id="likertLesson">
+          <option value="">Select</option>
+          <option value="1">1 - Strongly Disagree</option>
+          <option value="2">2 - Disagree</option>
+          <option value="3">3 - Neutral</option>
+          <option value="4">4 - Agree</option>
+          <option value="5">5 - Strongly Agree</option>
+        </select>
+      </div>
+
+      <div class="survey-row">
+        <label for="likertOnboarding">3. Onboarding simplicity (1–5)</label>
+        <select id="likertOnboarding">
+          <option value="">Select</option>
+          <option value="1">1 - Strongly Disagree</option>
+          <option value="2">2 - Disagree</option>
+          <option value="3">3 - Neutral</option>
+          <option value="4">4 - Agree</option>
+          <option value="5">5 - Strongly Agree</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="btn btn-primary btn-sm" id="saveSurveyBtn">Save Ratings</button>
+        <button class="btn btn-sm" id="exportJsonBtn">Export JSON</button>
+        <button class="btn btn-sm" id="clearLogBtn">Clear</button>
+      </div>
+
+      <div class="log-box" id="eventLogBox"></div>
+    </aside>
+  </div>
+
+  <script>
+    const PROJECT_NAME = "Duolingo Redesign Research";
+
+    const state = {
+      project: PROJECT_NAME,
+      onboardingStep: 1,
+      language: "Spanish",
+      level: "Beginner",
+      email: "",
+      streak: 1,
+      xp: 0,
+      wordsLearned: 0,
+      lessonsCompleted: 0,
+      qIndex: 0,
+      correctCount: 0,
+      autoAdvance: true,
+      animations: true,
+      sound: true,
+      startTime: Date.now(),
+      events: [],
+      surveys: []
+    };
+
+    const questions = [
+      {
+        prompt: "What does 'Gracias' mean in English?",
+        options: ["Hello", "Thank you", "Sorry", "Goodbye"],
+        answerIndex: 1,
+        explanation: "'Gracias' means 'Thank you' in Spanish."
+      },
+      {
+        prompt: "Which word means 'water'?",
+        options: ["Agua", "Pan", "Libro", "Escuela"],
+        answerIndex: 0,
+        explanation: "'Agua' translates to 'water'."
+      },
+      {
+        prompt: "Complete the phrase: '___ amigos' (My friends)",
+        options: ["Mi", "Mis", "Tu", "Su"],
+        answerIndex: 1,
+        explanation: "Use plural possessive 'Mis' before plural 'amigos'."
+      }
+    ];
+
+    function recordEvent(type, payload = {}) {
+      const entry = {
+        timestamp: new Date().toISOString(),
+        elapsedSec: Number(((Date.now() - state.startTime) / 1000).toFixed(2)),
+        project: PROJECT_NAME,
+        participantId: document.getElementById("participantId").value || "UNKNOWN",
+        eventType: type,
+        ...payload
+      };
+      state.events.push(entry);
+      const box = document.getElementById("eventLogBox");
+      box.textContent += JSON.stringify(entry) + "\n";
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function playBeep(ok = true) {
+      if (!state.sound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = ok ? 660 : 240;
+        gain.gain.value = 0.06;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 120);
+      } catch (_) {}
+    }
+
+    function updateStatsUI() {
+      document.getElementById("statStreak").textContent = `${state.streak}d`;
+      document.getElementById("statXp").textContent = `${state.xp} XP`;
+      document.getElementById("statWords").textContent = state.wordsLearned;
+      document.getElementById("statLessons").textContent = state.lessonsCompleted;
+
+      document.getElementById("activeLangLabel").textContent = state.language;
+      document.getElementById("activeLevelLabel").textContent = state.level;
+      document.getElementById("progLang").textContent = state.language;
+      document.getElementById("progLevel").textContent = state.level;
+      document.getElementById("progWords").textContent = state.wordsLearned;
+      document.getElementById("progLessons").textContent = state.lessonsCompleted;
+      document.getElementById("progStreak").textContent = `${state.streak}d`;
+      document.getElementById("progXp").textContent = `${state.xp} XP`;
+      document.getElementById("profileUserLabel").textContent = state.email || "Guest Learner";
+    }
+
+    function renderOnboardingStep() {
+      document.getElementById("onboardingView").classList.remove("hidden");
+      document.getElementById("mainAppView").classList.add("hidden");
+
+      document.getElementById("step1Content").classList.toggle("hidden", state.onboardingStep !== 1);
+      document.getElementById("step2Content").classList.toggle("hidden", state.onboardingStep !== 2);
+      document.getElementById("step3Content").classList.toggle("hidden", state.onboardingStep !== 3);
+
+      const label = document.getElementById("onboardingStepLabel");
+      const title = document.getElementById("onboardingTitle");
+      const nextBtn = document.getElementById("nextStepBtn");
+
+      if (state.onboardingStep === 1) {
+        label.textContent = "Step 1 / 3: Language Selection";
+        title.textContent = "Which language do you want to learn?";
+        nextBtn.textContent = "Next";
+      } else if (state.onboardingStep === 2) {
+        label.textContent = "Step 2 / 3: Proficiency Level";
+        title.textContent = "Select your starting level";
+        nextBtn.textContent = "Next";
+      } else {
+        label.textContent = "Step 3 / 3: Account (Optional)";
+        title.textContent = "Save your learning progress";
+        nextBtn.textContent = "Start Lesson";
+      }
+    }
+
+    function finishOnboarding(skipped = false) {
+      state.email = document.getElementById("userEmailInput").value.trim();
+      recordEvent("onboarding_complete", {
+        skippedLastStep: skipped,
+        language: state.language,
+        level: state.level,
+        hasEmail: Boolean(state.email)
+      });
+      document.getElementById("onboardingView").classList.add("hidden");
+      document.getElementById("mainAppView").classList.remove("hidden");
+      updateStatsUI();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const qArea = document.getElementById("questionArea");
+      const doneArea = document.getElementById("lessonCompleteArea");
+      const fb = document.getElementById("feedbackArea");
+      const nextBtn = document.getElementById("manualNextBtn");
+
+      fb.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+
+      if (state.qIndex >= questions.length) {
+        qArea.classList.add("hidden");
+        doneArea.classList.remove("hidden");
+        document.getElementById("lessonProgressFill").style.width = "100%";
+        state.lessonsCompleted += 1;
+        updateStatsUI();
+        document.getElementById("lessonSummaryText").textContent =
+          `Score: ${state.correctCount} / ${questions.length} · Earned: ${state.xp} XP`;
+        recordEvent("lesson_completed", {
+          correctCount: state.correctCount,
+          totalQuestions: questions.length,
+          xp: state.xp
+        });
+        return;
+      }
+
+      qArea.classList.remove("hidden");
+      doneArea.classList.add("hidden");
+
+      const q = questions[state.qIndex];
+      document.getElementById("lessonProgressFill").style.width = `${(state.qIndex / questions.length) * 100}%`;
+      document.getElementById("questionCounter").textContent = `Question ${state.qIndex + 1} / ${questions.length}`;
+      document.getElementById("questionPrompt").textContent = q.prompt;
+
+      const list = document.getElementById("optionList");
+      list.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-card";
+        btn.textContent = opt;
+        btn.onclick = () => handleAnswer(idx);
+        list.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      const q = questions[state.qIndex];
+      const isCorrect = selectedIdx === q.answerIndex;
+      const fb = document.getElementById("feedbackArea");
+      const nextBtn = document.getElementById("manualNextBtn");
+
+      document.querySelectorAll(".option-card").forEach(b => (b.disabled = true));
+      fb.classList.remove("hidden", "feedback-ok", "feedback-err");
+
+      if (isCorrect) {
+        state.correctCount += 1;
+        state.xp += 10;
+        state.wordsLearned += 1;
+        playBeep(true);
+        fb.classList.add("feedback-ok");
+        fb.textContent = `Correct (+10 XP). ${q.explanation}`;
+        recordEvent("answer_submitted", { qIndex: state.qIndex, isCorrect: true, autoAdvance: state.autoAdvance });
+        updateStatsUI();
+
+        if (state.autoAdvance) {
+          setTimeout(() => {
+            state.qIndex += 1;
+            renderQuestion();
+          }, state.animations ? 700 : 150);
+        } else {
+          nextBtn.classList.remove("hidden");
+        }
+      } else {
+        playBeep(false);
+        fb.classList.add("feedback-err");
+        fb.textContent = `Incorrect. Answer: "${q.options[q.answerIndex]}" — ${q.explanation}`;
+        recordEvent("answer_submitted", { qIndex: state.qIndex, isCorrect: false, autoAdvance: false });
+        nextBtn.classList.remove("hidden");
+      }
+    }
+
+    document.querySelectorAll("#step1Content .choice-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#step1Content .choice-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.language = btn.dataset.lang;
+        recordEvent("onboarding_select_language", { language: state.language });
+      };
+    });
+
+    document.querySelectorAll("#step2Content .choice-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#step2Content .choice-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.level = btn.dataset.level;
+        recordEvent("onboarding_select_level", { level: state.level });
+      };
+    });
+
+    document.getElementById("nextStepBtn").onclick = () => {
+      if (state.onboardingStep < 3) {
+        state.onboardingStep += 1;
+        renderOnboardingStep();
+      } else {
+        finishOnboarding(false);
+      }
+    };
+
+    document.getElementById("skipStepBtn").onclick = () => {
+      recordEvent("onboarding_skip_step", { step: state.onboardingStep });
+      if (state.onboardingStep < 3) {
+        state.onboardingStep += 1;
+        renderOnboardingStep();
+      } else {
+        finishOnboarding(true);
+      }
+    };
+
+    document.getElementById("manualNextBtn").onclick = () => {
+      state.qIndex += 1;
+      renderQuestion();
+    };
+
+    document.getElementById("retryLessonBtn").onclick = () => {
+      state.qIndex = 0;
+      state.correctCount = 0;
+      recordEvent("lesson_restarted");
+      renderQuestion();
+    };
+
+    document.querySelectorAll(".nav-tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const target = tab.dataset.tab;
+        ["home", "review", "progress", "profile"].forEach(name => {
+          document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== target);
+        });
+        recordEvent("nav_tab_changed", { tab: target });
+      };
+    });
+
+    document.getElementById("toggleSettingsBtn").onclick = () => {
+      const box = document.getElementById("quickSettingsBox");
+      const willOpen = box.classList.contains("hidden");
+      box.classList.toggle("hidden");
+      recordEvent("quick_settings_toggled", { open: willOpen });
+    };
+
+    document.getElementById("optAnimations").onchange = (e) => {
+      state.animations = e.target.checked;
+      document.body.classList.toggle("no-anim", !state.animations);
+      recordEvent("setting_changed", { setting: "animations", value: state.animations });
+    };
+
+    document.getElementById("optSound").onchange = (e) => {
+      state.sound = e.target.checked;
+      recordEvent("setting_changed", { setting: "sound", value: state.sound });
+    };
+
+    document.getElementById("optAutoAdvance").onchange = (e) => {
+      state.autoAdvance = e.target.checked;
+      recordEvent("setting_changed", { setting: "autoAdvance", value: state.autoAdvance });
+    };
+
+    document.getElementById("restartOnboardingBtn").onclick = () => {
+      state.onboardingStep = 1;
+      recordEvent("onboarding_restarted");
+      renderOnboardingStep();
+    };
+
+    document.getElementById("openOnboardingFromProfileBtn").onclick = () => {
+      state.onboardingStep = 1;
+      recordEvent("onboarding_from_profile");
+      renderOnboardingStep();
+    };
+
+    document.getElementById("resetAllBtn").onclick = () => {
+      state.xp = 0;
+      state.wordsLearned = 0;
+      state.lessonsCompleted = 0;
+      state.qIndex = 0;
+      state.correctCount = 0;
+      state.startTime = Date.now();
+      recordEvent("prototype_reset");
+      updateStatsUI();
+      renderQuestion();
+    };
+
+    document.getElementById("saveSurveyBtn").onclick = () => {
+      const nav = document.getElementById("likertNav").value;
+      const lesson = document.getElementById("likertLesson").value;
+      const onboarding = document.getElementById("likertOnboarding").value;
+      if (!nav || !lesson || !onboarding) {
+        alert("Please select a rating for all three items.");
+        return;
+      }
+      const record = {
+        project: PROJECT_NAME,
+        participantId: document.getElementById("participantId").value || "UNKNOWN",
+        submittedAt: new Date().toISOString(),
+        navScore: Number(nav),
+        lessonScore: Number(lesson),
+        onboardingScore: Number(onboarding)
+      };
+      state.surveys.push(record);
+      recordEvent("survey_submitted", record);
+      alert("Ratings saved to log.");
+    };
+
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const blob = new Blob(
+        [JSON.stringify({ project: PROJECT_NAME, events: state.events, surveys: state.surveys }, null, 2)],
+        { type: "application/json" }
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `duolingo_redesign_research_${document.getElementById("participantId").value || "data"}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById("clearLogBtn").onclick = () => {
+      state.events = [];
+      state.surveys = [];
+      document.getElementById("eventLogBox").textContent = "";
+    };
+
+    renderOnboardingStep();
+    recordEvent("session_started");
+  </script>
+</body>
+</html>
