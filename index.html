@@ -11,14 +11,12 @@
     :root {
       --bg: #ffffff;
       --surface: #ffffff;
-      --surface-soft: #fcf7f8;
-      --text: #141413;
-      --muted: #5c5b57;
+      --surface-hover: #fcf7f8;
+      --text: #161615;
+      --muted: #666560;
       --burgundy: #560015;
-      --burgundy-hover: #3b000e;
-      --burgundy-soft: rgba(86, 0, 21, 0.06);
-      --burgundy-border: rgba(86, 0, 21, 0.22);
-      --line: #e6e4e0;
+      --burgundy-hover: #3d000f;
+      --line: #eae8e3;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -27,17 +25,16 @@
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
     header {
       position: sticky;
       top: 0;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-      padding: 1.1rem 6%;
+      padding: 1.35rem 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -49,29 +46,32 @@
       color: var(--text);
       font-size: 0.88rem;
       letter-spacing: 0.04em;
+      transition: color 0.15s ease;
+    }
+    .brand:hover {
+      color: var(--burgundy);
     }
     .nav-links {
       display: flex;
-      gap: 1.75rem;
+      gap: 1.85rem;
     }
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      letter-spacing: 0.05em;
       transition: color 0.15s ease;
     }
     .nav-links a:hover,
     .nav-links a.active {
       color: var(--burgundy);
-      font-weight: 700;
+      font-weight: 600;
     }
 
     main {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 4.5rem 6% 5.5rem;
+      padding: 4.5rem 6% 6rem;
     }
 
     .hero {
@@ -79,30 +79,27 @@
       grid-template-columns: 1.45fr 1fr;
       gap: 4rem;
       align-items: center;
-      padding-bottom: 4rem;
+      padding-bottom: 4.5rem;
     }
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: var(--burgundy-soft);
-      border: 1px solid var(--burgundy-border);
-      color: var(--burgundy);
+      gap: 0.45rem;
+      background: #f7f6f3;
+      color: var(--muted);
       font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.4rem 0.9rem;
+      font-weight: 500;
+      padding: 0.38rem 0.85rem;
       border-radius: 999px;
       margin-bottom: 1.35rem;
-      letter-spacing: 0.02em;
+      transition: color 0.15s ease, background 0.15s ease;
     }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--burgundy);
+    .status-pill:hover {
+      background: var(--surface-hover);
+      color: var(--burgundy);
     }
     h1 {
-      font-size: clamp(2.4rem, 4.2vw, 3.25rem);
+      font-size: clamp(2.4rem, 4.2vw, 3.2rem);
       font-weight: 700;
       line-height: 1.12;
       margin: 0 0 0.7rem;
@@ -112,7 +109,7 @@
     .role-subtitle {
       font-size: 1rem;
       font-weight: 600;
-      color: var(--burgundy);
+      color: var(--muted);
       margin: 0 0 1.35rem;
     }
     .bio {
@@ -131,19 +128,19 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: var(--burgundy);
+      background: var(--text);
       color: #ffffff;
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 600;
       padding: 0.78rem 1.3rem;
       border-radius: 8px;
-      border: 1px solid var(--burgundy);
-      transition: transform 0.15s ease, background 0.15s ease;
+      border: 1px solid var(--text);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
     .btn-primary:hover {
-      background: var(--burgundy-hover);
-      border-color: var(--burgundy-hover);
+      background: var(--burgundy);
+      border-color: var(--burgundy);
       transform: translateY(-1px);
     }
     .btn-secondary {
@@ -158,11 +155,12 @@
       font-weight: 600;
       padding: 0.78rem 1.2rem;
       border-radius: 8px;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
     .btn-secondary:hover {
       border-color: var(--burgundy);
       color: var(--burgundy);
+      background: var(--surface-hover);
     }
 
     .profile-card {
@@ -170,7 +168,10 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 1.25rem;
-      box-shadow: 0 12px 28px rgba(20, 20, 19, 0.04);
+      transition: border-color 0.2s ease;
+    }
+    .profile-card:hover {
+      border-color: var(--burgundy);
     }
     .profile-photo {
       width: 100%;
@@ -197,6 +198,7 @@
       font-weight: 600;
       border-bottom: 1px solid var(--line);
       width: fit-content;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
     .meta-grid a:hover {
       border-bottom-color: var(--burgundy);
@@ -207,22 +209,31 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.25rem;
-      margin-bottom: 4.5rem;
+      margin-bottom: 5rem;
     }
     .impact-box {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 1.5rem 1.75rem;
+      padding: 1.55rem 1.75rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .impact-box:hover {
+      border-color: var(--burgundy);
+      background: var(--surface-hover);
     }
     .impact-num {
       font-size: 1.9rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.15;
-      color: var(--burgundy);
+      color: var(--text);
       display: block;
       margin-bottom: 0.35rem;
+      transition: color 0.15s ease;
+    }
+    .impact-box:hover .impact-num {
+      color: var(--burgundy);
     }
     .impact-desc {
       font-size: 0.86rem;
@@ -231,24 +242,21 @@
     }
 
     .section-block {
-      margin-bottom: 4.75rem;
+      margin-bottom: 5rem;
       scroll-margin-top: 84px;
     }
     .section-block:last-child {
       margin-bottom: 0;
     }
     .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
       margin-bottom: 1.75rem;
     }
     .section-eyebrow {
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--burgundy);
+      color: var(--muted);
       margin-bottom: 0.35rem;
     }
     .section-head h2 {
@@ -257,6 +265,7 @@
       letter-spacing: -0.02em;
       margin: 0;
       line-height: 1.2;
+      color: var(--text);
     }
 
     .timeline-list {
@@ -278,9 +287,13 @@
     }
     .timeline-period {
       font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--burgundy);
+      font-weight: 600;
+      color: var(--muted);
       font-variant-numeric: tabular-nums;
+      transition: color 0.15s ease;
+    }
+    .timeline-item:hover .timeline-period {
+      color: var(--burgundy);
     }
     .timeline-role {
       font-size: 0.96rem;
@@ -291,7 +304,7 @@
       color: var(--text);
       font-weight: 700;
       text-decoration: none;
-      border-bottom: 1px solid var(--burgundy-border);
+      border-bottom: 1px solid var(--line);
       transition: color 0.15s ease, border-color 0.15s ease;
     }
     .timeline-role a:hover {
@@ -314,20 +327,24 @@
       padding: 1.75rem 2.15rem;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
     .card:hover {
       transform: translateY(-2px);
-      background: var(--surface-soft);
+      background: var(--surface-hover);
       border-color: var(--burgundy);
-      box-shadow: 0 12px 24px rgba(86, 0, 21, 0.06);
     }
     .card-index {
       font-size: 1.35rem;
       font-weight: 700;
-      color: var(--burgundy);
+      color: var(--muted);
       line-height: 1;
       letter-spacing: -0.02em;
+      transition: color 0.15s ease;
+    }
+    .card:hover .card-index,
+    .card:hover .card-arrow {
+      color: var(--burgundy);
     }
     .card-context {
       font-size: 0.78rem;
@@ -352,17 +369,23 @@
     .tag {
       font-size: 0.78rem;
       font-weight: 500;
-      color: var(--text);
-      background: var(--bg);
+      color: var(--muted);
+      background: #faf9f7;
       border: 1px solid var(--line);
       padding: 0.25rem 0.65rem;
       border-radius: 6px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover .tag {
+      border-color: rgba(86, 0, 21, 0.25);
+      color: var(--text);
     }
     .card-arrow {
       font-size: 0.86rem;
       font-weight: 600;
-      color: var(--burgundy);
+      color: var(--muted);
       white-space: nowrap;
+      transition: color 0.15s ease;
     }
 
     .writing-list {
@@ -384,8 +407,11 @@
     }
     a.writing-item:hover {
       border-color: var(--burgundy);
-      background: var(--surface-soft);
+      background: var(--surface-hover);
       transform: translateY(-2px);
+    }
+    a.writing-item:hover .card-arrow {
+      color: var(--burgundy);
     }
     .writing-meta {
       display: flex;
@@ -394,27 +420,24 @@
       margin-bottom: 0.45rem;
       flex-wrap: wrap;
     }
-    .badge-progress {
-      background: var(--burgundy-soft);
-      border: 1px solid var(--burgundy-border);
-      color: var(--burgundy);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
-    }
+    .badge-progress,
     .badge-article {
       background: #f7f6f3;
       color: var(--muted);
       border: 1px solid var(--line);
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       padding: 0.2rem 0.65rem;
       border-radius: 999px;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .writing-item:hover .badge-progress,
+    .writing-item:hover .badge-article {
+      color: var(--burgundy);
+      border-color: rgba(86, 0, 21, 0.28);
+      background: #ffffff;
     }
     .writing-venue {
       font-size: 0.8rem;
@@ -436,7 +459,7 @@
     }
 
     footer {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 2.5rem 6% 3.5rem;
       border-top: 1px solid var(--line);
@@ -477,9 +500,9 @@
   <header>
     <a class="brand" href="index.html">JEE WON (MAYA) CHANG</a>
     <nav class="nav-links" aria-label="Primary Navigation">
-      <a class="active" href="index.html">HOME</a>
-      <a href="about.html">ABOUT</a>
-      <a href="resume.html">RESUME</a>
+      <a class="active" href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="resume.html">Resume</a>
     </nav>
   </header>
 
@@ -487,7 +510,6 @@
     <section class="hero">
       <div>
         <div class="status-pill">
-          <span class="status-dot"></span>
           <span>M.S. Human Factors &amp; Ergonomics @ SJSU</span>
         </div>
         <h1>Jee won (Maya) Chang</h1>
@@ -534,10 +556,8 @@
 
     <section class="section-block" aria-label="Experience Timeline">
       <div class="section-head">
-        <div>
-          <div class="section-eyebrow">Trajectory</div>
-          <h2>Experience</h2>
-        </div>
+        <div class="section-eyebrow">Trajectory</div>
+        <h2>Experience</h2>
       </div>
 
       <div class="timeline-list">
@@ -566,10 +586,8 @@
 
     <section id="projects" class="section-block">
       <div class="section-head">
-        <div>
-          <div class="section-eyebrow">Selected Work</div>
-          <h2>Research Projects</h2>
-        </div>
+        <div class="section-eyebrow">Selected Work</div>
+        <h2>Research Projects</h2>
       </div>
 
       <div class="project-cards">
@@ -634,10 +652,8 @@
 
     <section id="writing" class="section-block">
       <div class="section-head">
-        <div>
-          <div class="section-eyebrow">Publications &amp; Writing</div>
-          <h2>Research Papers &amp; Articles</h2>
-        </div>
+        <div class="section-eyebrow">Publications &amp; Writing</div>
+        <h2>Research Papers &amp; Articles</h2>
       </div>
 
       <div class="writing-list">
@@ -650,7 +666,7 @@
             <h3 class="writing-title">Evidence Synthesis &amp; Research Trends in Human Factors Engineering: A Scoping Review &amp; Bibliometric Analysis</h3>
             <p class="writing-desc">Examining how systematic and scoping review methodologies are applied in Human Factors Engineering and mapping HFE research trends to support reproducible evidence synthesis.</p>
           </div>
-          <span class="card-arrow" style="color: var(--muted);">2026 – Present</span>
+          <span class="card-arrow">2026 – Present</span>
         </div>
 
         <a class="writing-item" href="https://blog.userspoon.com/blog-post/ux-studio-seoul" target="_blank" rel="noopener">
