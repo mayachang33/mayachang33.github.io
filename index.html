@@ -1,871 +1,228 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duolingo Redesign Research - Prototype</title>
+  <title>Jee Won Chang | Portfolio & Research</title>
   <style>
     :root {
-      --bg: #f7f9fc;
-      --card: #ffffff;
-      --text: #1b2230;
-      --muted: #5e687a;
-      --primary: #1c7ed6;
-      --primary-hover: #1864ab;
-      --success: #2b8a3e;
-      --danger: #c92a2a;
-      --warning: #e67700;
-      --border: #dee2e6;
-      --radius: 14px;
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent: #18181b;
+      --border: #e4e4e7;
+      --radius: 12px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
-    .app-container {
-      max-width: 980px;
-      margin: 24px auto;
-      padding: 0 16px 48px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 20px;
-      align-items: start;
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    @media (max-width: 820px) {
-      .app-container { grid-template-columns: 1fr; }
+    /* Header / Navigation */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
     }
 
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    }
-
-    .topbar {
+    .nav-wrap {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      gap: 8px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
-    .badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #e7f5ff;
-      color: var(--primary);
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 680px;
+      margin: 0 0 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 600;
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
       font-size: 14px;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--accent);
     }
 
-    body.no-anim .btn,
-    body.no-anim .option-card,
-    body.no-anim .progress-fill {
-      transition: none !important;
-    }
-
-    .btn:hover { background: #f1f3f5; }
-    .btn:active { transform: scale(0.98); }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
+    .btn-solid {
+      background: var(--accent);
       color: #fff;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
 
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
-
-    .hidden { display: none !important; }
-
-    /* Onboarding */
-    .step-indicator {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin: 14px 0 18px;
-    }
-
-    .choice-btn {
-      padding: 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-      text-align: left;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .choice-btn.selected {
-      border-color: var(--primary);
-      background: #e7f5ff;
-      color: var(--primary);
-    }
-
-    /* Main App & Nav */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .stat-box {
-      background: #f8f9fa;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .stat-val { font-size: 18px; font-weight: 700; }
-    .stat-lbl { font-size: 11px; color: var(--muted); }
-
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      background: #f1f3f5;
-      padding: 6px;
-      border-radius: 12px;
-      margin-bottom: 18px;
-    }
-
-    .nav-tab {
-      border: none;
-      background: transparent;
-      padding: 8px 6px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .nav-tab.active {
+    .btn-outline {
       background: #fff;
       color: var(--text);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      border-color: var(--border);
     }
 
-    /* Lesson */
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background: #e9ecef;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 14px;
+    /* Research / Projects Grid */
+    section {
+      padding: 40px 0;
     }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--primary);
-      transition: width 0.25s ease;
+    .section-title {
+      font-size: 22px;
+      margin: 0 0 20px;
     }
 
-    .quick-settings {
-      background: #f8f9fa;
-      border: 1px dashed #adb5bd;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 14px;
-      font-size: 13px;
-    }
-
-    .quick-settings label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 6px 0;
-      cursor: pointer;
-    }
-
-    .option-list {
+    .grid {
       display: grid;
-      gap: 10px;
-      margin: 14px 0;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
     }
 
-    .option-card {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      text-align: left;
-      background: #fff;
-      font-size: 15px;
-      cursor: pointer;
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .option-card:hover { border-color: var(--primary); }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
 
-    .feedback-box {
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 12px;
+    .card p {
+      margin: 0;
+      color: var(--muted);
       font-size: 14px;
     }
 
-    .feedback-ok {
-      background: #ebfbee;
-      border: 1px solid #8ce99a;
-      color: var(--success);
+    .card-link {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
     }
 
-    .feedback-err {
-      background: #fff5f5;
-      border: 1px solid #ffa8a8;
-      color: var(--danger);
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 14px;
     }
-
-    /* Research Telemetry Panel */
-    .log-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      height: 220px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      margin-top: 10px;
-    }
-
-    .survey-row {
-      margin: 10px 0;
-      font-size: 13px;
-    }
-
-    .survey-row select {
-      margin-top: 4px;
-      width: 100%;
-      padding: 7px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .muted { color: var(--muted); font-size: 13px; }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <!-- 좌측: 프로토타입 인터페이스 -->
-    <section class="panel" id="prototypePanel">
-      <div class="topbar">
-        <div>
-          <strong>Duolingo Redesign Research</strong>
-          <span class="badge" id="modeBadge">Prototype</span>
-        </div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn btn-sm" id="restartOnboardingBtn">온보딩 재시작</button>
-          <button class="btn btn-sm" id="resetAllBtn">초기화</button>
-        </div>
-      </div>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Jee Won Chang</a>
+      <nav aria-label="Primary Navigation">
+        <a href="#research">Research</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+    </div>
+  </header>
 
-      <!-- 3. Onboarding & Sign-up Simplification -->
-      <div id="onboardingView">
-        <div class="step-indicator" id="onboardingStepLabel">단계 1 / 3: 학습 언어 선택</div>
-        <h2 id="onboardingTitle" style="margin:4px 0 8px;">어떤 언어를 배우고 싶나요?</h2>
-        <p class="muted" id="onboardingDesc">핵심 설정만 먼저 마치고 바로 학습을 시작할 수 있습니다. 부가 설정은 이후에 언제든 가능합니다.</p>
-
-        <div id="step1Content" class="choice-grid">
-          <button class="choice-btn selected" data-lang="Spanish">스페인어 (Spanish)</button>
-          <button class="choice-btn" data-lang="Japanese">일본어 (Japanese)</button>
-          <button class="choice-btn" data-lang="Korean">한국어 (Korean)</button>
-          <button class="choice-btn" data-lang="English">영어 (English)</button>
-        </div>
-
-        <div id="step2Content" class="choice-grid hidden">
-          <button class="choice-btn selected" data-level="Beginner">입문 (완전 처음)</button>
-          <button class="choice-btn" data-level="Basic">기초 (간단한 표현 이해)</button>
-          <button class="choice-btn" data-level="Intermediate">중급 (일상 대화 가능)</button>
-          <button class="choice-btn" data-level="Placement">레벨 테스트로 결정</button>
-        </div>
-
-        <div id="step3Content" class="hidden">
-          <p class="muted">계정을 생성하면 진행 상황이 저장됩니다. 지금 건너뛰고 게스트로 레슨을 시작할 수도 있습니다.</p>
-          <input id="userEmailInput" type="email" placeholder="이메일 입력 (선택)" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;" />
-        </div>
-
-        <div style="display:flex; justify-content:space-between; gap:8px;">
-          <button class="btn" id="skipStepBtn">이 단계 건너뛰기</button>
-          <button class="btn btn-primary" id="nextStepBtn">다음</button>
-        </div>
-      </div>
-
-      <!-- 1 & 2. Main App View -->
-      <div id="mainAppView" class="hidden">
-        <div class="stats-strip">
-          <div class="stat-box">
-            <div class="stat-val" id="statStreak">1일</div>
-            <div class="stat-lbl">연속 학습(Streak)</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statXp">0 XP</div>
-            <div class="stat-lbl">총 경험치</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statWords">0개</div>
-            <div class="stat-lbl">학습 단어</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statLessons">0회</div>
-            <div class="stat-lbl">완료 레슨</div>
-          </div>
-        </div>
-
-        <!-- 1. Navigation & Information Architecture (4 Sections) -->
-        <nav class="nav-tabs" aria-label="Main Navigation">
-          <button class="nav-tab active" data-tab="home">Home</button>
-          <button class="nav-tab" data-tab="review">Review</button>
-          <button class="nav-tab" data-tab="progress">Progress</button>
-          <button class="nav-tab" data-tab="profile">Profile</button>
-        </nav>
-
-        <!-- Tab 1: Home & Lesson Flow -->
-        <div id="tab-home">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <div>
-              <strong>현재 코스: <span id="activeLangLabel">Spanish</span></strong>
-              <span class="muted">· 수준: <span id="activeLevelLabel">Beginner</span></span>
-            </div>
-            <button class="btn btn-sm" id="toggleSettingsBtn">레슨 빠른 설정</button>
-          </div>
-
-          <!-- 2. Lesson Flow & Animation Control -->
-          <div class="quick-settings hidden" id="quickSettingsBox">
-            <strong>레슨 제어 설정 (Lesson Quick Settings)</strong>
-            <label>
-              <span>애니메이션 효과 사용</span>
-              <input type="checkbox" id="optAnimations" checked />
-            </label>
-            <label>
-              <span>사운드 피드백 사용</span>
-              <input type="checkbox" id="optSound" checked />
-            </label>
-            <label>
-              <span>정답 후 자동 다음 문항 이동</span>
-              <input type="checkbox" id="optAutoAdvance" checked />
-            </label>
-          </div>
-
-          <div class="progress-bar">
-            <div class="progress-fill" id="lessonProgressFill"></div>
-          </div>
-
-          <div id="questionArea">
-            <div class="muted" id="questionCounter">문항 1 / 3</div>
-            <h3 id="questionPrompt" style="margin:6px 0 10px;"></h3>
-            <div class="option-list" id="optionList"></div>
-            <div id="feedbackArea" class="feedback-box hidden"></div>
-            <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:8px;">
-              <button class="btn btn-primary hidden" id="manualNextBtn">다음 문항</button>
-            </div>
-          </div>
-
-          <div id="lessonCompleteArea" class="hidden" style="text-align:center; padding:18px 0;">
-            <h3>레슨 완료!</h3>
-            <p class="muted" id="lessonSummaryText"></p>
-            <button class="btn btn-primary" id="retryLessonBtn">새 레슨 시작</button>
-          </div>
-        </div>
-
-        <!-- Tab 2: Review (Separated by Skill) -->
-        <div id="tab-review" class="hidden">
-          <h3>복습 센터 (Review)</h3>
-          <p class="muted">학습 영역별로 분리된 복습 모듈입니다.</p>
-          <div class="choice-grid">
-            <button class="choice-btn" onclick="recordEvent('review_select', { skill: 'Vocabulary' }); alert('단어(Vocabulary) 복습 세트를 불러왔습니다.');">
-              단어 복습<br /><span class="muted">Vocabulary</span>
-            </button>
-            <button class="choice-btn" onclick="recordEvent('review_select', { skill: 'Listening' }); alert('듣기(Listening) 복습 세트를 불러왔습니다.');">
-              듣기 복습<br /><span class="muted">Listening</span>
-            </button>
-            <button class="choice-btn" onclick="recordEvent('review_select', { skill: 'Speaking' }); alert('말하기(Speaking) 복습 세트를 불러왔습니다.');">
-              말하기 복습<br /><span class="muted">Speaking (사전 안내형)</span>
-            </button>
-            <button class="choice-btn" onclick="recordEvent('review_select', { skill: 'Mistakes' }); alert('오답 노트 복습 세트를 불러왔습니다.');">
-              오답 복습<br /><span class="muted">Error Review</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Tab 3: Progress -->
-        <div id="tab-progress" class="hidden">
-          <h3>학습 현황 (Progress)</h3>
-          <p class="muted">학습 이력과 성취 지표를 한곳에서 확인할 수 있습니다.</p>
-          <ul id="progressDetailList" style="padding-left:18px; margin:12px 0;">
-            <li>선택 언어: <strong id="progLang">Spanish</strong></li>
-            <li>학습 수준: <strong id="progLevel">Beginner</strong></li>
-            <li>누적 학습 단어 수: <strong id="progWords">0</strong></li>
-            <li>완료한 레슨 수: <strong id="progLessons">0</strong></li>
-            <li>연속 학습 일수: <strong id="progStreak">1일</strong></li>
-            <li>누적 XP: <strong id="progXp">0 XP</strong></li>
-          </ul>
-        </div>
-
-        <!-- Tab 4: Profile -->
-        <div id="tab-profile" class="hidden">
-          <h3>프로필 및 계정 (Profile)</h3>
-          <p class="muted">계정 정보 및 추가 개인화 설정을 관리합니다.</p>
-          <p>사용자 계정: <strong id="profileUserLabel">Guest Learner</strong></p>
-          <button class="btn" id="openOnboardingFromProfileBtn">언어 / 수준 다시 설정</button>
-        </div>
+  <main class="container">
+    <!-- Hero / Home Introduction -->
+    <section class="hero">
+      <h1>Human Factors &amp; UX Research</h1>
+      <p>
+        Exploring usability, interface architecture, and human-centered design across learning systems,
+        interaction flows, and everyday digital products.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-solid" href="#research">View Research</a>
+        <a class="btn btn-outline" href="resume.html">Resume</a>
       </div>
     </section>
 
-    <!-- 우측: 리서치 데이터 수집 및 설문 패널 -->
-    <aside class="panel">
-      <h3 style="margin-top:0;">Duolingo Redesign Research Log</h3>
-      <p class="muted">참가자 ID를 입력하고 태스크 로그와 Likert 평가(1~5점)를 기록하세요.</p>
-
-      <div class="survey-row">
-        <label for="participantId"><strong>참가자 ID (Participant ID)</strong></label>
-        <input id="participantId" type="text" value="P01" style="width:100%; padding:7px; border-radius:8px; border:1px solid var(--border); margin-top:4px;" />
+    <!-- Research / Projects Section -->
+    <section id="research">
+      <h2 class="section-title">Research &amp; Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>Duolingo Redesign Research</h3>
+            <p>
+              Human factors evaluation and interface redesign focusing on navigation structure, lesson flow
+              controls, and onboarding simplification.
+            </p>
+          </div>
+          <a class="card-link" href="duolingo-redesign-research.html">Open Research Prototype →</a>
+        </article>
       </div>
+    </section>
+  </main>
 
-      <div class="survey-row">
-        <label for="likertNav">1. Navigation & IA 명확성 (1=전혀 아니다 ~ 5=매우 그렇다)</label>
-        <select id="likertNav">
-          <option value="">선택하세요</option>
-          <option value="1">1 - Strongly Disagree</option>
-          <option value="2">2 - Disagree</option>
-          <option value="3">3 - Neutral</option>
-          <option value="4">4 - Agree</option>
-          <option value="5">5 - Strongly Agree</option>
-        </select>
-      </div>
-
-      <div class="survey-row">
-        <label for="likertLesson">2. Lesson Flow & 제어 편의성 (1~5)</label>
-        <select id="likertLesson">
-          <option value="">선택하세요</option>
-          <option value="1">1 - Strongly Disagree</option>
-          <option value="2">2 - Disagree</option>
-          <option value="3">3 - Neutral</option>
-          <option value="4">4 - Agree</option>
-          <option value="5">5 - Strongly Agree</option>
-        </select>
-      </div>
-
-      <div class="survey-row">
-        <label for="likertOnboarding">3. Onboarding 간소화 적절성 (1~5)</label>
-        <select id="likertOnboarding">
-          <option value="">선택하세요</option>
-          <option value="1">1 - Strongly Disagree</option>
-          <option value="2">2 - Disagree</option>
-          <option value="3">3 - Neutral</option>
-          <option value="4">4 - Agree</option>
-          <option value="5">5 - Strongly Agree</option>
-        </select>
-      </div>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-        <button class="btn btn-primary btn-sm" id="saveSurveyBtn">설문 저장</button>
-        <button class="btn btn-sm" id="exportJsonBtn">JSON 다운로드</button>
-        <button class="btn btn-sm" id="clearLogBtn">로그 지우기</button>
-      </div>
-
-      <div class="log-box" id="eventLogBox"></div>
-    </aside>
-  </div>
-
-  <script>
-    const PROJECT_NAME = "Duolingo Redesign Research";
-
-    const state = {
-      project: PROJECT_NAME,
-      onboardingStep: 1,
-      language: "Spanish",
-      level: "Beginner",
-      email: "",
-      streak: 1,
-      xp: 0,
-      wordsLearned: 0,
-      lessonsCompleted: 0,
-      qIndex: 0,
-      correctCount: 0,
-      autoAdvance: true,
-      animations: true,
-      sound: true,
-      startTime: Date.now(),
-      events: [],
-      surveys: []
-    };
-
-    const questions = [
-      {
-        prompt: "'Gracias'의 의미로 가장 알맞은 것은?",
-        options: ["안녕하세요", "감사합니다", "미안합니다", "안녕히 가세요"],
-        answerIndex: 1,
-        explanation: "'Gracias'는 스페인어로 '감사합니다'를 뜻합니다."
-      },
-      {
-        prompt: "'Agua'가 가리키는 대상은 무엇인가요?",
-        options: ["물", "빵", "책", "학교"],
-        answerIndex: 0,
-        explanation: "'Agua'는 '물'을 의미하는 명사입니다."
-      },
-      {
-        prompt: "빈칸에 알맞은 표현은? '___ amigos' (내 친구들)",
-        options: ["Mi", "Mis", "Tu", "Su"],
-        answerIndex: 1,
-        explanation: "복수 명사 'amigos' 앞에는 복수 소유형 'Mis'를 사용합니다."
-      }
-    ];
-
-    function recordEvent(type, payload = {}) {
-      const entry = {
-        timestamp: new Date().toISOString(),
-        elapsedSec: Number(((Date.now() - state.startTime) / 1000).toFixed(2)),
-        project: PROJECT_NAME,
-        participantId: document.getElementById("participantId").value || "UNKNOWN",
-        eventType: type,
-        ...payload
-      };
-      state.events.push(entry);
-      const box = document.getElementById("eventLogBox");
-      box.textContent += JSON.stringify(entry) + "\n";
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function playBeep(ok = true) {
-      if (!state.sound) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = ok ? 660 : 240;
-        gain.gain.value = 0.06;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 120);
-      } catch (_) {}
-    }
-
-    function updateStatsUI() {
-      document.getElementById("statStreak").textContent = `${state.streak}일`;
-      document.getElementById("statXp").textContent = `${state.xp} XP`;
-      document.getElementById("statWords").textContent = `${state.wordsLearned}개`;
-      document.getElementById("statLessons").textContent = `${state.lessonsCompleted}회`;
-
-      document.getElementById("activeLangLabel").textContent = state.language;
-      document.getElementById("activeLevelLabel").textContent = state.level;
-      document.getElementById("progLang").textContent = state.language;
-      document.getElementById("progLevel").textContent = state.level;
-      document.getElementById("progWords").textContent = state.wordsLearned;
-      document.getElementById("progLessons").textContent = state.lessonsCompleted;
-      document.getElementById("progStreak").textContent = `${state.streak}일`;
-      document.getElementById("progXp").textContent = `${state.xp} XP`;
-      document.getElementById("profileUserLabel").textContent = state.email || "Guest Learner";
-    }
-
-    function renderOnboardingStep() {
-      document.getElementById("onboardingView").classList.remove("hidden");
-      document.getElementById("mainAppView").classList.add("hidden");
-
-      document.getElementById("step1Content").classList.toggle("hidden", state.onboardingStep !== 1);
-      document.getElementById("step2Content").classList.toggle("hidden", state.onboardingStep !== 2);
-      document.getElementById("step3Content").classList.toggle("hidden", state.onboardingStep !== 3);
-
-      const label = document.getElementById("onboardingStepLabel");
-      const title = document.getElementById("onboardingTitle");
-      const nextBtn = document.getElementById("nextStepBtn");
-
-      if (state.onboardingStep === 1) {
-        label.textContent = "단계 1 / 3: 학습 언어 선택";
-        title.textContent = "어떤 언어를 배우고 싶나요?";
-        nextBtn.textContent = "다음";
-      } else if (state.onboardingStep === 2) {
-        label.textContent = "단계 2 / 3: 학습 수준 선택";
-        title.textContent = "현재 실력을 선택해 주세요";
-        nextBtn.textContent = "다음";
-      } else {
-        label.textContent = "단계 3 / 3: 계정 연결 (선택)";
-        title.textContent = "학습 기록 저장하기";
-        nextBtn.textContent = "레슨 시작";
-      }
-    }
-
-    function finishOnboarding(skipped = false) {
-      state.email = document.getElementById("userEmailInput").value.trim();
-      recordEvent("onboarding_complete", {
-        skippedLastStep: skipped,
-        language: state.language,
-        level: state.level,
-        hasEmail: Boolean(state.email)
-      });
-      document.getElementById("onboardingView").classList.add("hidden");
-      document.getElementById("mainAppView").classList.remove("hidden");
-      updateStatsUI();
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      const qArea = document.getElementById("questionArea");
-      const doneArea = document.getElementById("lessonCompleteArea");
-      const fb = document.getElementById("feedbackArea");
-      const nextBtn = document.getElementById("manualNextBtn");
-
-      fb.classList.add("hidden");
-      nextBtn.classList.add("hidden");
-
-      if (state.qIndex >= questions.length) {
-        qArea.classList.add("hidden");
-        doneArea.classList.remove("hidden");
-        document.getElementById("lessonProgressFill").style.width = "100%";
-        state.lessonsCompleted += 1;
-        updateStatsUI();
-        document.getElementById("lessonSummaryText").textContent =
-          `총 ${questions.length}문항 중 ${state.correctCount}문항 정답 · 획득 XP: ${state.xp}`;
-        recordEvent("lesson_completed", {
-          correctCount: state.correctCount,
-          totalQuestions: questions.length,
-          xp: state.xp
-        });
-        return;
-      }
-
-      qArea.classList.remove("hidden");
-      doneArea.classList.add("hidden");
-
-      const q = questions[state.qIndex];
-      document.getElementById("lessonProgressFill").style.width = `${(state.qIndex / questions.length) * 100}%`;
-      document.getElementById("questionCounter").textContent = `문항 ${state.qIndex + 1} / ${questions.length}`;
-      document.getElementById("questionPrompt").textContent = q.prompt;
-
-      const list = document.getElementById("optionList");
-      list.innerHTML = "";
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "option-card";
-        btn.textContent = opt;
-        btn.onclick = () => handleAnswer(idx);
-        list.appendChild(btn);
-      });
-    }
-
-    function handleAnswer(selectedIdx) {
-      const q = questions[state.qIndex];
-      const isCorrect = selectedIdx === q.answerIndex;
-      const fb = document.getElementById("feedbackArea");
-      const nextBtn = document.getElementById("manualNextBtn");
-
-      document.querySelectorAll(".option-card").forEach(b => (b.disabled = true));
-      fb.classList.remove("hidden", "feedback-ok", "feedback-err");
-
-      if (isCorrect) {
-        state.correctCount += 1;
-        state.xp += 10;
-        state.wordsLearned += 1;
-        playBeep(true);
-        fb.classList.add("feedback-ok");
-        fb.textContent = `정답입니다! (+10 XP) ${q.explanation}`;
-        recordEvent("answer_submitted", { qIndex: state.qIndex, isCorrect: true, autoAdvance: state.autoAdvance });
-        updateStatsUI();
-
-        if (state.autoAdvance) {
-          setTimeout(() => {
-            state.qIndex += 1;
-            renderQuestion();
-          }, state.animations ? 700 : 150);
-        } else {
-          nextBtn.classList.remove("hidden");
-        }
-      } else {
-        playBeep(false);
-        fb.classList.add("feedback-err");
-        fb.textContent = `오답입니다. 정답: "${q.options[q.answerIndex]}" — ${q.explanation}`;
-        recordEvent("answer_submitted", { qIndex: state.qIndex, isCorrect: false, autoAdvance: false });
-        nextBtn.classList.remove("hidden");
-      }
-    }
-
-    document.querySelectorAll("#step1Content .choice-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll("#step1Content .choice-btn").forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        state.language = btn.dataset.lang;
-        recordEvent("onboarding_select_language", { language: state.language });
-      };
-    });
-
-    document.querySelectorAll("#step2Content .choice-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll("#step2Content .choice-btn").forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        state.level = btn.dataset.level;
-        recordEvent("onboarding_select_level", { level: state.level });
-      };
-    });
-
-    document.getElementById("nextStepBtn").onclick = () => {
-      if (state.onboardingStep < 3) {
-        state.onboardingStep += 1;
-        renderOnboardingStep();
-      } else {
-        finishOnboarding(false);
-      }
-    };
-
-    document.getElementById("skipStepBtn").onclick = () => {
-      recordEvent("onboarding_skip_step", { step: state.onboardingStep });
-      if (state.onboardingStep < 3) {
-        state.onboardingStep += 1;
-        renderOnboardingStep();
-      } else {
-        finishOnboarding(true);
-      }
-    };
-
-    document.getElementById("manualNextBtn").onclick = () => {
-      state.qIndex += 1;
-      renderQuestion();
-    };
-
-    document.getElementById("retryLessonBtn").onclick = () => {
-      state.qIndex = 0;
-      state.correctCount = 0;
-      recordEvent("lesson_restarted");
-      renderQuestion();
-    };
-
-    document.querySelectorAll(".nav-tab").forEach(tab => {
-      tab.onclick = () => {
-        document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        const target = tab.dataset.tab;
-        ["home", "review", "progress", "profile"].forEach(name => {
-          document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== target);
-        });
-        recordEvent("nav_tab_changed", { tab: target });
-      };
-    });
-
-    document.getElementById("toggleSettingsBtn").onclick = () => {
-      const box = document.getElementById("quickSettingsBox");
-      const willOpen = box.classList.contains("hidden");
-      box.classList.toggle("hidden");
-      recordEvent("quick_settings_toggled", { open: willOpen });
-    };
-
-    document.getElementById("optAnimations").onchange = (e) => {
-      state.animations = e.target.checked;
-      document.body.classList.toggle("no-anim", !state.animations);
-      recordEvent("setting_changed", { setting: "animations", value: state.animations });
-    };
-
-    document.getElementById("optSound").onchange = (e) => {
-      state.sound = e.target.checked;
-      recordEvent("setting_changed", { setting: "sound", value: state.sound });
-    };
-
-    document.getElementById("optAutoAdvance").onchange = (e) => {
-      state.autoAdvance = e.target.checked;
-      recordEvent("setting_changed", { setting: "autoAdvance", value: state.autoAdvance });
-    };
-
-    document.getElementById("restartOnboardingBtn").onclick = () => {
-      state.onboardingStep = 1;
-      recordEvent("onboarding_restarted");
-      renderOnboardingStep();
-    };
-
-    document.getElementById("openOnboardingFromProfileBtn").onclick = () => {
-      state.onboardingStep = 1;
-      recordEvent("onboarding_from_profile");
-      renderOnboardingStep();
-    };
-
-    document.getElementById("resetAllBtn").onclick = () => {
-      state.xp = 0;
-      state.wordsLearned = 0;
-      state.lessonsCompleted = 0;
-      state.qIndex = 0;
-      state.correctCount = 0;
-      state.startTime = Date.now();
-      recordEvent("prototype_reset");
-      updateStatsUI();
-      renderQuestion();
-    };
-
-    document.getElementById("saveSurveyBtn").onclick = () => {
-      const nav = document.getElementById("likertNav").value;
-      const lesson = document.getElementById("likertLesson").value;
-      const onboarding = document.getElementById("likertOnboarding").value;
-      if (!nav || !lesson || !onboarding) {
-        alert("세 항목의 점수를 모두 선택해 주세요.");
-        return;
-      }
-      const record = {
-        project: PROJECT_NAME,
-        participantId: document.getElementById("participantId").value || "UNKNOWN",
-        submittedAt: new Date().toISOString(),
-        navScore: Number(nav),
-        lessonScore: Number(lesson),
-        onboardingScore: Number(onboarding)
-      };
-      state.surveys.push(record);
-      recordEvent("survey_submitted", record);
-      alert("설문 결과가 로그에 저장되었습니다.");
-    };
-
-    document.getElementById("exportJsonBtn").onclick = () => {
-      const blob = new Blob(
-        [JSON.stringify({ project: PROJECT_NAME, events: state.events, surveys: state.surveys }, null, 2)],
-        { type: "application/json" }
-      );
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `duolingo_redesign_research_${document.getElementById("participantId").value || "data"}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    };
-
-    document.getElementById("clearLogBtn").onclick = () => {
-      state.events = [];
-      state.surveys = [];
-      document.getElementById("eventLogBox").textContent = "";
-    };
-
-    renderOnboardingStep();
-    recordEvent("session_started");
-  </script>
+  <footer>
+    <div class="container">
+      © 2026 Jee Won Chang
+    </div>
+  </footer>
 </body>
 </html>
