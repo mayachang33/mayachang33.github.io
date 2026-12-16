@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jee Won Chang | Portfolio & Research</title>
+  <title>Jee Won Chang | Portfolio &amp; Research</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8f9fa;
-      --text: #18181b;
-      --muted: #52525b;
-      --accent: #18181b;
-      --border: #e4e4e7;
-      --radius: 12px;
+      --bg: #faf8f7;
+      --surface: #ffffff;
+      --surface-alt: #f3efed;
+      --text: #1c1917;
+      --muted: #57534e;
+      --burgundy: #722f37;
+      --burgundy-dark: #582128;
+      --border: #e7e2df;
+      --radius: 14px;
     }
 
     * {
@@ -24,29 +26,30 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
-    /* Header / Navigation */
+    /* Header */
     header {
-      border-bottom: 1px solid var(--border);
-      padding: 18px 0;
       position: sticky;
       top: 0;
-      background: rgba(255, 255, 255, 0.92);
+      z-index: 10;
+      background: rgba(250, 248, 247, 0.92);
       backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-wrap {
+    .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 16px 0;
       gap: 16px;
       flex-wrap: wrap;
     }
@@ -54,13 +57,13 @@
     .brand {
       font-weight: 700;
       font-size: 18px;
-      text-decoration: none;
       color: var(--text);
+      text-decoration: none;
     }
 
     nav {
       display: flex;
-      gap: 20px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
@@ -72,26 +75,46 @@
     }
 
     nav a:hover {
-      color: var(--text);
+      color: var(--burgundy);
     }
 
-    /* Hero Section */
+    /* Hero */
     .hero {
-      padding: 64px 0 48px;
+      padding: 56px 0 36px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 36px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 10px;
     }
 
     .hero h1 {
-      font-size: clamp(30px, 5vw, 44px);
-      line-height: 1.2;
       margin: 0 0 14px;
+      font-size: clamp(32px, 4.6vw, 46px);
+      line-height: 1.15;
       letter-spacing: -0.02em;
     }
 
     .hero p {
-      color: var(--muted);
-      font-size: 17px;
-      max-width: 680px;
       margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 16px;
     }
 
     .btn-row {
@@ -103,34 +126,116 @@
     .btn {
       display: inline-block;
       padding: 10px 18px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
-      border: 1px solid var(--accent);
+      border: 1px solid var(--burgundy);
     }
 
-    .btn-solid {
-      background: var(--accent);
+    .btn-primary {
+      background: var(--burgundy);
       color: #fff;
     }
 
-    .btn-outline {
-      background: #fff;
+    .btn-primary:hover {
+      background: var(--burgundy-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
       color: var(--text);
       border-color: var(--border);
     }
 
-    /* Research / Projects Grid */
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    /* Impact Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 12px 0 44px;
+    }
+
+    @media (max-width: 680px) {
+      .metrics-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--burgundy);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sections */
     section {
-      padding: 40px 0;
+      padding: 28px 0;
     }
 
     .section-title {
       font-size: 22px;
-      margin: 0 0 20px;
+      margin: 0 0 18px;
+      letter-spacing: -0.01em;
     }
 
+    /* Experience Timeline */
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .timeline-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+
+    .timeline-role {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .timeline-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Projects Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -138,10 +243,10 @@
     }
 
     .card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
-      background: var(--surface);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -155,21 +260,25 @@
 
     .card p {
       margin: 0;
-      color: var(--muted);
       font-size: 14px;
+      color: var(--muted);
     }
 
     .card-link {
-      text-decoration: none;
-      font-weight: 600;
       font-size: 14px;
-      color: var(--text);
+      font-weight: 600;
+      color: var(--burgundy);
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
     }
 
     footer {
-      border-top: 1px solid var(--border);
+      margin-top: 44px;
       padding: 28px 0;
-      margin-top: 40px;
+      border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 14px;
     }
@@ -177,9 +286,10 @@
 </head>
 <body>
   <header>
-    <div class="container nav-wrap">
+    <div class="container nav-inner">
       <a class="brand" href="index.html">Jee Won Chang</a>
       <nav aria-label="Primary Navigation">
+        <a href="#experience">Experience</a>
         <a href="#research">Research</a>
         <a href="about.html">About</a>
         <a href="resume.html">Resume</a>
@@ -188,20 +298,79 @@
   </header>
 
   <main class="container">
-    <!-- Hero / Home Introduction -->
+    <!-- Hero -->
     <section class="hero">
-      <h1>Human Factors &amp; UX Research</h1>
-      <p>
-        Exploring usability, interface architecture, and human-centered design across learning systems,
-        interaction flows, and everyday digital products.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-solid" href="#research">View Research</a>
-        <a class="btn btn-outline" href="resume.html">Resume</a>
+      <div>
+        <span class="eyebrow">Human Factors &amp; UX Research</span>
+        <h1>Human-Centered Systems, Mobility &amp; AI Interaction</h1>
+        <p>
+          MS Human Factors &amp; Ergonomics graduate researcher at San José State University,
+          combining UX research operations, qualitative/quantitative synthesis, and interface evaluation.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#research">Explore Research</a>
+          <a class="btn btn-secondary" href="about.html">About &amp; Beyond Work</a>
+          <a class="btn btn-secondary" href="resume.html">Resume</a>
+        </div>
+      </div>
+      <img class="hero-photo" src="IMG_5535.jpg" alt="Jee Won Chang profile portrait" />
+    </section>
+
+    <!-- Impact Metrics Strip -->
+    <div class="metrics-strip" aria-label="Impact Metrics">
+      <div class="metric-card">
+        <div class="metric-val">1,000+</div>
+        <div class="metric-label">UX research participants coordinated across 10+ B2B clients</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">$250M+</div>
+        <div class="metric-label">B2B display operations managed in Oracle ERP</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">7 Startups</div>
+        <div class="metric-label">Mentored on product market-fit &amp; research workflows</div>
+      </div>
+    </div>
+
+    <!-- Experience Timeline -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-meta">Aug 2026 – Present · San José State University</div>
+          <h3 class="timeline-role">Graduate Research Assistant — Human Factors &amp; Ergonomics</h3>
+          <p class="timeline-desc">
+            Conducting evidence synthesis and bibliometric research in human factors engineering alongside
+            usability and human-AI interaction studies.
+          </p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-meta">May 2025 – Apr 2026 · DBDLAB (Seoul)</div>
+          <h3 class="timeline-role">UX Research Operations Manager</h3>
+          <p class="timeline-desc">
+            Managed end-to-end UX research operations across IT, telecom, commerce, and finance, and
+            mentored early-stage startups in market-fit validation.
+          </p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-meta">Jun 2024 – Sep 2024 · Hankook Research (Seoul)</div>
+          <h3 class="timeline-role">UX Research Intern</h3>
+          <p class="timeline-desc">
+            Supported qualitative and quantitative IT product consulting and global expert interview synthesis
+            for AI agent identity research.
+          </p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-meta">Jan 2023 – Jan 2024 · LG Display (San Jose)</div>
+          <h3 class="timeline-role">Sales Operations Specialist</h3>
+          <p class="timeline-desc">
+            Coordinated B2B sales operations and display transactions across cross-functional teams.
+          </p>
+        </article>
       </div>
     </section>
 
-    <!-- Research / Projects Section -->
+    <!-- Research & Projects Grid -->
     <section id="research">
       <h2 class="section-title">Research &amp; Projects</h2>
       <div class="grid">
@@ -209,11 +378,22 @@
           <div>
             <h3>Duolingo Redesign Research</h3>
             <p>
-              Human factors evaluation and interface redesign focusing on navigation structure, lesson flow
-              controls, and onboarding simplification.
+              Human factors evaluation and interface redesign focusing on navigation architecture, lesson
+              flow and animation controls, and onboarding simplification.
             </p>
           </div>
-          <a class="card-link" href="duolingo-redesign-research.html">Open Research Prototype →</a>
+          <a class="card-link" href="duolingo-redesign-research.html">View Research Prototype →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Beyond Research &amp; Daily Life</h3>
+            <p>
+              Automotive mobility, figure skating, and short-form visual storytelling across the Bay Area
+              and international travel.
+            </p>
+          </div>
+          <a class="card-link" href="about.html">See Gallery &amp; Bio →</a>
         </article>
       </div>
     </section>
@@ -221,7 +401,7 @@
 
   <footer>
     <div class="container">
-      © 2026 Jee Won Chang
+      © 2026 Jee Won Chang · San Francisco Bay Area
     </div>
   </footer>
 </body>
