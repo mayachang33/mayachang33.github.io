@@ -76,9 +76,9 @@
 
     .hero {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 4rem;
-      align-items: center;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 3.5rem;
+      align-items: start;
       padding-bottom: 4.5rem;
     }
     .status-pill {
@@ -91,7 +91,7 @@
       font-weight: 500;
       padding: 0.38rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.2rem;
       transition: color 0.15s ease, background 0.15s ease;
     }
     .status-pill:hover {
@@ -99,10 +99,10 @@
       color: var(--burgundy);
     }
     h1 {
-      font-size: clamp(2.4rem, 4.2vw, 3.2rem);
+      font-size: clamp(2.35rem, 4vw, 3.1rem);
       font-weight: 700;
       line-height: 1.12;
-      margin: 0 0 0.7rem;
+      margin: 0 0 0.65rem;
       letter-spacing: -0.025em;
       color: var(--text);
     }
@@ -110,64 +110,14 @@
       font-size: 1rem;
       font-weight: 600;
       color: var(--muted);
-      margin: 0 0 1.35rem;
-    }
-    .bio {
-      color: var(--muted);
-      font-size: 1rem;
-      margin: 0 0 2rem;
-      max-width: 56ch;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--text);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.78rem 1.3rem;
-      border-radius: 8px;
-      border: 1px solid var(--text);
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-    .btn-primary:hover {
-      background: var(--burgundy);
-      border-color: var(--burgundy);
-      transform: translateY(-1px);
-    }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--line);
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.78rem 1.2rem;
-      border-radius: 8px;
-      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-    }
-    .btn-secondary:hover {
-      border-color: var(--burgundy);
-      color: var(--burgundy);
-      background: var(--surface-hover);
+      margin: 0 0 1.6rem;
     }
 
     .profile-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 1.25rem;
+      padding: 1.1rem;
       transition: border-color 0.2s ease;
     }
     .profile-card:hover {
@@ -175,18 +125,18 @@
     }
     .profile-photo {
       width: 100%;
-      aspect-ratio: 4 / 4.6;
+      aspect-ratio: 4 / 4.4;
       object-fit: cover;
       border-radius: 10px;
       display: block;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1rem;
     }
     .meta-grid {
       display: grid;
       grid-template-columns: 74px 1fr;
-      row-gap: 0.5rem;
+      row-gap: 0.45rem;
       font-size: 0.85rem;
-      padding: 0 0.25rem 0.25rem;
+      padding: 0 0.2rem 0.2rem;
     }
     .meta-label {
       color: var(--muted);
@@ -203,6 +153,42 @@
     .meta-grid a:hover {
       border-bottom-color: var(--burgundy);
       color: var(--burgundy);
+    }
+
+    .hero-right {
+      padding-top: 2.3rem;
+    }
+    .bio {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin: 0 0 2rem;
+      max-width: 54ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.78rem 1.25rem;
+      border-radius: 8px;
+      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .btn-action:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
     }
 
     .impact-strip {
@@ -470,10 +456,13 @@
     @media (max-width: 860px) {
       .hero {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
+        gap: 2rem;
+      }
+      .hero-right {
+        padding-top: 0;
       }
       .profile-card {
-        max-width: 360px;
+        max-width: 380px;
       }
       .impact-strip {
         grid-template-columns: 1fr;
@@ -514,29 +503,32 @@
         </div>
         <h1>Jee won (Maya) Chang</h1>
         <p class="role-subtitle">Graduate Research Assistant / UX Researcher</p>
+
+        <aside class="profile-card">
+          <img class="profile-photo" src="IMG_5535.jpg" alt="Jee won (Maya) Chang" />
+          <div class="meta-grid">
+            <span class="meta-label">Email</span>
+            <a href="mailto:mayachang33@gmail.com">mayachang33@gmail.com</a>
+
+            <span class="meta-label">LinkedIn</span>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener">Jee won (Maya) Chang</a>
+
+            <span class="meta-label">Location</span>
+            <span>San Francisco Bay Area, CA</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-right">
         <p class="bio">
           I’m a mixed-methods UX researcher bridging human factors engineering, large-scale UX research operations, and global B2B operations. I specialize in turning complex behavioral data and multi-stakeholder workflows into clear, evidence-based decisions that elevate both product usability and business strategy.
         </p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#projects">Explore Research Projects ↓</a>
-          <a class="btn-secondary" href="#writing">Explore Papers &amp; Articles ↓</a>
-          <a class="btn-secondary" href="resume.html">View Resume →</a>
+          <a class="btn-action" href="#projects">Explore Research Projects ↓</a>
+          <a class="btn-action" href="#writing">Explore Papers &amp; Articles ↓</a>
+          <a class="btn-action" href="resume.html">View Resume →</a>
         </div>
       </div>
-
-      <aside class="profile-card">
-        <img class="profile-photo" src="IMG_5535.jpg" alt="Jee won (Maya) Chang" />
-        <div class="meta-grid">
-          <span class="meta-label">Email</span>
-          <a href="mailto:mayachang33@gmail.com">mayachang33@gmail.com</a>
-
-          <span class="meta-label">LinkedIn</span>
-          <a href="https://www.linkedin.com" target="_blank" rel="noopener">Jee won (Maya) Chang</a>
-
-          <span class="meta-label">Location</span>
-          <span>San Francisco Bay Area, CA</span>
-        </div>
-      </aside>
     </section>
 
     <section class="impact-strip" aria-label="Career Highlights">
