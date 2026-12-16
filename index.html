@@ -225,7 +225,13 @@
       margin: 0;
     }
 
-    /* 프로젝트 섹션 */
+    /* 공통 섹션 헤더 */
+    .section-block {
+      margin-bottom: 4.75rem;
+    }
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -247,6 +253,8 @@
       margin: 0;
       line-height: 1.1;
     }
+
+    /* 프로젝트 카드 */
     .project-cards {
       display: grid;
       gap: 1.35rem;
@@ -316,6 +324,74 @@
       white-space: nowrap;
     }
 
+    /* 논문 및 아티클 섹션 */
+    .writing-list {
+      display: grid;
+      gap: 1rem;
+    }
+    .writing-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.65rem 2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    a.writing-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .writing-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .badge-progress {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+    .badge-article {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .writing-venue {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .writing-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 0.35rem;
+      line-height: 1.4;
+    }
+    .writing-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+      max-width: 68ch;
+    }
+
     footer {
       max-width: 1120px;
       margin: 0 auto;
@@ -344,6 +420,12 @@
         grid-template-columns: 1fr;
         gap: 1rem;
         padding: 1.6rem;
+      }
+      .writing-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.5rem;
       }
     }
   </style>
@@ -398,7 +480,7 @@
       </div>
       <div class="impact-box">
         <span class="impact-num">7 Startups</span>
-        <p class="impact-desc">Product-market fit validations &amp; founder mentoring in partnership with Seoul National University</p>
+        <p class="impact-desc">Product-market fit validations &amp; founder mentoring in partnership with National University</p>
       </div>
       <div class="impact-box">
         <span class="impact-num">$250M+</span>
@@ -406,7 +488,7 @@
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" class="section-block">
       <div class="section-head">
         <div>
           <div class="section-eyebrow">Selected Work</div>
@@ -419,7 +501,7 @@
           <span class="card-index">01</span>
           <div>
             <div class="card-context">San José State University · 2026</div>
-            <h3 class="card-title">Improving the Duolingo Learning Experience: A Human Factors Approach to Interface Redesign</h3>
+            <h3 class="card-title">Duolingo Interface Redesign</h3>
             <p class="card-summary">Evaluated cognitive load, icon comprehension, and navigation friction through heuristic inspection and user interviews to propose an evidence-backed Figma redesign.</p>
             <div class="tag-row">
               <span class="tag">Heuristic Evaluation</span>
@@ -434,8 +516,8 @@
         <a class="card" href="project-pmf.html">
           <span class="card-index">02</span>
           <div>
-            <div class="card-context">DBDLAB × Seoul National University · 2025</div>
-            <h3 class="card-title">Product-Market Fit Validation for 7 Early-Stage Startups</h3>
+            <div class="card-context">DBDLAB × National University · 2025</div>
+            <h3 class="card-title">Startup Early Product Market Fit Research</h3>
             <p class="card-summary">Led mixed-method surveys and user interviews (100+ users per project) across AI, healthcare, and consumer platforms, mentoring founders on product pivots and market entry.</p>
             <div class="tag-row">
               <span class="tag">Mixed-Methods UX Research</span>
@@ -450,7 +532,7 @@
           <span class="card-index">03</span>
           <div>
             <div class="card-context">Hankook Research × Samsung Electronics · 2024</div>
-            <h3 class="card-title">Next AI Agent Identity Research (Samsung Bixby)</h3>
+            <h3 class="card-title">Samsung Bixby (Siri Equivalent AI Agent) Research</h3>
             <p class="card-summary">Synthesized global expert in-depth interviews across HCI and AI ethics to define conversational agent identity principles for Samsung’s next-generation assistant roadmap.</p>
             <div class="tag-row">
               <span class="tag">Global Expert IDIs</span>
@@ -459,6 +541,68 @@
             </div>
           </div>
           <span class="card-arrow">Read Study →</span>
+        </a>
+
+        <a class="card" href="project-esim.html">
+          <span class="card-index">04</span>
+          <div>
+            <div class="card-context">Telecom UX Study · 2025</div>
+            <h3 class="card-title">eSIM Adoption &amp; User Behavior Research</h3>
+            <p class="card-summary">Investigated user mental models, onboarding friction, and carrier-switching barriers in mobile eSIM activation to inform clearer self-service setup flows.</p>
+            <div class="tag-row">
+              <span class="tag">User Behavior Research</span>
+              <span class="tag">Onboarding Journey</span>
+              <span class="tag">Telecom UX</span>
+            </div>
+          </div>
+          <span class="card-arrow">Read Study →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="writing" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Publications &amp; Writing</div>
+          <h2>Research Papers &amp; Articles</h2>
+        </div>
+      </div>
+
+      <div class="writing-list">
+        <div class="writing-item">
+          <div>
+            <div class="writing-meta">
+              <span class="badge-progress">Paper · In Progress</span>
+              <span class="writing-venue">San José State University · Human Factors Engineering</span>
+            </div>
+            <h3 class="writing-title">Evidence Synthesis in Human Factors Engineering: A Scoping Review &amp; Bibliometric Analysis</h3>
+            <p class="writing-desc">Examining how systematic reviews, scoping reviews, and evidence synthesis methodologies are applied across Human Factors Engineering literature to establish reproducible research protocols.</p>
+          </div>
+          <span class="card-arrow" style="color: var(--muted);">2026 – Present</span>
+        </div>
+
+        <a class="writing-item" href="https://blog.userspoon.com/blog-post/ux-studio-seoul" target="_blank" rel="noopener">
+          <div>
+            <div class="writing-meta">
+              <span class="badge-article">Article</span>
+              <span class="writing-venue">Userspoon Blog · January 2026</span>
+            </div>
+            <h3 class="writing-title">Inside Hyundai UX Studio Seoul: Validating Mobility UX Through User Participation</h3>
+            <p class="writing-desc">Field analysis of Hyundai Motor Group’s UX research space—exploring driving-context A/B testing, SDV testbeds, Gleo AI interaction, and participatory user research.</p>
+          </div>
+          <span class="card-arrow">Read Article ↗</span>
+        </a>
+
+        <a class="writing-item" href="https://blog.userspoon.com/blog-post/tmc-25-review" target="_blank" rel="noopener">
+          <div>
+            <div class="writing-meta">
+              <span class="badge-article">Article</span>
+              <span class="writing-venue">Userspoon Blog · July 2025</span>
+            </div>
+            <h3 class="writing-title">Key Takeaways from Toss Makers Conference 2025</h3>
+            <p class="writing-desc">Reflections from a Research Operations Manager on quantifying navigation UX (EVR &amp; TNS), field usability testing, and aligning cross-functional teams around user evidence.</p>
+          </div>
+          <span class="card-arrow">Read Article ↗</span>
         </a>
       </div>
     </section>
