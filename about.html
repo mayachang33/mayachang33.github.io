@@ -1,51 +1,199 @@
-<!-- Hero / Intro Section -->
-<section class="intro">
-  <p class="greeting">Hi, I'm</p>
-  <h1 class="hero-name">Jee won (Maya) Chang</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Jee won (Maya) Chang</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 60px 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #222;
+      background: #fff;
+      line-height: 1.65;
+    }
 
-  <p class="bio-text">
-    I explore all kinds of <strong>UX</strong>, with a growing focus on 
-    <strong>AI</strong> and <strong>Mobility</strong>. Having worked on AI-driven 
-    projects before, I’m especially eager to dive deeper into mobility and build 
-    more hands-on experience in that space.
-  </p>
-</section>
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
 
-<!-- Beyond UX Section -->
-<section class="beyond-ux">
-  <h2>Beyond UX</h2>
-  <p>
-    I love capturing both the people I care about and the everyday moments I enjoy.
-  </p>
-  <p class="cars-line">
-    And as I said, I love cars.
-  </p>
+    nav {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 48px;
+    }
 
-  <!-- 3-Photo Carousel -->
-  <div class="photo-carousel">
-    <button class="carousel-btn prev" aria-label="Previous photo">&#8592;</button>
-    
-    <div class="carousel-track">
-      <div class="carousel-slide active">
-        <img src="images/photo1.jpg" alt="People and moments 1" />
-        <p class="caption">Capturing favorite people & moments</p>
+    nav a {
+      text-decoration: none;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: #7A1C24;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 20px 0;
+      color: #111;
+    }
+
+    .beyond-text {
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .cars-line {
+      font-size: 1.05rem;
+      margin-top: 24px;
+      margin-bottom: 0;
+    }
+
+    .photo-carousel {
+      position: relative;
+      max-width: 560px;
+      margin-top: 32px;
+    }
+
+    .carousel-slide {
+      display: none;
+    }
+
+    .carousel-slide.active {
+      display: block;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .caption {
+      font-size: 0.88rem;
+      color: #666;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 180px;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #ddd;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #222;
+    }
+
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ccc;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: #7A1C24;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+
+    <main>
+      <h1>Beyond UX</h1>
+      <p class="beyond-text">
+        I love capturing the people I like and the moments of my own.
+      </p>
+      <p class="cars-line">
+        And as I said, I love cars.
+      </p>
+
+      <div class="photo-carousel">
+        <button type="button" class="carousel-btn prev" aria-label="Previous photo">&#8592;</button>
+
+        <div class="carousel-track">
+          <div class="carousel-slide active">
+            <img src="IMG_5535.jpg" alt="Favorite moment 1" />
+            <p class="caption">Favorite people &amp; moments</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/photo2.jpg" alt="Favorite moment 2" />
+            <p class="caption">My own moments</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/photo3.jpg" alt="Cars" />
+            <p class="caption">Cars</p>
+          </div>
+        </div>
+
+        <button type="button" class="carousel-btn next" aria-label="Next photo">&#8594;</button>
+
+        <div class="carousel-dots">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+          <span class="dot" data-index="2"></span>
+        </div>
       </div>
-      <div class="carousel-slide">
-        <img src="images/photo2.jpg" alt="Automotive passion 2" />
-        <p class="caption">Cars & weekend drives</p>
-      </div>
-      <div class="carousel-slide">
-        <img src="images/photo3.jpg" alt="Daily life 3" />
-        <p class="caption">Everyday snapshots</p>
-      </div>
-    </div>
-
-    <button class="carousel-btn next" aria-label="Next photo">&#8594;</button>
-
-    <div class="carousel-dots">
-      <span class="dot active" data-index="0"></span>
-      <span class="dot" data-index="1"></span>
-      <span class="dot" data-index="2"></span>
-    </div>
+    </main>
   </div>
-</section>
+
+  <script>
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.dot');
+    let currentIndex = 0;
+
+    function showSlide(index) {
+      if (index >= slides.length) currentIndex = 0;
+      else if (index < 0) currentIndex = slides.length - 1;
+      else currentIndex = index;
+
+      slides.forEach((slide) => slide.classList.remove('active'));
+      dots.forEach((dot) => dot.classList.remove('active'));
+
+      slides[currentIndex].classList.add('active');
+      dots[currentIndex].classList.add('active');
+    }
+
+    document.querySelector('.carousel-btn.prev').addEventListener('click', () => {
+      showSlide(currentIndex - 1);
+    });
+
+    document.querySelector('.carousel-btn.next').addEventListener('click', () => {
+      showSlide(currentIndex + 1);
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        showSlide(Number(dot.dataset.index));
+      });
+    });
+  </script>
+</body>
+</html>
