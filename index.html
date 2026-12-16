@@ -6,19 +6,19 @@
   <title>Jee won (Maya) Chang — Human Factors &amp; UX Researcher</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0e0d0e;
-      --surface: #171516;
-      --surface-elevated: #1e1b1d;
-      --text: #f5f2f3;
-      --muted: #a8a0a3;
-      --burgundy: #8b2635;
-      --burgundy-bright: #b83347;
-      --burgundy-soft: rgba(139, 38, 53, 0.22);
-      --burgundy-text: #e295a1;
-      --line: #2b2628;
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #fdf8f8;
+      --text: #141413;
+      --muted: #5c5b57;
+      --burgundy: #800020;
+      --burgundy-hover: #630019;
+      --burgundy-soft: rgba(128, 0, 32, 0.08);
+      --burgundy-border: rgba(128, 0, 32, 0.22);
+      --line: #e6e4e0;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -35,8 +35,8 @@
     header {
       position: sticky;
       top: 0;
-      background: rgba(14, 13, 14, 0.88);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
       padding: 1.1rem 6%;
       display: flex;
@@ -49,7 +49,7 @@
       text-decoration: none;
       color: var(--text);
       font-size: 0.88rem;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
     .nav-links {
       display: flex;
@@ -65,7 +65,7 @@
     }
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--burgundy-text);
+      color: var(--burgundy);
       font-weight: 700;
     }
 
@@ -88,8 +88,8 @@
       align-items: center;
       gap: 0.5rem;
       background: var(--burgundy-soft);
-      border: 1px solid rgba(226, 149, 161, 0.25);
-      color: var(--burgundy-text);
+      border: 1px solid var(--burgundy-border);
+      color: var(--burgundy);
       font-size: 0.78rem;
       font-weight: 600;
       padding: 0.4rem 0.9rem;
@@ -101,27 +101,26 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--burgundy-bright);
+      background: var(--burgundy);
     }
     h1 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(2.9rem, 5vw, 4.2rem);
-      font-weight: 400;
-      line-height: 1.05;
-      margin: 0 0 0.75rem;
-      letter-spacing: -0.01em;
+      font-size: clamp(2.4rem, 4.2vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin: 0 0 0.7rem;
+      letter-spacing: -0.025em;
       color: var(--text);
     }
     .role-subtitle {
       font-size: 1rem;
       font-weight: 600;
-      color: var(--burgundy-text);
-      margin: 0 0 1.4rem;
+      color: var(--burgundy);
+      margin: 0 0 1.35rem;
     }
     .bio {
       color: var(--muted);
-      font-size: 1.02rem;
-      margin: 0 0 2.1rem;
+      font-size: 1rem;
+      margin: 0 0 2rem;
       max-width: 56ch;
     }
     .hero-actions {
@@ -139,13 +138,14 @@
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 600;
-      padding: 0.8rem 1.35rem;
+      padding: 0.78rem 1.3rem;
       border-radius: 8px;
       border: 1px solid var(--burgundy);
       transition: transform 0.15s ease, background 0.15s ease;
     }
     .btn-primary:hover {
-      background: var(--burgundy-bright);
+      background: var(--burgundy-hover);
+      border-color: var(--burgundy-hover);
       transform: translateY(-1px);
     }
     .btn-secondary {
@@ -158,13 +158,13 @@
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 600;
-      padding: 0.8rem 1.25rem;
+      padding: 0.78rem 1.2rem;
       border-radius: 8px;
       transition: border-color 0.15s ease, color 0.15s ease;
     }
     .btn-secondary:hover {
-      border-color: var(--burgundy-text);
-      color: var(--burgundy-text);
+      border-color: var(--burgundy);
+      color: var(--burgundy);
     }
 
     /* 우측 프로필 카드 */
@@ -173,7 +173,7 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 1.25rem;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 28px rgba(20, 20, 19, 0.04);
     }
     .profile-photo {
       width: 100%;
@@ -182,7 +182,6 @@
       border-radius: 10px;
       display: block;
       margin-bottom: 1.15rem;
-      border: 1px solid var(--line);
     }
     .meta-grid {
       display: grid;
@@ -203,8 +202,8 @@
       width: fit-content;
     }
     .meta-grid a:hover {
-      border-bottom-color: var(--burgundy-text);
-      color: var(--burgundy-text);
+      border-bottom-color: var(--burgundy);
+      color: var(--burgundy);
     }
 
     /* 핵심 임팩트 지표 바 */
@@ -221,10 +220,11 @@
       padding: 1.5rem 1.75rem;
     }
     .impact-num {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 2.4rem;
-      line-height: 1.1;
-      color: var(--burgundy-text);
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--burgundy);
       display: block;
       margin-bottom: 0.35rem;
     }
@@ -248,19 +248,19 @@
       margin-bottom: 1.75rem;
     }
     .section-eyebrow {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--burgundy-text);
+      color: var(--burgundy);
       margin-bottom: 0.35rem;
     }
     .section-head h2 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 2.35rem;
-      font-weight: 400;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       margin: 0;
-      line-height: 1.1;
+      line-height: 1.2;
     }
 
     /* 프로젝트 카드 */
@@ -270,7 +270,7 @@
     }
     .card {
       display: grid;
-      grid-template-columns: 64px 1fr auto;
+      grid-template-columns: 56px 1fr auto;
       gap: 1.5rem;
       align-items: center;
       background: var(--surface);
@@ -283,27 +283,29 @@
     }
     .card:hover {
       transform: translateY(-2px);
-      background: var(--surface-elevated);
+      background: var(--surface-soft);
       border-color: var(--burgundy);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 24px rgba(128, 0, 32, 0.06);
     }
     .card-index {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 2rem;
-      color: var(--burgundy-text);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--burgundy);
       line-height: 1;
+      letter-spacing: -0.02em;
     }
     .card-context {
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       margin-bottom: 0.35rem;
     }
     .card-title {
-      font-size: 1.24rem;
+      font-size: 1.2rem;
       font-weight: 700;
+      letter-spacing: -0.015em;
       margin: 0 0 0.85rem;
       line-height: 1.35;
     }
@@ -324,7 +326,7 @@
     .card-arrow {
       font-size: 0.86rem;
       font-weight: 600;
-      color: var(--burgundy-text);
+      color: var(--burgundy);
       white-space: nowrap;
     }
 
@@ -348,7 +350,7 @@
     }
     a.writing-item:hover {
       border-color: var(--burgundy);
-      background: var(--surface-elevated);
+      background: var(--surface-soft);
       transform: translateY(-2px);
     }
     .writing-meta {
@@ -360,8 +362,8 @@
     }
     .badge-progress {
       background: var(--burgundy-soft);
-      border: 1px solid rgba(226, 149, 161, 0.25);
-      color: var(--burgundy-text);
+      border: 1px solid var(--burgundy-border);
+      color: var(--burgundy);
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.05em;
@@ -370,7 +372,7 @@
       border-radius: 999px;
     }
     .badge-article {
-      background: var(--bg);
+      background: #f7f6f3;
       color: var(--muted);
       border: 1px solid var(--line);
       font-size: 0.72rem;
@@ -386,8 +388,9 @@
       font-weight: 500;
     }
     .writing-title {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
       margin: 0 0 0.35rem;
       line-height: 1.4;
     }
@@ -403,10 +406,6 @@
       margin: 0 auto;
       padding: 2.5rem 6% 3.5rem;
       border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
       font-size: 0.8rem;
       color: var(--muted);
     }
@@ -613,7 +612,6 @@
 
   <footer>
     <span>© 2026 Jee won (Maya) Chang. All rights reserved.</span>
-    <span>Human Factors Engineering · UX Research · Research Operations</span>
   </footer>
 </body>
 </html>
