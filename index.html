@@ -18,6 +18,7 @@
       --line: #e6e4dd;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -121,19 +122,19 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
+      gap: 0.75rem;
       align-items: center;
     }
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       background: var(--text);
       color: #ffffff;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 0.8rem 1.4rem;
+      padding: 0.78rem 1.3rem;
       border-radius: 8px;
       transition: transform 0.15s ease, background 0.15s ease;
     }
@@ -144,19 +145,20 @@
     .btn-secondary {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--line);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 0.8rem 1.3rem;
+      padding: 0.78rem 1.2rem;
       border-radius: 8px;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
     .btn-secondary:hover {
-      border-color: var(--text);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     /* 우측 프로필 카드 */
@@ -236,7 +238,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
     .section-eyebrow {
       font-size: 0.78rem;
@@ -254,32 +256,32 @@
       line-height: 1.1;
     }
 
-    /* 프로젝트 카드 */
+    /* 프로젝트 카드 (간결한 구조) */
     .project-cards {
       display: grid;
-      gap: 1.35rem;
+      gap: 1.15rem;
     }
     .card {
       display: grid;
-      grid-template-columns: 72px 1fr auto;
-      gap: 1.75rem;
+      grid-template-columns: 64px 1fr auto;
+      gap: 1.5rem;
       align-items: center;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 2rem 2.25rem;
+      padding: 1.75rem 2.15rem;
       text-decoration: none;
       color: inherit;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--accent);
-      box-shadow: 0 14px 30px rgba(20, 20, 19, 0.05);
+      box-shadow: 0 12px 26px rgba(20, 20, 19, 0.05);
     }
     .card-index {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: 2rem;
+      font-size: 1.95rem;
       color: var(--accent);
       line-height: 1;
     }
@@ -289,19 +291,13 @@
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
     .card-title {
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 700;
-      margin: 0 0 0.55rem;
+      margin: 0 0 0.85rem;
       line-height: 1.35;
-    }
-    .card-summary {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin: 0 0 1rem;
-      max-width: 64ch;
     }
     .tag-row {
       display: flex;
@@ -318,7 +314,7 @@
       border-radius: 6px;
     }
     .card-arrow {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--accent);
       white-space: nowrap;
@@ -418,8 +414,8 @@
       }
       .card {
         grid-template-columns: 1fr;
-        gap: 1rem;
-        padding: 1.6rem;
+        gap: 0.85rem;
+        padding: 1.5rem;
       }
       .writing-item {
         flex-direction: column;
@@ -453,7 +449,8 @@
           I’m a mixed-methods UX researcher bridging human factors engineering, large-scale UX research operations, and global B2B operations. I specialize in turning complex behavioral data and multi-stakeholder workflows into clear, evidence-based decisions that elevate both product usability and business strategy.
         </p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#projects">Explore Case Studies ↓</a>
+          <a class="btn-primary" href="#projects">Explore Research Projects ↓</a>
+          <a class="btn-secondary" href="#writing">Explore Papers &amp; Articles ↓</a>
           <a class="btn-secondary" href="resume.html">View Resume →</a>
         </div>
       </div>
@@ -492,7 +489,7 @@
       <div class="section-head">
         <div>
           <div class="section-eyebrow">Selected Work</div>
-          <h2>Research &amp; Case Studies</h2>
+          <h2>Research Projects</h2>
         </div>
       </div>
 
@@ -500,9 +497,8 @@
         <a class="card" href="project-duolingo.html">
           <span class="card-index">01</span>
           <div>
-            <div class="card-context">San José State University · 2026</div>
+            <div class="card-context">San Jose State University · 2026</div>
             <h3 class="card-title">Duolingo Interface Redesign</h3>
-            <p class="card-summary">Evaluated cognitive load, icon comprehension, and navigation friction through heuristic inspection and user interviews to propose an evidence-backed Figma redesign.</p>
             <div class="tag-row">
               <span class="tag">Heuristic Evaluation</span>
               <span class="tag">User Interviews</span>
@@ -510,7 +506,7 @@
               <span class="tag">Figma Redesign</span>
             </div>
           </div>
-          <span class="card-arrow">Read Study →</span>
+          <span class="card-arrow">View Project →</span>
         </a>
 
         <a class="card" href="project-pmf.html">
@@ -518,14 +514,13 @@
           <div>
             <div class="card-context">DBDLAB × National University · 2025</div>
             <h3 class="card-title">Startup Early Product Market Fit Research</h3>
-            <p class="card-summary">Led mixed-method surveys and user interviews (100+ users per project) across AI, healthcare, and consumer platforms, mentoring founders on product pivots and market entry.</p>
             <div class="tag-row">
               <span class="tag">Mixed-Methods UX Research</span>
               <span class="tag">Founder Mentoring</span>
               <span class="tag">Product Pivot &amp; GTM Strategy</span>
             </div>
           </div>
-          <span class="card-arrow">Read Study →</span>
+          <span class="card-arrow">View Project →</span>
         </a>
 
         <a class="card" href="project-bixby.html">
@@ -533,29 +528,27 @@
           <div>
             <div class="card-context">Hankook Research × Samsung Electronics · 2024</div>
             <h3 class="card-title">Samsung Bixby (Siri Equivalent AI Agent) Research</h3>
-            <p class="card-summary">Synthesized global expert in-depth interviews across HCI and AI ethics to define conversational agent identity principles for Samsung’s next-generation assistant roadmap.</p>
             <div class="tag-row">
               <span class="tag">Global Expert IDIs</span>
               <span class="tag">Human-AI Interaction</span>
               <span class="tag">Strategic Roadmap Synthesis</span>
             </div>
           </div>
-          <span class="card-arrow">Read Study →</span>
+          <span class="card-arrow">View Project →</span>
         </a>
 
         <a class="card" href="project-esim.html">
           <span class="card-index">04</span>
           <div>
-            <div class="card-context">Telecom UX Study · 2025</div>
+            <div class="card-context">DBDLAB × SK Telecom · 2024</div>
             <h3 class="card-title">eSIM Adoption &amp; User Behavior Research</h3>
-            <p class="card-summary">Investigated user mental models, onboarding friction, and carrier-switching barriers in mobile eSIM activation to inform clearer self-service setup flows.</p>
             <div class="tag-row">
               <span class="tag">User Behavior Research</span>
               <span class="tag">Onboarding Journey</span>
               <span class="tag">Telecom UX</span>
             </div>
           </div>
-          <span class="card-arrow">Read Study →</span>
+          <span class="card-arrow">View Project →</span>
         </a>
       </div>
     </section>
@@ -573,7 +566,7 @@
           <div>
             <div class="writing-meta">
               <span class="badge-progress">Paper · In Progress</span>
-              <span class="writing-venue">San José State University · Human Factors Engineering</span>
+              <span class="writing-venue">San Jose State University · Human Factors Engineering</span>
             </div>
             <h3 class="writing-title">Evidence Synthesis in Human Factors Engineering: A Scoping Review &amp; Bibliometric Analysis</h3>
             <p class="writing-desc">Examining how systematic reviews, scoping reviews, and evidence synthesis methodologies are applied across Human Factors Engineering literature to establish reproducible research protocols.</p>
@@ -585,10 +578,10 @@
           <div>
             <div class="writing-meta">
               <span class="badge-article">Article</span>
-              <span class="writing-venue">Userspoon Blog · January 2026</span>
+              <span class="writing-venue">DBDLAB Blog · January 2026</span>
             </div>
-            <h3 class="writing-title">Inside Hyundai UX Studio Seoul: Validating Mobility UX Through User Participation</h3>
-            <p class="writing-desc">Field analysis of Hyundai Motor Group’s UX research space—exploring driving-context A/B testing, SDV testbeds, Gleo AI interaction, and participatory user research.</p>
+            <h3 class="writing-title">Hyundai UX Studio Seoul: Validating Mobility UX Through User Participation</h3>
+            <p class="writing-desc">Field notes from Hyundai Motor Group’s UX research space covering driving-simulation A/B tests, SDV testbeds, Gleo AI interaction, and live visitor research.</p>
           </div>
           <span class="card-arrow">Read Article ↗</span>
         </a>
@@ -597,10 +590,10 @@
           <div>
             <div class="writing-meta">
               <span class="badge-article">Article</span>
-              <span class="writing-venue">Userspoon Blog · July 2025</span>
+              <span class="writing-venue">DBDLAB Blog · July 2025</span>
             </div>
-            <h3 class="writing-title">Key Takeaways from Toss Makers Conference 2025</h3>
-            <p class="writing-desc">Reflections from a Research Operations Manager on quantifying navigation UX (EVR &amp; TNS), field usability testing, and aligning cross-functional teams around user evidence.</p>
+            <h3 class="writing-title">Toss Makers Conference 2025: Key Takeaways on Mobile Banking UX</h3>
+            <p class="writing-desc">Reflections from a Research Operations Manager on quantifying navigation UX (EVR and TNS), field usability testing, and aligning product teams around user evidence.</p>
           </div>
           <span class="card-arrow">Read Article ↗</span>
         </a>
