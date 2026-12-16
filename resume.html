@@ -3,120 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume — Jeewon Chang</title>
+  <title>Resume — Jee won (Maya) Chang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #ffffff;
-      --text: #111111;
-      --muted: #666666;
-      --line: #e5e5e5;
+      --surface: #ffffff;
+      --surface-hover: #fcf7f8;
+      --text: #161615;
+      --muted: #666560;
+      --burgundy: #560015;
+      --line: #eae8e3;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Pretendard", sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
     }
+
     header {
       position: sticky;
       top: 0;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--line);
-      padding: 1rem 6%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1.35rem 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      z-index: 100;
     }
     .brand {
       font-weight: 700;
       text-decoration: none;
       color: var(--text);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      transition: color 0.15s ease;
+    }
+    .brand:hover {
+      color: var(--burgundy);
     }
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.85rem;
     }
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.85rem;
-      letter-spacing: 0.06em;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
     }
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--text);
+      color: var(--burgundy);
       font-weight: 600;
     }
+
     main {
-      max-width: 1040px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 3.5rem 6%;
+      padding: 5.5rem 6% 6rem;
     }
-    .eyebrow {
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-    }
+
     h1 {
-      font-size: 2.3rem;
-      line-height: 1.2;
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
       margin: 0 0 1rem;
+      color: var(--text);
     }
-    .grid-item {
-      display: grid;
-      grid-template-columns: 1fr 2.2fr;
-      gap: 2rem;
-      border-top: 1px solid var(--line);
-      padding: 2rem 0;
-      margin-top: 2rem;
+
+    .resume-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      margin: 0 0 2.25rem;
+      max-width: 56ch;
     }
-    .meta {
-      font-size: 0.85rem;
+
+    .resume-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.85rem 1.4rem;
+      border-radius: 8px;
+      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .btn-action:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .file-note {
+      margin-top: 1.25rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
-    h3 {
-      margin: 0 0 0.25rem;
-    }
-    @media (max-width: 768px) {
-      .grid-item { grid-template-columns: 1fr; gap: 0.75rem; }
+
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem 6% 3.5rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html">JEEWON CHANG / UX RESEARCH</a>
+    <a class="brand" href="index.html">JEE WON (MAYA) CHANG</a>
     <nav class="nav-links" aria-label="Primary Navigation">
-      <a href="index.html">HOME</a>
-      <a href="about.html">ABOUT</a>
-      <a class="active" href="resume.html">RESUME</a>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a class="active" href="resume.html">Resume</a>
     </nav>
   </header>
 
   <main>
-    <div class="eyebrow">RESUME</div>
-    <h1>Education &amp; Experience</h1>
+    <h1>Resume</h1>
+    <p class="resume-desc">
+      Download my latest CV / resume in PDF format, or view it directly in your browser.
+    </p>
 
-    <section class="grid-item">
-      <div class="meta">EDUCATION</div>
-      <div>
-        <h3>San José State University</h3>
-        <p class="meta" style="margin-top: 0;">M.S. in Human Factors and Ergonomics</p>
-        <h3>University of California, Davis</h3>
-        <p class="meta" style="margin-top: 0;">B.A. in Communication, Minor in Psychology</p>
-      </div>
-    </section>
+    <div class="resume-actions">
+      <a class="btn-action" href="Jee_Won_Maya_Chang_Resume.pdf" download>Download Resume (PDF) ↓</a>
+      <a class="btn-action" href="Jee_Won_Maya_Chang_Resume.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+    </div>
 
-    <section class="grid-item">
-      <div class="meta">EXPERIENCE</div>
-      <div>
-        <h3>UX Research &amp; Operations</h3>
-        <p style="margin-top: 0;">Add your research assistantships, UX research operations, and usability evaluation roles here.</p>
-      </div>
-    </section>
+    <p class="file-note">
+      Jee won (Maya) Chang · M.S. Human Factors &amp; Ergonomics · UX Research &amp; Operations
+    </p>
   </main>
+
+  <footer>
+    <span>© 2026 Jee won (Maya) Chang. All rights reserved.</span>
+  </footer>
 </body>
 </html>
