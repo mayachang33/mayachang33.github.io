@@ -372,3 +372,323 @@
     }
 
     /* 논문 및 아티클 섹션 */
+    .writing-list {
+      display: grid;
+      gap: 1rem;
+    }
+    .writing-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.65rem 2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    a.writing-item:hover {
+      border-color: var(--burgundy);
+      background: var(--surface-soft);
+      transform: translateY(-2px);
+    }
+    .writing-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .badge-progress {
+      background: var(--burgundy-soft);
+      border: 1px solid var(--burgundy-border);
+      color: var(--burgundy);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+    .badge-article {
+      background: #f7f6f3;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+    .writing-venue {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .writing-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.35rem;
+      line-height: 1.4;
+    }
+    .writing-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 6% 3.5rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .profile-card {
+        max-width: 360px;
+      }
+      .impact-strip {
+        grid-template-columns: 1fr;
+      }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+      }
+      .card {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        padding: 1.5rem;
+      }
+      .writing-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">JEE WON (MAYA) CHANG</a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a class="active" href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="resume.html">RESUME</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>M.S. Human Factors &amp; Ergonomics @ SJSU</span>
+        </div>
+        <h1>Jee won (Maya) Chang</h1>
+        <p class="role-subtitle">Graduate Research Assistant / UX Researcher</p>
+        <p class="bio">
+          I’m a mixed-methods UX researcher bridging human factors engineering, large-scale UX research operations, and global B2B operations. I specialize in turning complex behavioral data and multi-stakeholder workflows into clear, evidence-based decisions that elevate both product usability and business strategy.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#projects">Explore Research Projects ↓</a>
+          <a class="btn-secondary" href="#writing">Explore Papers &amp; Articles ↓</a>
+          <a class="btn-secondary" href="resume.html">View Resume →</a>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <img class="profile-photo" src="IMG_5535.jpg" alt="Jee won (Maya) Chang" />
+        <div class="meta-grid">
+          <span class="meta-label">Email</span>
+          <a href="mailto:mayachang33@gmail.com">mayachang33@gmail.com</a>
+
+          <span class="meta-label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/jee-won-maya-chang-9383b0236" target="_blank" rel="noopener">Jee won (Maya) Chang</a>
+
+          <span class="meta-label">Location</span>
+          <span>San Francisco Bay Area, CA</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="impact-strip" aria-label="Career Highlights">
+      <div class="impact-box">
+        <span class="impact-num">1,000+</span>
+        <p class="impact-desc">Research participants engaged across end-to-end UX studies in IT, finance, and telecom</p>
+      </div>
+      <div class="impact-box">
+        <span class="impact-num">7 Startups</span>
+        <p class="impact-desc">Product-market fit validations &amp; founder mentoring in partnership with National University</p>
+      </div>
+      <div class="impact-box">
+        <span class="impact-num">$250M+</span>
+        <p class="impact-desc">Global B2B display operations managed with 99%+ on-time delivery precision</p>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="Experience Timeline">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Trajectory</div>
+          <h2>Experience</h2>
+        </div>
+      </div>
+
+      <div class="timeline-list">
+        <div class="timeline-item">
+          <span class="timeline-period">2026 - Present</span>
+          <span class="timeline-role">Graduate Research Assistant @ <a href="https://www.sjsu.edu/" target="_blank" rel="noopener">SJSU</a></span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-period">2025 - 2026</span>
+          <span class="timeline-role">UX Research &amp; Operation Manager @ <a href="https://dbdlab.framer.website/" target="_blank" rel="noopener">DBDLAB</a></span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-period">2024</span>
+          <span class="timeline-role">UX Research Intern @ <a href="https://hrc.co.kr/" target="_blank" rel="noopener">Hankook Research</a></span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-period">2023 - 2024</span>
+          <span class="timeline-role">Sales Operation Specialist @ <a href="https://www.lgdisplay.com/" target="_blank" rel="noopener">LG Display</a></span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-period">2022</span>
+          <span class="timeline-role">Undergraduate Research Assistant @ <a href="https://www.ucdavis.edu/" target="_blank" rel="noopener">UCDavis</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Selected Work</div>
+          <h2>Research Projects</h2>
+        </div>
+      </div>
+
+      <div class="project-cards">
+        <a class="card" href="project-duolingo.html">
+          <span class="card-index">01</span>
+          <div>
+            <div class="card-context">San Jose State University · 2026</div>
+            <h3 class="card-title">Duolingo Interface Redesign</h3>
+            <div class="tag-row">
+              <span class="tag">Heuristic Evaluation</span>
+              <span class="tag">User Interviews</span>
+              <span class="tag">Icon Recognition</span>
+              <span class="tag">Figma Redesign</span>
+            </div>
+          </div>
+          <span class="card-arrow">View Project →</span>
+        </a>
+
+        <a class="card" href="project-pmf.html">
+          <span class="card-index">02</span>
+          <div>
+            <div class="card-context">DBDLAB · 2025</div>
+            <h3 class="card-title">Startup Early Product Market Fit Research</h3>
+            <div class="tag-row">
+              <span class="tag">Mixed-Methods UX Research</span>
+              <span class="tag">Founder Mentoring</span>
+              <span class="tag">Product Pivot &amp; GTM Strategy</span>
+            </div>
+          </div>
+          <span class="card-arrow">View Project →</span>
+        </a>
+
+        <a class="card" href="project-bixby.html">
+          <span class="card-index">03</span>
+          <div>
+            <div class="card-context">Hankook Research × Samsung Electronics · 2024</div>
+            <h3 class="card-title">Samsung Bixby (Siri Equivalent AI Agent) Research</h3>
+            <div class="tag-row">
+              <span class="tag">Global Expert IDIs</span>
+              <span class="tag">Human-AI Interaction</span>
+              <span class="tag">Strategic Roadmap Synthesis</span>
+            </div>
+          </div>
+          <span class="card-arrow">View Project →</span>
+        </a>
+
+        <a class="card" href="project-esim.html">
+          <span class="card-index">04</span>
+          <div>
+            <div class="card-context">Hankook Research × SK Telecom · 2024</div>
+            <h3 class="card-title">eSIM Adoption &amp; User Behavior Research</h3>
+            <div class="tag-row">
+              <span class="tag">User Behavior Research</span>
+              <span class="tag">Onboarding Journey</span>
+              <span class="tag">Telecom UX</span>
+            </div>
+          </div>
+          <span class="card-arrow">View Project →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="writing" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Publications &amp; Writing</div>
+          <h2>Research Papers &amp; Articles</h2>
+        </div>
+      </div>
+
+      <div class="writing-list">
+        <div class="writing-item">
+          <div>
+            <div class="writing-meta">
+              <span class="badge-progress">Paper · In Progress</span>
+              <span class="writing-venue">San Jose State University · Human Factors Engineering</span>
+            </div>
+            <h3 class="writing-title">Evidence Synthesis &amp; Research Trends in Human Factors Engineering: A Scoping Review &amp; Bibliometric Analysis</h3>
+            <p class="writing-desc">Examining how systematic and scoping review methodologies are applied in Human Factors Engineering and mapping HFE research trends to support reproducible evidence synthesis.</p>
+          </div>
+          <span class="card-arrow" style="color: var(--muted);">2026 – Present</span>
+        </div>
+
+        <a class="writing-item" href="https://blog.userspoon.com/blog-post/ux-studio-seoul" target="_blank" rel="noopener">
+          <div>
+            <div class="writing-meta">
+              <span class="badge-article">Article</span>
+              <span class="writing-venue">DBDLAB Blog · January 2026</span>
+            </div>
+            <h3 class="writing-title">Hyundai UX Studio Seoul: Validating Mobility UX Through User Participation</h3>
+            <p class="writing-desc">Reflections on Hyundai Motor Group’s UX research space, covering driving-simulation A/B tests, SDV testbeds, Gleo AI interaction, and participatory user research.</p>
+          </div>
+          <span class="card-arrow">Read Article ↗</span>
+        </a>
+
+        <a class="writing-item" href="https://blog.userspoon.com/blog-post/tmc-25-review" target="_blank" rel="noopener">
+          <div>
+            <div class="writing-meta">
+              <span class="badge-article">Article</span>
+              <span class="writing-venue">DBDLAB Blog · July 2025</span>
+            </div>
+            <h3 class="writing-title">Toss Makers Conference 2025: Key Takeaways on Mobile Banking UX</h3>
+            <p class="writing-desc">Reflections from a Research Operations Manager on quantifying navigation UX (EVR and TNS), field usability testing, and aligning product teams around user evidence.</p>
+          </div>
+          <span class="card-arrow">Read Article ↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Jee won (Maya) Chang. All rights reserved.</span>
+  </footer>
+</body>
+</html>
