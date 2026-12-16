@@ -1,283 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — Jee won (Maya) Chang</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #ffffff;
-      --surface-soft: #fcf7f8;
-      --text: #141413;
-      --muted: #5c5b57;
-      --burgundy: #560015;
-      --burgundy-hover: #3b000e;
-      --burgundy-soft: rgba(86, 0, 21, 0.06);
-      --burgundy-border: rgba(86, 0, 21, 0.22);
-      --line: #e6e4e0;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.72;
-      -webkit-font-smoothing: antialiased;
-    }
+<!-- Hero / Intro Section -->
+<section class="intro">
+  <p class="greeting">Hi, I'm</p>
+  <h1 class="hero-name">Jee won (Maya) Chang</h1>
 
-    header {
-      position: sticky;
-      top: 0;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-      padding: 1.1rem 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 100;
-    }
-    .brand {
-      font-weight: 700;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.88rem;
-      letter-spacing: 0.04em;
-    }
-    .nav-links {
-      display: flex;
-      gap: 1.75rem;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.84rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      transition: color 0.15s ease;
-    }
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--burgundy);
-      font-weight: 700;
-    }
+  <p class="bio-text">
+    I explore all kinds of <strong>UX</strong>, with a growing focus on 
+    <strong>AI</strong> and <strong>Mobility</strong>. Having worked on AI-driven 
+    projects before, I’m especially eager to dive deeper into mobility and build 
+    more hands-on experience in that space.
+  </p>
+</section>
 
-    main {
-      max-width: 840px;
-      margin: 0 auto;
-      padding: 4.5rem 6% 5.5rem;
-    }
+<!-- Beyond UX Section -->
+<section class="beyond-ux">
+  <h2>Beyond UX</h2>
+  <p>
+    I love capturing both the people I care about and the everyday moments I enjoy.
+  </p>
+  <p class="cars-line">
+    And as I said, I love cars.
+  </p>
 
-    .eyebrow {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--burgundy);
-      margin-bottom: 0.55rem;
-    }
-
-    h1 {
-      font-size: clamp(2.15rem, 4vw, 2.9rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      margin: 0 0 1.4rem;
-    }
-    .name-highlight {
-      color: var(--burgundy);
-      background: var(--burgundy-soft);
-      padding: 0.04em 0.28em;
-      border-radius: 8px;
-    }
-
-    .prose p {
-      font-size: 1rem;
-      color: var(--muted);
-      margin: 0 0 1.15rem;
-    }
-    .prose p strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .section-block {
-      margin-top: 3.25rem;
-      padding-top: 2.75rem;
-      border-top: 1px solid var(--line);
-    }
-    .section-block h2 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      margin: 0 0 1.1rem;
-      color: var(--text);
-    }
-
-    .photo-card {
-      margin-top: 1.75rem;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 1rem;
-    }
-    .photo-card img {
-      width: 100%;
-      max-height: 460px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-    }
-    .photo-caption {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin: 0.7rem 0.25rem 0.15rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 2.75rem;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--burgundy);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.78rem 1.3rem;
-      border-radius: 8px;
-      border: 1px solid var(--burgundy);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .btn-primary:hover {
-      background: var(--burgundy-hover);
-      border-color: var(--burgundy-hover);
-      transform: translateY(-1px);
-    }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--line);
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.78rem 1.2rem;
-      border-radius: 8px;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .btn-secondary:hover {
-      border-color: var(--burgundy);
-      color: var(--burgundy);
-    }
-
-    footer {
-      max-width: 840px;
-      margin: 0 auto;
-      padding: 2.5rem 6% 3.5rem;
-      border-top: 1px solid var(--line);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <a class="brand" href="index.html">JEE WON (MAYA) CHANG</a>
-    <nav class="nav-links" aria-label="Primary Navigation">
-      <a href="index.html">HOME</a>
-      <a class="active" href="about.html">ABOUT</a>
-      <a href="resume.html">RESUME</a>
-    </nav>
-  </header>
-
-  <main>
-    <div class="eyebrow">About</div>
-    <h1>Hi, I’m <span class="name-highlight">Jee won (Maya) Chang</span>.</h1>
-
-    <div class="prose">
-      <p>
-        I am currently pursuing my master’s degree in Human Factors &amp; Ergonomics at San Jose State University. Born in Seoul, I moved to San Jose in middle school and have lived in the Bay Area for over ten years—through high school, college at UC Davis, and now graduate school. Right now, I live in San Francisco.
-      </p>
+  <!-- 3-Photo Carousel -->
+  <div class="photo-carousel">
+    <button class="carousel-btn prev" aria-label="Previous photo">&#8592;</button>
+    
+    <div class="carousel-track">
+      <div class="carousel-slide active">
+        <img src="images/photo1.jpg" alt="People and moments 1" />
+        <p class="caption">Capturing favorite people & moments</p>
+      </div>
+      <div class="carousel-slide">
+        <img src="images/photo2.jpg" alt="Automotive passion 2" />
+        <p class="caption">Cars & weekend drives</p>
+      </div>
+      <div class="carousel-slide">
+        <img src="images/photo3.jpg" alt="Daily life 3" />
+        <p class="caption">Everyday snapshots</p>
+      </div>
     </div>
 
-    <section class="section-block">
-      <div class="eyebrow">Why UX?</div>
-      <h2>Why UX?</h2>
-      <div class="prose">
-        <p>
-          Growing up in the Bay Area, I always assumed I would end up working in tech. Right after graduation, I started at LG Display in operations. High-stakes operations work itself was really fun, but the tools and systems inside it felt like a mess—slow, outdated ERP systems and multi-step approvals just to cancel a single execution.
-        </p>
-        <p>
-          Technology was advancing at breakneck speed, yet the systems I used every day as someone on the ground didn’t feel designed around people or evolving with human needs. That made me think technology should be human-centered rather than technology-centered, and that is how I got into UX.
-        </p>
-        <p>
-          I care about who technology is built for and how it should be shaped, and I love hearing people’s raw, unfiltered voices during real testing. Since I’m already used to operations work, I love making things even more optimized.
-        </p>
-      </div>
-    </section>
+    <button class="carousel-btn next" aria-label="Next photo">&#8594;</button>
 
-    <section class="section-block">
-      <div class="eyebrow">Attitude &amp; Life Goal</div>
-      <h2>Attitude &amp; Life Goal</h2>
-      <div class="prose">
-        <p>
-          When there is something I want to do, I go after it actively and give it my best. I believe life belongs to the people who grab opportunities—and to those who build up their diligence and readiness for them.
-        </p>
-        <p>
-          My own start in UX happened that way. On a whim, I reached out on LinkedIn to someone working at Hankook Research—one of the best-known UX research firms in Korea—and landed an interview opportunity. Coming in with zero UX background felt like a miracle, though reading psychology books out of genuine curiosity and understanding how companies run through operations experience helped me a lot.
-        </p>
-      </div>
-    </section>
-
-    <section class="section-block">
-      <div class="eyebrow">Interests</div>
-      <h2>Interests</h2>
-      <div class="prose">
-        <p>
-          I really like cars, so I naturally like mobility too, and I’m looking into mobility-related projects and lab opportunities at school. I’m also interested in <strong>all kinds of UX</strong> and <strong>AI</strong>—especially AI ethics and user control.
-        </p>
-      </div>
-    </section>
-
-    <section class="section-block">
-      <div class="eyebrow">Beyond UX</div>
-      <h2>Beyond UX</h2>
-      <div class="prose">
-        <p>
-          I love taking photos and editing videos, and I upload Reels and YouTube vlogs. I can’t capture every moment in life, so I really love holding onto the moments I enjoy and the people I love.
-        </p>
-        <p>
-          I really love watching sports—especially F1 and Premier League (EPL) football. Sports I can actually do include figure skating, taekwondo, and running. And as I said, I love cars.
-        </p>
-      </div>
-
-      <div class="photo-card">
-        <img src="porsche-experience-center.jpg" alt="At Porsche Experience Center" />
-        <p class="photo-caption">Porsche Experience Center visit</p>
-      </div>
-    </section>
-
-    <div class="hero-actions">
-      <a class="btn-primary" href="index.html#projects">Explore Research Projects →</a>
-      <a class="btn-secondary" href="resume.html">View Resume</a>
+    <div class="carousel-dots">
+      <span class="dot active" data-index="0"></span>
+      <span class="dot" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
     </div>
-  </main>
-
-  <footer>
-    <span>© 2026 Jee won (Maya) Chang. All rights reserved.</span>
-  </footer>
-</body>
-</html>
+  </div>
+</section>
