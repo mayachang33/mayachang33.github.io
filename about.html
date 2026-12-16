@@ -3,89 +3,289 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — Jeewon Chang</title>
+  <title>About — Jee won (Maya) Chang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #ffffff;
-      --text: #111111;
-      --muted: #666666;
-      --line: #e5e5e5;
+      --surface: #ffffff;
+      --surface-soft: #fcf7f8;
+      --text: #141413;
+      --muted: #5c5b57;
+      --burgundy: #560015;
+      --burgundy-hover: #3b000e;
+      --burgundy-soft: rgba(86, 0, 21, 0.06);
+      --burgundy-border: rgba(86, 0, 21, 0.22);
+      --line: #e6e4e0;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Pretendard", sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* 상단 내비게이션 */
     header {
       position: sticky;
       top: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
-      padding: 1rem 6%;
+      padding: 1.1rem 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      z-index: 100;
     }
     .brand {
       font-weight: 700;
       text-decoration: none;
       color: var(--text);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
     }
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.75rem;
     }
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.85rem;
-      letter-spacing: 0.06em;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: color 0.15s ease;
     }
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--text);
-      font-weight: 600;
+      color: var(--burgundy);
+      font-weight: 700;
     }
+
     main {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 3.5rem 6%;
+      padding: 4.5rem 6% 5.5rem;
     }
+
     .eyebrow {
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 0.5rem;
+    }
+
+    /* 오프닝 */
+    .intro-block {
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 4.25rem;
+      max-width: 68ch;
     }
     h1 {
-      font-size: 2.3rem;
-      line-height: 1.2;
+      font-size: clamp(2.1rem, 3.8vw, 2.95rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
       margin: 0 0 1.25rem;
     }
-    .grid-item {
-      display: grid;
-      grid-template-columns: 1fr 2.2fr;
-      gap: 2rem;
-      border-top: 1px solid var(--line);
-      padding: 2rem 0;
-      margin-top: 2rem;
+    .intro-block p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      margin: 0 0 1.1rem;
     }
-    .meta {
-      font-size: 0.85rem;
+    .intro-block p:last-of-type {
+      margin-bottom: 1.85rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--burgundy);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.78rem 1.3rem;
+      border-radius: 8px;
+      border: 1px solid var(--burgundy);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: var(--burgundy-hover);
+      border-color: var(--burgundy-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.78rem 1.2rem;
+      border-radius: 8px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+
+    /* 섹션 공통 */
+    .section-block {
+      margin-bottom: 4.25rem;
+    }
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+    .section-head {
+      margin-bottom: 1.65rem;
+    }
+    .section-head h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    /* 질문 카드 3개 */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.6rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .q-card:hover {
+      border-color: var(--burgundy);
+      background: var(--surface-soft);
+    }
+    .q-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      display: block;
+      margin-bottom: 0.55rem;
+    }
+    .q-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0 0 0.65rem;
+      line-height: 1.42;
+    }
+    .q-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* 현재 관심사 리스트 */
+    .focus-list {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0.4rem 2rem;
+    }
+    .focus-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .focus-row:last-child {
+      border-bottom: none;
+    }
+    .focus-topic {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+    .focus-note {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* 화면 밖의 리듬 */
+    .off-grid-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--burgundy-border);
+      border-radius: 16px;
+      padding: 1.85rem 2.15rem;
+    }
+    .off-grid-box p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0 0 1.15rem;
+      max-width: 68ch;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      background: var(--surface);
+      border: 1px solid var(--burgundy-border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 6% 3.5rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
       color: var(--muted);
     }
-    @media (max-width: 768px) {
-      .grid-item { grid-template-columns: 1fr; gap: 0.75rem; }
+
+    @media (max-width: 860px) {
+      .questions-grid {
+        grid-template-columns: 1fr;
+      }
+      .focus-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+      .focus-list,
+      .off-grid-box {
+        padding: 1.4rem 1.5rem;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html">JEEWON CHANG / UX RESEARCH</a>
+    <a class="brand" href="index.html">JEE WON (MAYA) CHANG</a>
     <nav class="nav-links" aria-label="Primary Navigation">
       <a href="index.html">HOME</a>
       <a class="active" href="about.html">ABOUT</a>
@@ -94,18 +294,90 @@
   </header>
 
   <main>
-    <div class="eyebrow">ABOUT</div>
-    <h1>Human Factors &amp; UX Researcher</h1>
-    <p style="color: var(--muted); max-width: 65ch;">
-      I investigate how people interact with complex digital products, mobility systems, and AI interfaces—translating behavioral insights into clear, evidence-based design decisions.
-    </p>
+    <section class="intro-block">
+      <div class="eyebrow">About</div>
+      <h1>Good research only matters if it actually moves what happens next.</h1>
+      <p>
+        I’m Jee won (Maya) Chang, a Graduate Research Assistant and UX researcher studying Human Factors &amp; Ergonomics at San Jose State University. Before returning to graduate research, I worked across B2B display operations and large-scale UX research operations.
+      </p>
+      <p>
+        Spending time inside both operational workflows and user studies taught me that insight without execution stays on paper. I care about how a study is run, how friction shows up in real behavior, and how findings translate into clear product and team decisions.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="index.html#projects">Explore Research Projects →</a>
+        <a class="btn-secondary" href="resume.html">View Resume</a>
+      </div>
+    </section>
 
-    <section class="grid-item">
-      <div class="meta">RESEARCH FOCUS</div>
-      <div>
-        <p style="margin-top: 0;">Usability Evaluation · Mixed-Methods Research · Human-AI Interaction · Mobility &amp; Automotive Systems</p>
+    <section class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">How I Look at Problems</div>
+        <h2>Questions I Usually Start With</h2>
+      </div>
+
+      <div class="questions-grid">
+        <div class="q-card">
+          <span class="q-label">01 · Behavior</span>
+          <h3>“Is this friction a preference, or a cognitive load and mental model mismatch?”</h3>
+          <p>I look past surface complaints to see where attention, memory, or expectations collide with how a system actually behaves.</p>
+        </div>
+        <div class="q-card">
+          <span class="q-label">02 · Decisions</span>
+          <h3>“What needs to be true for a team to act on this finding?”</h3>
+          <p>I shape research around real trade-offs—early product-market fit, onboarding clarity, or product direction—rather than abstract observations.</p>
+        </div>
+        <div class="q-card">
+          <span class="q-label">03 · Rigor</span>
+          <h3>“How does this connect to existing human factors evidence?”</h3>
+          <p>I bridge practical field work with human factors and psychology frameworks so recommendations rest on firmer ground.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">Current Threads</div>
+        <h2>What’s On My Radar</h2>
+      </div>
+
+      <div class="focus-list">
+        <div class="focus-row">
+          <span class="focus-topic">Human-AI Interaction</span>
+          <p class="focus-note">How people interpret AI behavior, trust, autonomy, and pushback in everyday conversational tools.</p>
+        </div>
+        <div class="focus-row">
+          <span class="focus-topic">Mobility &amp; Physical Context</span>
+          <p class="focus-note">Interfaces that live alongside movement, attention shifts, and real-world surroundings rather than a quiet desk.</p>
+        </div>
+        <div class="focus-row">
+          <span class="focus-topic">Evidence Synthesis in HFE</span>
+          <p class="focus-note">Mapping human factors research trends and review methods to build clearer, more reproducible synthesis.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">Off the Clock</div>
+        <h2>Outside Research</h2>
+      </div>
+
+      <div class="off-grid-box">
+        <p>
+          Away from research notes and coursework, I pay attention to how physical spaces and everyday objects feel in motion—whether checking out car details, editing short-form videos, spending time on the ice, or traveling somewhere new.
+        </p>
+        <div class="chip-row">
+          <span class="chip">Cars &amp; Mobility</span>
+          <span class="chip">Short-Form Video</span>
+          <span class="chip">Figure Skating</span>
+          <span class="chip">Travel</span>
+        </div>
       </div>
     </section>
   </main>
+
+  <footer>
+    <span>© 2026 Jee won (Maya) Chang. All rights reserved.</span>
+  </footer>
 </body>
 </html>
