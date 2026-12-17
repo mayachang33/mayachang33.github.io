@@ -3,14 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duolingo Redesign Research — Jee Won (Maya) Chang</title>
+  <title>Duolingo Redesign Research — Jee won (Maya) Chang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-hover: #fcf7f8;
       --surface-subtle: #fafafa;
+      --text: #161615;
       --text-primary: #141414;
       --text-secondary: #4a4a4a;
       --text-muted: #767676;
+      --muted: #666560;
+      --burgundy: #560015;
+      --burgundy-hover: #3d000f;
+      --line: #eae8e3;
       --border: #e5e5e5;
       --border-strong: #cccccc;
       --max-width: 880px;
@@ -28,8 +38,8 @@
 
     body {
       background-color: var(--bg);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
@@ -40,60 +50,49 @@
       text-decoration: none;
     }
 
-    /* Top Navigation (Aligned with Home Header) */
-    .site-header {
-      width: 100%;
-      background-color: var(--bg);
-      border-bottom: 1px solid transparent;
-    }
-
-    .nav-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 28px 36px;
+    /* Top Navigation (Exact Match with index.html) */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1.35rem 6%;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      z-index: 100;
     }
 
-    .brand-name {
-      display: inline-block;
-      font-size: 14px;
-      font-weight: 600;
+    .brand {
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
       letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: opacity 0.2s ease, color 0.2s ease;
+      transition: color 0.15s ease;
     }
 
-    .brand-name:hover {
-      opacity: 0.65;
+    .brand:hover {
+      color: var(--burgundy);
     }
 
     .nav-links {
       display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--text-muted);
+      gap: 1.85rem;
     }
 
     .nav-links a {
-      display: inline-block;
-      padding-bottom: 2px;
-      color: var(--text-muted);
-      border-bottom: 1px solid transparent;
-      cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--text-primary);
-      border-bottom-color: var(--text-primary);
+    .nav-links a.active {
+      color: var(--burgundy);
+      font-weight: 600;
     }
 
     /* Main Container */
@@ -450,10 +449,6 @@
     }
 
     @media (max-width: 760px) {
-      .nav-inner {
-        padding: 20px 24px;
-      }
-
       .container {
         padding: 44px 24px 80px;
       }
@@ -492,14 +487,12 @@
 <body>
 
   <!-- Top Navigation -->
-  <header class="site-header">
-    <nav class="nav-inner" aria-label="Primary Navigation">
-      <a href="index.html" class="brand-name">JEE WON (MAYA) CHANG</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="resume.html">Resume</a></li>
-      </ul>
+  <header>
+    <a class="brand" href="index.html">JEE WON (MAYA) CHANG</a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="resume.html">Resume</a>
     </nav>
   </header>
 
