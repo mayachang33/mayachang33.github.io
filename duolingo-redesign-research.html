@@ -3,284 +3,571 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duolingo Redesign Research — Case Study</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Duolingo Redesign Research — Jee Won Chang</title>
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #faf9f8;
-      --text: #161615;
-      --muted: #666560;
-      --burgundy: #560015;
-      --line: #eae8e3;
-      --radius: 12px;
+      --surface-subtle: #fafafa;
+      --text-primary: #141414;
+      --text-secondary: #4a4a4a;
+      --text-muted: #737373;
+      --border: #e5e5e5;
+      --border-strong: #cfcfcf;
+      --accent: #1f4e3d;
+      --max-width: 820px;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.68;
       -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      padding: 1.25rem 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      z-index: 100;
-    }
-
-    .brand {
-      font-weight: 700;
+    a {
+      color: inherit;
       text-decoration: none;
-      color: var(--text);
-      font-size: 0.9rem;
     }
 
-    .brand:hover {
-      color: var(--burgundy);
+    /* Top Navigation */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
     }
 
-    nav {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    nav a:hover {
-      color: var(--burgundy);
-    }
-
-    .container {
-      max-width: 860px;
+    .nav-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 48px 6% 84px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .eyebrow {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--burgundy);
-      margin-bottom: 8px;
+    .brand-name {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
     }
 
-    h1 {
-      margin: 0 0 14px;
-      font-size: clamp(1.9rem, 4vw, 2.6rem);
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 64px 28px 96px;
+    }
+
+    /* Title & Line Meta */
+    .case-header {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .case-title {
+      font-size: 38px;
       line-height: 1.2;
-      letter-spacing: -0.02em;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
     }
 
-    .lead {
-      color: var(--muted);
-      font-size: 1.02rem;
-      margin: 0 0 28px;
+    .case-subtitle {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 700px;
     }
 
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 40px;
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
     }
 
-    @media (max-width: 680px) {
-      .meta-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .meta-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 18px;
+    .meta-item {
+      display: inline-flex;
+      gap: 6px;
     }
 
     .meta-label {
-      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .meta-value {
+      color: var(--text-primary);
+    }
+
+    .meta-sep {
+      color: var(--border-strong);
+    }
+
+    /* Sections */
+    .section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-heading {
+      font-size: 21px;
+      line-height: 1.35;
       font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+      color: var(--text-primary);
     }
 
-    .meta-val {
-      font-size: 0.95rem;
+    .sub-heading {
+      font-size: 16px;
+      line-height: 1.45;
       font-weight: 600;
-      margin-top: 4px;
-    }
-
-    section {
-      padding: 28px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1.35rem;
-      letter-spacing: -0.01em;
-    }
-
-    h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-      color: var(--burgundy);
+      margin-top: 24px;
+      margin-bottom: 10px;
+      color: var(--text-primary);
     }
 
     p {
-      margin: 0 0 14px;
-      color: var(--text);
-      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
     }
 
-    .muted {
-      color: var(--muted);
+    p:last-child {
+      margin-bottom: 0;
     }
 
-    .pillar-list {
+    /* Clean Line Lists */
+    .line-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+    }
+
+    .line-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .line-list strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Process Steps (Line-based) */
+    .process-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+    }
+
+    .process-row {
       display: grid;
+      grid-template-columns: 150px 1fr;
       gap: 16px;
-      margin-top: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
     }
 
-    .pillar-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+    .process-step {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .process-desc {
+      color: var(--text-secondary);
+    }
+
+    /* Key Metrics Row (Line-based, no boxes) */
+    .metrics-line {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 20px 0 24px;
+    }
+
+    .metric-cell {
+      padding: 18px 16px 18px 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+      padding-right: 0;
+      padding-left: 18px;
+    }
+
+    .metric-cell:nth-child(2) {
+      padding-left: 18px;
+    }
+
+    .metric-num {
+      font-size: 24px;
+      font-weight: 650;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .metric-caption {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    /* Quote Line */
+    .quote-line {
+      border-left: 2px solid var(--border-strong);
+      padding: 4px 0 4px 18px;
+      margin: 18px 0;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    /* Visual / Figure Placeholder (Line-framed, no hover) */
+    .figure-block {
+      margin: 22px 0;
+    }
+
+    .figure-frame {
+      width: 100%;
+      min-height: 240px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .figure-caption {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Before / After Line Comparison */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .comp-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .comp-screen {
+      min-height: 210px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin-bottom: 10px;
     }
 
-    ul {
-      margin: 8px 0 0;
+    /* References */
+    .ref-list {
       padding-left: 20px;
-      color: var(--muted);
-      font-size: 0.94rem;
+      color: var(--text-secondary);
+      font-size: 14.5px;
     }
 
-    li {
-      margin-bottom: 6px;
+    .ref-list li {
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .case-title {
+        font-size: 30px;
+      }
+
+      .metrics-line {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+      }
+
+      .metric-cell:nth-child(2),
+      .metric-cell:last-child {
+        padding-left: 0;
+      }
+
+      .metric-cell:last-child {
+        border-bottom: none;
+      }
+
+      .process-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">← Back to Home</a>
-    <nav aria-label="Case study navigation">
-      <a href="#overview">Overview</a>
-      <a href="#redesign">Redesign Pillars</a>
-      <a href="#future-work">Limitations &amp; Next Steps</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-name">Jee Won Chang</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
     </nav>
   </header>
 
   <main class="container">
-    <div class="eyebrow">Human Factors &amp; UX Case Study</div>
-    <h1>Duolingo Redesign Research</h1>
-    <p class="lead">
-      Improving the Duolingo learning experience through a human factors lens—examining navigation
-      architecture, lesson pacing and sensory controls, and onboarding flow.
-    </p>
 
-    <div class="meta-grid">
-      <div class="meta-card">
-        <div class="meta-label">Project Title</div>
-        <div class="meta-val">Duolingo Redesign Research</div>
-      </div>
-      <div class="meta-card">
-        <div class="meta-label">Focus Area</div>
-        <div class="meta-val">Human Factors &amp; Interface UX</div>
-      </div>
-      <div class="meta-card">
-        <div class="meta-label">Core Themes</div>
-        <div class="meta-val">IA, Lesson Flow, Onboarding</div>
-      </div>
+    <!-- Title -->
+    <section class="case-header">
+      <h1 class="case-title">Duolingo Redesign Research</h1>
+      <p class="case-subtitle">
+        Evaluating cognitive load, navigation clarity, and sensory pacing across Duolingo’s core learning experience through human factors methods and iterative interface prototyping.
+      </p>
+    </section>
+
+    <!-- Single-Line / Inline Metadata Strip -->
+    <div class="meta-strip" aria-label="Project Metadata">
+      <span class="meta-item"><span class="meta-label">Institution:</span> <span class="meta-value">[Institution / Course]</span></span>
+      <span class="meta-sep" aria-hidden="true">/</span>
+      <span class="meta-item"><span class="meta-label">Role:</span> <span class="meta-value">UX Researcher &amp; Designer</span></span>
+      <span class="meta-sep" aria-hidden="true">/</span>
+      <span class="meta-item"><span class="meta-label">Timeline:</span> <span class="meta-value">[Month–Month Year]</span></span>
+      <span class="meta-sep" aria-hidden="true">/</span>
+      <span class="meta-item"><span class="meta-label">Domain:</span> <span class="meta-value">EdTech · Mobile Learning UX</span></span>
+      <span class="meta-sep" aria-hidden="true">/</span>
+      <span class="meta-item"><span class="meta-label">Deliverables:</span> <span class="meta-value">Heuristic Audit, Icon Study, Usability Test, Figma Prototype</span></span>
     </div>
 
-    <section id="overview">
-      <h2>1. Research Overview &amp; Problem Space</h2>
+    <!-- 1. Overview -->
+    <section id="overview" class="section">
+      <h2 class="section-heading">1. Overview</h2>
       <p>
-        This case study evaluates usability and cognitive load friction across Duolingo's core
-        learning journey and outlines structured interface improvements grounded in human factors
-        principles.
+        Gamified language learning platforms rely heavily on rapid feedback loops, streaks, and visual rewards to sustain engagement. However, high sensory stimulation and fragmented navigation can increase cognitive friction when learners try to review specific skills, control lesson pacing, or understand why an answer was marked incorrect.
       </p>
-      <p class="muted">
-        Rather than treating visual polish in isolation, the redesign addresses how learners orient
-        themselves across sections, pace through exercises without sensory or pacing friction, and
-        enter active practice without early drop-off.
+      <p>
+        This study examines usability and human factors bottlenecks across Duolingo’s primary learning flow and translates empirical findings into targeted navigation, pacing, and feedback improvements.
       </p>
     </section>
 
-    <section id="redesign">
-      <h2>2. Key Redesign Directions</h2>
-      <div class="pillar-list">
-        <article class="pillar-card">
-          <h3>Navigation &amp; Information Architecture</h3>
-          <p class="muted">
-            Clarifying top-level sections and grouping related learning functions so users can locate
-            core destinations with less search effort.
-          </p>
-          <ul>
-            <li>Streamline primary navigation into clear, predictable destinations (such as Home, Review, Progress, and Profile).</li>
-            <li>Separate skill-focused review and progress tracking so learners can inspect growth and target weak areas directly.</li>
-          </ul>
-        </article>
+    <!-- 2. Research Method & Process -->
+    <section id="method-process" class="section">
+      <h2 class="section-heading">2. Research Method &amp; Process</h2>
+      <p>
+        We combined expert evaluation, quantitative icon comprehension testing, and moderated usability sessions before moving into iterative UI prototyping.
+      </p>
+      <ul class="process-list">
+        <li class="process-row">
+          <span class="process-step">01. Heuristic Audit</span>
+          <span class="process-desc">Evaluated core screens against usability heuristics and cognitive load principles to log severity-rated friction points.</span>
+        </li>
+        <li class="process-row">
+          <span class="process-step">02. Icon Recognition</span>
+          <span class="process-desc">Tested learner comprehension and ambiguity across key navigation and status icons (N = [X]).</span>
+        </li>
+        <li class="process-row">
+          <span class="process-step">03. Usability Testing</span>
+          <span class="process-desc">Observed task completion, hesitation points, and reactions to lesson pacing and error feedback (N = [X]).</span>
+        </li>
+        <li class="process-row">
+          <span class="process-step">04. Redesign &amp; Iteration</span>
+          <span class="process-desc">Built targeted wireframes and interactive Figma flows addressing high-priority navigation and control gaps.</span>
+        </li>
+      </ul>
+    </section>
 
-        <article class="pillar-card">
-          <h3>Lesson Flow &amp; Animation Control</h3>
-          <p class="muted">
-            Supporting learner autonomy over pacing, transitions, and sensory feedback during active
-            practice.
-          </p>
-          <ul>
-            <li>Give learners clearer control over animations, sound cues, and transition pacing during lessons.</li>
-            <li>Provide clear, actionable feedback on errors so learners understand why an item was missed before moving on.</li>
-          </ul>
-        </article>
+    <!-- 3. Key Findings & Data -->
+    <section id="findings-data" class="section">
+      <h2 class="section-heading">3. Key Findings &amp; Data</h2>
+      <p>
+        Across evaluation and testing sessions, friction clustered around three areas: top-level destination clarity, learner control over motion and sound during lessons, and diagnostic clarity after errors.
+      </p>
 
-        <article class="pillar-card">
-          <h3>Onboarding &amp; Sign-up Simplification</h3>
-          <p class="muted">
-            Reducing upfront friction so new learners can reach their first lesson quickly.
-          </p>
-          <ul>
-            <li>Prioritize essential setup steps (language and starting level) before prompting for account creation.</li>
-            <li>Allow learners to defer non-essential setup and explore core value first.</li>
-          </ul>
-        </article>
+      <div class="metrics-line">
+        <div class="metric-cell">
+          <div class="metric-num">[XX%]</div>
+          <div class="metric-caption">Icon misinterpretation rate on [target icon / flow]</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">[X / Y]</div>
+          <div class="metric-caption">Participants experiencing pacing or animation friction</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">[XX%]</div>
+          <div class="metric-caption">Task completion rate on [targeted review/navigation task]</div>
+        </div>
+      </div>
+
+      <ul class="line-list">
+        <li><strong>Navigation &amp; Information Architecture:</strong> Overlapping entry points for practice, review, and progress made targeted skill recovery less direct.</li>
+        <li><strong>Lesson Flow &amp; Sensory Control:</strong> Fixed animation timing and sudden audio/visual cues interrupted focus during sentence construction and error recovery.</li>
+        <li><strong>Error Feedback Clarity:</strong> Brief or generic correction states left learners unsure of the underlying grammar or usage rule behind a mistake.</li>
+      </ul>
+
+      <blockquote class="quote-line">
+        “[Insert representative participant quote illustrating confusion or pacing friction during a lesson or navigation task.]” — Participant [P#]
+      </blockquote>
+
+      <div class="figure-block">
+        <div class="figure-frame">
+          [Insert Chart / Data Table Image: Icon Recognition Accuracy &amp; Heuristic Severity Breakdown]
+        </div>
+        <p class="figure-caption">Figure 1. Summary of icon recognition accuracy and heuristic issue distribution across core screens.</p>
       </div>
     </section>
 
-    <section id="future-work">
-      <h2>3. Limitations &amp; Future Research</h2>
-      <p class="muted">
-        Early-stage evaluation benefits from expanding participant sample diversity, pairing
-        self-report impressions with objective behavioral metrics (such as task completion time and
-        error rates), and comparing controlled flow variations across repeated sessions.
+    <!-- 4. Data Analysis -->
+    <section id="data-analysis" class="section">
+      <h2 class="section-heading">4. Data Analysis</h2>
+      <p>
+        Quantitative task metrics and icon accuracy scores were cross-referenced with qualitative observation notes and severity ratings to prioritize fixes with the highest impact on learner autonomy and task efficiency.
+      </p>
+      <ul class="line-list">
+        <li><strong>Severity &amp; Frequency Mapping:</strong> Grouped heuristic findings by severity level and recurring user pain points rather than treating isolated edge cases equally.</li>
+        <li><strong>Behavioral Pattern Coding:</strong> Categorized usability transcripts by error type, back-tracking behavior, and verbalized uncertainty during lesson transitions.</li>
+        <li><strong>Root-Cause Synthesis:</strong> Distinguished surface visual preferences from structural interaction bottlenecks such as hidden controls or ambiguous labels.</li>
+      </ul>
+
+      <div class="figure-block">
+        <div class="figure-frame">
+          [Insert Synthesis Diagram / Affinity or Severity Matrix Image]
+        </div>
+        <p class="figure-caption">Figure 2. Cross-method synthesis connecting usability observations to core interaction themes.</p>
+      </div>
+    </section>
+
+    <!-- 5. Redesign -->
+    <section id="redesign" class="section">
+      <h2 class="section-heading">5. Redesign</h2>
+      <p>
+        Based on the synthesized findings, the Figma redesign focuses on clearer destination structure, accessible lesson pacing/sensory controls, and more informative error feedback.
+      </p>
+
+      <h3 class="sub-heading">5.1 Navigation &amp; Information Architecture</h3>
+      <p>
+        Clarified top-level navigation labels and separated skill review from progress tracking so learners can move directly between active lessons and targeted practice.
+      </p>
+      <div class="comparison-grid">
+        <div>
+          <div class="comp-label">Before (Current Flow)</div>
+          <div class="comp-screen">[Insert Current Navigation Screenshot]</div>
+          <p>Ambiguous labels and overlapping destinations increase search effort.</p>
+        </div>
+        <div>
+          <div class="comp-label">After (Redesign)</div>
+          <div class="comp-screen">[Insert Redesigned Navigation Figma Screen]</div>
+          <p>Distinct destinations and clearer labels support faster orientation.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">5.2 Lesson Flow, Sensory Control &amp; Feedback</h3>
+      <p>
+        Introduced clearer controls over pacing and sensory cues during exercises, paired with concise explanations when learners miss an item.
+      </p>
+      <div class="comparison-grid">
+        <div>
+          <div class="comp-label">Before (Current Flow)</div>
+          <div class="comp-screen">[Insert Current Lesson / Feedback Screenshot]</div>
+          <p>Rigid transition rhythm and minimal error explanation slow recovery.</p>
+        </div>
+        <div>
+          <div class="comp-label">After (Redesign)</div>
+          <div class="comp-screen">[Insert Redesigned Lesson / Feedback Figma Screen]</div>
+          <p>Adjustable pacing/sensory options and actionable error context.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Results & Discussion -->
+    <section id="results-discussion" class="section">
+      <h2 class="section-heading">6. Results &amp; Discussion</h2>
+      <p>
+        Redesigning around cognitive load and learner control shows how small structural adjustments—such as clearer destination boundaries and explicit pacing/feedback cues—can make high-frequency learning loops less fatiguing without losing the motivating energy of the product.
+      </p>
+      <p>
+        A key design trade-off lies between keeping interfaces concise on small mobile screens while providing enough context and control for deliberate practice. Future iterations should evaluate these trade-offs across both novice and long-term habitual learners.
       </p>
     </section>
+
+    <!-- 7. Limitations -->
+    <section id="limitations" class="section">
+      <h2 class="section-heading">7. Limitations</h2>
+      <ul class="line-list">
+        <li><strong>Sample Size &amp; Demographics:</strong> Findings are based on a relatively small participant sample within a course timeframe, which limits broad generalization across all proficiency levels and languages.</li>
+        <li><strong>Short-Term Observation Window:</strong> Brief evaluation sessions capture immediate comprehension and task friction better than long-term habit formation or multi-week retention.</li>
+        <li><strong>Prototype Scope:</strong> Figma prototypes model key interaction states rather than full backend personalization, adaptive spaced repetition, or production edge cases.</li>
+      </ul>
+    </section>
+
+    <!-- 8. References -->
+    <section id="references" class="section">
+      <h2 class="section-heading">8. References</h2>
+      <ol class="ref-list">
+        <li>Nielsen, J. (1994). <em>Enhancing the explanatory power of usability heuristics</em>. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems, 152–158.</li>
+        <li>Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <em>Cognitive Science</em>, 12(2), 257–285.</li>
+        <li>[Add additional academic papers, human factors standards, or course readings cited in your study.]</li>
+      </ol>
+    </section>
+
   </main>
+
 </body>
 </html>
