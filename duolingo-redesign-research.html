@@ -13,7 +13,7 @@
       --text-muted: #737373;
       --border: #e5e5e5;
       --border-strong: #cccccc;
-      --max-width: 860px;
+      --max-width: 880px;
     }
 
     * {
@@ -40,16 +40,16 @@
       text-decoration: none;
     }
 
-    /* Top Navigation */
+    /* Top Navigation (Aligned with Home Header Structure) */
     .site-header {
-      border-bottom: 1px solid var(--border);
+      width: 100%;
       background-color: var(--bg);
     }
 
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 20px 28px;
+      padding: 24px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -75,7 +75,7 @@
     .container {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 64px 28px 96px;
+      padding: 56px 32px 96px;
     }
 
     /* Title & Subtitle */
@@ -85,8 +85,8 @@
     }
 
     .case-title {
-      font-size: 46px;
-      line-height: 1.14;
+      font-size: 54px;
+      line-height: 1.1;
       font-weight: 700;
       letter-spacing: -0.03em;
       margin-bottom: 16px;
@@ -97,7 +97,7 @@
       font-size: 18px;
       line-height: 1.62;
       color: var(--text-secondary);
-      max-width: 760px;
+      max-width: 780px;
     }
 
     /* Single-Line Metadata Strip */
@@ -130,20 +130,20 @@
       color: var(--border-strong);
     }
 
-    /* Long Hero Banner Image */
+    /* Large Borderless Duolingo Banner */
     .hero-banner {
-      margin: 28px 0 12px;
-      border-bottom: 1px solid var(--border);
+      margin: 36px 0 12px;
       padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
     }
 
     .hero-banner img {
       width: 100%;
-      height: 290px;
-      object-fit: cover;
+      max-height: 440px;
+      object-fit: contain;
       display: block;
-      border: 1px solid var(--border);
-      background-color: var(--surface-subtle);
+      border: none;
+      background: transparent;
     }
 
     .img-note {
@@ -240,28 +240,38 @@
       color: var(--text-secondary);
     }
 
-    /* Participant Side-by-Side Row with Character Image */
-    .participant-card-row {
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 20px;
-      align-items: center;
-      padding: 18px 0;
+    /* Participant Item with Tiny Avatar Below Text */
+    .participant-item {
+      padding: 16px 0;
       border-bottom: 1px solid var(--border);
     }
 
-    .participant-avatar-box {
-      width: 150px;
-      height: 150px;
+    .p-id {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .p-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .mini-avatar-frame {
+      width: 44px;
+      height: 44px;
       border: 1px solid var(--border);
       background-color: var(--surface-subtle);
       overflow: hidden;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
-    .participant-avatar-box img {
+    .mini-avatar-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -273,7 +283,7 @@
       width: 400% !important;
       max-width: none !important;
       margin-left: 148%;
-      transform: scale(1.06);
+      transform: scale(1.08);
       transform-origin: top center;
     }
 
@@ -281,7 +291,7 @@
       width: 400% !important;
       max-width: none !important;
       margin-left: 50%;
-      transform: scale(1.06);
+      transform: scale(1.08);
       transform-origin: top center;
     }
 
@@ -289,7 +299,7 @@
       width: 400% !important;
       max-width: none !important;
       margin-left: -48%;
-      transform: scale(1.06);
+      transform: scale(1.08);
       transform-origin: top center;
     }
 
@@ -297,22 +307,8 @@
       width: 400% !important;
       max-width: none !important;
       margin-left: -146%;
-      transform: scale(1.06);
+      transform: scale(1.08);
       transform-origin: top center;
-    }
-
-    .p-id {
-      display: block;
-      font-size: 16px;
-      font-weight: 650;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .p-desc {
-      font-size: 15px;
-      color: var(--text-secondary);
-      margin-bottom: 0;
     }
 
     /* Metrics Line */
@@ -459,18 +455,25 @@
     }
 
     @media (max-width: 760px) {
+      .nav-inner {
+        padding: 20px 24px;
+      }
+
+      .container {
+        padding: 44px 24px 80px;
+      }
+
       .case-title {
-        font-size: 34px;
+        font-size: 38px;
       }
 
       .metrics-line {
         grid-template-columns: 1fr 1fr;
       }
 
-      .process-row,
-      .participant-card-row {
+      .process-row {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 6px;
       }
 
       .redesign-pair {
@@ -522,10 +525,9 @@
       <span class="meta-item"><span class="meta-label">Deliverables:</span> <span class="meta-value">Research Paper, Redesign Concept Prototype</span></span>
     </div>
 
-    <!-- Long Duolingo Banner Image -->
+    <!-- Large Borderless Duolingo Banner -->
     <div class="hero-banner">
       <img src="duolingo-banner.png" alt="Duolingo brand visual banner" />
-      <p class="img-note">Duolingo visual identity banner for mobile language-learning usability &amp; interface redesign evaluation.</p>
     </div>
 
     <!-- 1. Overview -->
@@ -574,43 +576,35 @@
       </p>
 
       <div class="line-list">
-        <div class="participant-card-row">
-          <div class="participant-avatar-box">
+        <div class="participant-item">
+          <span class="p-id">Participant 1</span>
+          <p class="p-desc">27-year-old male native Mexican Spanish speaker proficient in English; had briefly used Duolingo while preparing for a trip to Japan and was sensitive to drill repetition, unclear character roles, and virtual vs. real-money pricing cues.</p>
+          <div class="mini-avatar-frame">
             <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 1" class="crop-p1" />
           </div>
-          <div>
-            <span class="p-id">Participant 1</span>
-            <p class="p-desc">27-year-old male native Mexican Spanish speaker proficient in English; had briefly used Duolingo while preparing for a trip to Japan and was sensitive to drill repetition, unclear character roles, and virtual vs. real-money pricing cues.</p>
-          </div>
         </div>
 
-        <div class="participant-card-row">
-          <div class="participant-avatar-box">
+        <div class="participant-item">
+          <span class="p-id">Participant 2</span>
+          <p class="p-desc">29-year-old male native English speaker proficient in Korean and Japanese; first-time Duolingo user who navigated quickly but noted multi-tap Continue friction and repetitive post-question animations.</p>
+          <div class="mini-avatar-frame">
             <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 2" class="crop-p2" />
           </div>
-          <div>
-            <span class="p-id">Participant 2</span>
-            <p class="p-desc">29-year-old male native English speaker proficient in Korean and Japanese; first-time Duolingo user who navigated quickly but noted multi-tap Continue friction and repetitive post-question animations.</p>
-          </div>
         </div>
 
-        <div class="participant-card-row">
-          <div class="participant-avatar-box">
+        <div class="participant-item">
+          <span class="p-id">Participant 3</span>
+          <p class="p-desc">Female participant in her 30s whose native language was Korean; had previously used Duolingo but stopped due to reduced motivation, and focused on linear unit locking, profile placement, and word-level mastery feedback.</p>
+          <div class="mini-avatar-frame">
             <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 3" class="crop-p3" />
           </div>
-          <div>
-            <span class="p-id">Participant 3</span>
-            <p class="p-desc">Female participant in her 30s whose native language was Korean; had previously used Duolingo but stopped due to reduced motivation, and focused on linear unit locking, profile placement, and word-level mastery feedback.</p>
-          </div>
         </div>
 
-        <div class="participant-card-row">
-          <div class="participant-avatar-box">
+        <div class="participant-item">
+          <span class="p-id">Participant 4</span>
+          <p class="p-desc">29-year-old female native Korean speaker fluent in English with experience in several additional languages; installed Duolingo over a year earlier for a few days before switching to another language app, highlighting third-language native UI gaps, course deletion limits, and buried progress/review views.</p>
+          <div class="mini-avatar-frame">
             <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 4" class="crop-p4" />
-          </div>
-          <div>
-            <span class="p-id">Participant 4</span>
-            <p class="p-desc">29-year-old female native Korean speaker fluent in English with experience in several additional languages; installed Duolingo over a year earlier for a few days before switching to another language app, highlighting third-language native UI gaps, course deletion limits, and buried progress/review views.</p>
           </div>
         </div>
       </div>
