@@ -9,8 +9,8 @@
       --bg: #ffffff;
       --surface-subtle: #fafafa;
       --text-primary: #141414;
-      --text-secondary: #474747;
-      --text-muted: #737373;
+      --text-secondary: #4a4a4a;
+      --text-muted: #767676;
       --border: #e5e5e5;
       --border-strong: #cccccc;
       --max-width: 880px;
@@ -29,7 +29,7 @@
     body {
       background-color: var(--bg);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 16px;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
@@ -40,10 +40,11 @@
       text-decoration: none;
     }
 
-    /* Top Navigation (Matches Home Header) */
+    /* Top Navigation (Aligned with Home Header) */
     .site-header {
       width: 100%;
       background-color: var(--bg);
+      border-bottom: 1px solid transparent;
     }
 
     .nav-inner {
@@ -56,11 +57,18 @@
     }
 
     .brand-name {
+      display: inline-block;
       font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--text-primary);
+      cursor: pointer;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .brand-name:hover {
+      opacity: 0.65;
     }
 
     .nav-links {
@@ -69,11 +77,23 @@
       gap: 28px;
       list-style: none;
       font-size: 14px;
+      font-weight: 400;
       color: var(--text-muted);
     }
 
-    .nav-links a:hover {
+    .nav-links a {
+      display: inline-block;
+      padding-bottom: 2px;
+      color: var(--text-muted);
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
       color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
     }
 
     /* Main Container */
@@ -239,30 +259,30 @@
       color: var(--text-secondary);
     }
 
-    /* Participant Block: Image on Left, Description Beside It */
+    /* Participant Block: Larger Image on Left, Description Beside It */
     .participant-block {
-      padding: 18px 0;
+      padding: 22px 0;
       border-bottom: 1px solid var(--border);
     }
 
     .p-id {
       display: block;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 650;
       color: var(--text-primary);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .p-row {
       display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 18px;
+      grid-template-columns: 136px 1fr;
+      gap: 24px;
       align-items: center;
     }
 
     .p-avatar {
-      width: 76px;
-      height: 76px;
+      width: 136px;
+      height: 136px;
       border: 1px solid var(--border);
       background-color: var(--surface-subtle);
       overflow: hidden;
@@ -396,6 +416,12 @@
       margin-bottom: 10px;
     }
 
+    /* Borderless Image Modifier for Lesson Quick Settings */
+    .single-screen-block img.borderless-img {
+      border: none;
+      background-color: transparent;
+    }
+
     .pair-label {
       font-size: 12px;
       font-weight: 600;
@@ -446,13 +472,13 @@
       }
 
       .p-row {
-        grid-template-columns: 64px 1fr;
-        gap: 14px;
+        grid-template-columns: 108px 1fr;
+        gap: 16px;
       }
 
       .p-avatar {
-        width: 64px;
-        height: 64px;
+        width: 108px;
+        height: 108px;
       }
     }
 
@@ -838,7 +864,7 @@
 
       <div class="single-screen-block">
         <div class="pair-label">Lesson Quick Settings</div>
-        <img src="fig3-lesson-settings.png" alt="Lesson Settings screen with Animations toggle and Sound effects slider" />
+        <img src="fig3-lesson-settings.png" alt="Lesson Settings screen with Animations toggle and Sound effects slider" class="borderless-img" />
         <p>Direct controls to toggle animations and fine-tune sound effects volume during practice.</p>
       </div>
 
