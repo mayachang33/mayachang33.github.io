@@ -40,7 +40,7 @@
       text-decoration: none;
     }
 
-    /* Top Navigation (Matches Home Structure) */
+    /* Top Navigation */
     .site-header {
       border-bottom: 1px solid var(--border);
       background-color: var(--bg);
@@ -100,7 +100,7 @@
       max-width: 760px;
     }
 
-    /* Single-Line / Inline Metadata Strip */
+    /* Single-Line Metadata Strip */
     .meta-strip {
       display: flex;
       flex-wrap: wrap;
@@ -143,6 +143,7 @@
       object-fit: cover;
       display: block;
       border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
     }
 
     .img-note {
@@ -239,31 +240,79 @@
       color: var(--text-secondary);
     }
 
-    /* Participant Visual & Roster */
-    .participant-visual {
-      margin: 18px 0 22px;
-    }
-
-    .participant-visual img {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
-      display: block;
-      border: 1px solid var(--border);
-    }
-
-    .participant-row {
+    /* Participant Side-by-Side Row with Character Image */
+    .participant-card-row {
       display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 16px;
-      padding: 14px 0;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 18px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 15px;
+    }
+
+    .participant-avatar-box {
+      width: 150px;
+      height: 150px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .participant-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .crop-p1 {
+      width: 400% !important;
+      max-width: none !important;
+      margin-left: 148%;
+      transform: scale(1.06);
+      transform-origin: top center;
+    }
+
+    .crop-p2 {
+      width: 400% !important;
+      max-width: none !important;
+      margin-left: 50%;
+      transform: scale(1.06);
+      transform-origin: top center;
+    }
+
+    .crop-p3 {
+      width: 400% !important;
+      max-width: none !important;
+      margin-left: -48%;
+      transform: scale(1.06);
+      transform-origin: top center;
+    }
+
+    .crop-p4 {
+      width: 400% !important;
+      max-width: none !important;
+      margin-left: -146%;
+      transform: scale(1.06);
+      transform-origin: top center;
     }
 
     .p-id {
+      display: block;
+      font-size: 16px;
       font-weight: 650;
       color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .p-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
     }
 
     /* Metrics Line */
@@ -353,6 +402,7 @@
       width: 100%;
       display: block;
       border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
     }
 
     .figure-caption {
@@ -377,6 +427,7 @@
       object-fit: cover;
       display: block;
       border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
       margin-bottom: 10px;
     }
 
@@ -417,9 +468,9 @@
       }
 
       .process-row,
-      .participant-row {
+      .participant-card-row {
         grid-template-columns: 1fr;
-        gap: 6px;
+        gap: 12px;
       }
 
       .redesign-pair {
@@ -473,11 +524,8 @@
 
     <!-- Long Duolingo Banner Image -->
     <div class="hero-banner">
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Duolingo_logo_%282019%29.svg/1280px-Duolingo_logo_%282019%29.svg.png"
-        alt="Duolingo brand visual banner"
-      />
-      <p class="img-note">Duolingo visual identity reference for mobile language-learning usability &amp; interface redesign evaluation.</p>
+      <img src="duolingo-banner.png" alt="Duolingo brand visual banner" />
+      <p class="img-note">Duolingo visual identity banner for mobile language-learning usability &amp; interface redesign evaluation.</p>
     </div>
 
     <!-- 1. Overview -->
@@ -525,29 +573,48 @@
         Four participants took part in both the initial evaluation and the redesign evaluation. The group consisted of two male and two female participants with varied language backgrounds and prior experience with Duolingo, providing perspectives from both new and returning users.
       </p>
 
-      <div class="participant-visual">
-        <img src="watermarked_img_3915768602560601317.jpg" alt="AI-generated portraits representing the four study participants" />
-        <p class="img-note">AI-generated participant portraits (4 participants: P1–P4).</p>
-      </div>
-
       <div class="line-list">
-        <div class="participant-row">
-          <span class="p-id">Participant 1</span>
-          <p>27-year-old male native Mexican Spanish speaker proficient in English; had briefly used Duolingo while preparing for a trip to Japan and was sensitive to drill repetition, unclear character roles, and virtual vs. real-money pricing cues.</p>
+        <div class="participant-card-row">
+          <div class="participant-avatar-box">
+            <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 1" class="crop-p1" />
+          </div>
+          <div>
+            <span class="p-id">Participant 1</span>
+            <p class="p-desc">27-year-old male native Mexican Spanish speaker proficient in English; had briefly used Duolingo while preparing for a trip to Japan and was sensitive to drill repetition, unclear character roles, and virtual vs. real-money pricing cues.</p>
+          </div>
         </div>
-        <div class="participant-row">
-          <span class="p-id">Participant 2</span>
-          <p>29-year-old male native English speaker proficient in Korean and Japanese; first-time Duolingo user who navigated quickly but noted multi-tap Continue friction and repetitive post-question animations.</p>
+
+        <div class="participant-card-row">
+          <div class="participant-avatar-box">
+            <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 2" class="crop-p2" />
+          </div>
+          <div>
+            <span class="p-id">Participant 2</span>
+            <p class="p-desc">29-year-old male native English speaker proficient in Korean and Japanese; first-time Duolingo user who navigated quickly but noted multi-tap Continue friction and repetitive post-question animations.</p>
+          </div>
         </div>
-        <div class="participant-row">
-          <span class="p-id">Participant 3</span>
-          <p>Female participant in her 30s whose native language was Korean; had previously used Duolingo but stopped due to reduced motivation, and focused on linear unit locking, profile placement, and word-level mastery feedback.</p>
+
+        <div class="participant-card-row">
+          <div class="participant-avatar-box">
+            <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 3" class="crop-p3" />
+          </div>
+          <div>
+            <span class="p-id">Participant 3</span>
+            <p class="p-desc">Female participant in her 30s whose native language was Korean; had previously used Duolingo but stopped due to reduced motivation, and focused on linear unit locking, profile placement, and word-level mastery feedback.</p>
+          </div>
         </div>
-        <div class="participant-row">
-          <span class="p-id">Participant 4</span>
-          <p>29-year-old female native Korean speaker fluent in English with experience in several additional languages; installed Duolingo over a year earlier for a few days before switching to another language app, highlighting third-language native UI gaps, course deletion limits, and buried progress/review views.</p>
+
+        <div class="participant-card-row">
+          <div class="participant-avatar-box">
+            <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 4" class="crop-p4" />
+          </div>
+          <div>
+            <span class="p-id">Participant 4</span>
+            <p class="p-desc">29-year-old female native Korean speaker fluent in English with experience in several additional languages; installed Duolingo over a year earlier for a few days before switching to another language app, highlighting third-language native UI gaps, course deletion limits, and buried progress/review views.</p>
+          </div>
         </div>
       </div>
+      <p class="img-note">AI-generated participant portraits (P1–P4).</p>
     </section>
 
     <!-- 4. Key Findings -->
@@ -600,7 +667,7 @@
             </tr>
             <tr>
               <td><strong>Daily &amp; Monthly Quests</strong></td>
-              <td>P4 linked it to in-lesson treasure chests, whereas P2 and P3 saw it as a general rewards chest; P3 questioned how quests and the chest related.</td>
+              <td>P4 linked it to in-lesson treasure chests, whereas P2 and P3 saw it more as a general rewards chest; P3 questioned how quests and the chest related.</td>
             </tr>
             <tr>
               <td><strong>Leaderboards / Achievements</strong></td>
