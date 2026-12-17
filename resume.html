@@ -137,17 +137,20 @@
       margin: 0 0 2.5rem;
     }
 
-    /* Borderless Large PDF Preview */
+    /* Borderless Large Image Preview */
     .resume-preview {
+      display: block;
       width: 100%;
       margin: 0 auto;
+      border: none;
+      background: transparent;
     }
 
-    .resume-preview iframe {
+    .resume-preview img {
       width: 100%;
-      height: 1120px;
-      border: none;
+      height: auto;
       display: block;
+      border: none;
       background: transparent;
     }
 
@@ -163,10 +166,6 @@
     @media (max-width: 760px) {
       main {
         padding: 3.25rem 6% 4rem;
-      }
-
-      .resume-preview iframe {
-        height: 680px;
       }
     }
   </style>
@@ -192,13 +191,9 @@
 
     <p class="resume-meta">Jee won (Maya) Chang · M.S. Human Factors &amp; Ergonomics · UX Research &amp; Operations</p>
 
-    <div class="resume-preview">
-      <iframe
-        src="Jee_Won_Chang_Resume.pdf#toolbar=0&navpanes=0&scrollbar=0"
-        title="Jee won (Maya) Chang Resume Preview"
-        loading="lazy"
-      ></iframe>
-    </div>
+    <a class="resume-preview" href="Jee_Won_Chang_Resume.pdf" target="_blank" rel="noopener" aria-label="Open Resume PDF">
+      <img src="resume-preview.png" alt="Jee won (Maya) Chang Resume Preview" />
+    </a>
   </main>
 
   <footer>
