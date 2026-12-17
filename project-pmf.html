@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startup Early Product Market Fit Research — Jee won (Maya) Chang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-hover: #fcf7f8;
+      --surface-subtle: #fafafa;
+      --text: #161615;
+      --text-primary: #141414;
+      --text-secondary: #4a4a4a;
+      --text-muted: #767676;
+      --muted: #666560;
+      --burgundy: #560015;
+      --burgundy-hover: #3d000f;
+      --line: #eae8e3;
+      --border: #e5e5e5;
+      --border-strong: #cccccc;
+      --max-width: 880px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1.35rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .brand {
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      transition: color 0.15s ease;
+    }
+
+    .brand:hover {
+      color: var(--burgundy);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.85rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 56px 32px 96px;
+    }
+
+    .case-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .case-title {
+      font-size: 56px;
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .case-subtitle {
+      font-size: 18px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      max-width: 780px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .meta-value {
+      color: var(--text-primary);
+    }
+
+    .meta-sep {
+      color: var(--border-strong);
+    }
+
+    .section {
+      padding: 46px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-heading {
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .page-footer-nav {
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .small-projects-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .small-projects-btn:hover {
+      color: var(--burgundy);
+      border-color: var(--burgundy);
+      background-color: var(--surface-hover);
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        padding: 44px 24px 80px;
+      }
+
+      .case-title {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="index.html">JEE WON (MAYA) CHANG</a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="case-header">
+      <h1 class="case-title">Startup Early Product Market Fit Research</h1>
+      <p class="case-subtitle">
+        Mixed-methods UX research, founder mentoring, and product-market fit validation conducted for early-stage startups at DBDLAB.
+      </p>
+    </section>
+
+    <div class="meta-strip" aria-label="Project Metadata">
+      <span class="meta-item"><span class="meta-label">Organization:</span> <span class="meta-value">DBDLAB</span></span>
+      <span class="meta-sep" aria-hidden="true">/</span>
+      <span class="meta-item"><span class="meta-label">Role:</span> <span class="meta-value">UX Research &amp; Operations Manager</span></span>
+      <span class="meta-sep" aria-hidden="true">/</span>
+      <span class="meta-item"><span class="meta-label">Timeline:</span> <span class="meta-value">2025</span></span>
+      <span class="meta-sep" aria-hidden="true">/</span>
+      <span class="meta-item"><span class="meta-label">Domain:</span> <span class="meta-value">Startup PMF, Mixed-Methods UX, GTM Strategy</span></span>
+    </div>
+
+    <section id="overview" class="section">
+      <h2 class="section-heading">1. Overview</h2>
+      <p>Content coming soon.</p>
+    </section>
+
+    <section id="research-process" class="section">
+      <h2 class="section-heading">2. Research Process &amp; Method</h2>
+      <p>Content coming soon.</p>
+    </section>
+
+    <section id="key-findings" class="section">
+      <h2 class="section-heading">3. Key Findings &amp; Mentoring</h2>
+      <p>Content coming soon.</p>
+    </section>
+
+    <section id="impact" class="section">
+      <h2 class="section-heading">4. Impact &amp; Outcomes</h2>
+      <p>Content coming soon.</p>
+
+      <div class="page-footer-nav">
+        <a href="index.html#research-projects" class="small-projects-btn">More Research Projects →</a>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
