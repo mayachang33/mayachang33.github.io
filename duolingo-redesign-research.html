@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duolingo Redesign Research — Jee Won Chang</title>
+  <title>Duolingo Redesign Research — Jee Won (Maya) Chang</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -40,25 +40,26 @@
       text-decoration: none;
     }
 
-    /* Top Navigation (Aligned with Home Header Structure) */
+    /* Top Navigation (Matches Home Header) */
     .site-header {
       width: 100%;
       background-color: var(--bg);
     }
 
     .nav-inner {
-      max-width: 1140px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 24px 32px;
+      padding: 28px 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
     .brand-name {
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--text-primary);
     }
 
@@ -68,7 +69,11 @@
       gap: 28px;
       list-style: none;
       font-size: 14px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
     }
 
     /* Main Container */
@@ -85,8 +90,8 @@
     }
 
     .case-title {
-      font-size: 54px;
-      line-height: 1.1;
+      font-size: 56px;
+      line-height: 1.08;
       font-weight: 700;
       letter-spacing: -0.03em;
       margin-bottom: 16px;
@@ -144,12 +149,6 @@
       display: block;
       border: none;
       background: transparent;
-    }
-
-    .img-note {
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--text-muted);
     }
 
     /* Sections */
@@ -240,9 +239,9 @@
       color: var(--text-secondary);
     }
 
-    /* Participant Item with Tiny Avatar Below Text */
-    .participant-item {
-      padding: 16px 0;
+    /* Participant Block: Image on Left, Description Beside It */
+    .participant-block {
+      padding: 18px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -251,27 +250,25 @@
       font-size: 15.5px;
       font-weight: 650;
       color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .p-desc {
-      font-size: 15px;
-      color: var(--text-secondary);
       margin-bottom: 10px;
     }
 
-    .mini-avatar-frame {
-      width: 44px;
-      height: 44px;
+    .p-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .p-avatar {
+      width: 76px;
+      height: 76px;
       border: 1px solid var(--border);
       background-color: var(--surface-subtle);
       overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .mini-avatar-frame img {
+    .p-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -279,36 +276,10 @@
       display: block;
     }
 
-    .crop-p1 {
-      width: 400% !important;
-      max-width: none !important;
-      margin-left: 148%;
-      transform: scale(1.08);
-      transform-origin: top center;
-    }
-
-    .crop-p2 {
-      width: 400% !important;
-      max-width: none !important;
-      margin-left: 50%;
-      transform: scale(1.08);
-      transform-origin: top center;
-    }
-
-    .crop-p3 {
-      width: 400% !important;
-      max-width: none !important;
-      margin-left: -48%;
-      transform: scale(1.08);
-      transform-origin: top center;
-    }
-
-    .crop-p4 {
-      width: 400% !important;
-      max-width: none !important;
-      margin-left: -146%;
-      transform: scale(1.08);
-      transform-origin: top center;
+    .p-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
     }
 
     /* Metrics Line */
@@ -388,7 +359,7 @@
       color: var(--text-muted);
     }
 
-    /* Images & Redesign Grids */
+    /* Images & Redesign Blocks */
     .figure-block {
       margin: 22px 0;
     }
@@ -396,6 +367,8 @@
     .figure-block img,
     .figure-block iframe {
       width: 100%;
+      max-height: 460px;
+      object-fit: contain;
       display: block;
       border: 1px solid var(--border);
       background-color: var(--surface-subtle);
@@ -407,20 +380,16 @@
       color: var(--text-muted);
     }
 
-    .redesign-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
+    .single-screen-block {
+      margin: 20px 0 26px;
       padding-top: 14px;
-      margin-top: 12px;
-      margin-bottom: 24px;
       border-top: 1px solid var(--border);
     }
 
-    .redesign-pair img {
+    .single-screen-block img {
       width: 100%;
-      height: 260px;
-      object-fit: cover;
+      max-height: 440px;
+      object-fit: contain;
       display: block;
       border: 1px solid var(--border);
       background-color: var(--surface-subtle);
@@ -433,7 +402,7 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .quote-line {
@@ -464,7 +433,7 @@
       }
 
       .case-title {
-        font-size: 38px;
+        font-size: 40px;
       }
 
       .metrics-line {
@@ -476,8 +445,14 @@
         gap: 6px;
       }
 
-      .redesign-pair {
-        grid-template-columns: 1fr;
+      .p-row {
+        grid-template-columns: 64px 1fr;
+        gap: 14px;
+      }
+
+      .p-avatar {
+        width: 64px;
+        height: 64px;
       }
     }
 
@@ -493,7 +468,7 @@
   <!-- Top Navigation -->
   <header class="site-header">
     <nav class="nav-inner" aria-label="Primary Navigation">
-      <a href="index.html" class="brand-name">Jee Won Chang</a>
+      <a href="index.html" class="brand-name">JEE WON (MAYA) CHANG</a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
@@ -576,39 +551,46 @@
       </p>
 
       <div class="line-list">
-        <div class="participant-item">
+        <div class="participant-block">
           <span class="p-id">Participant 1</span>
-          <p class="p-desc">27-year-old male native Mexican Spanish speaker proficient in English; had briefly used Duolingo while preparing for a trip to Japan and was sensitive to drill repetition, unclear character roles, and virtual vs. real-money pricing cues.</p>
-          <div class="mini-avatar-frame">
-            <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 1" class="crop-p1" />
+          <div class="p-row">
+            <div class="p-avatar">
+              <img src="participant-1.png" alt="Participant 1 character portrait" />
+            </div>
+            <p class="p-desc">27-year-old male native Mexican Spanish speaker proficient in English; had briefly used Duolingo while preparing for a trip to Japan and was sensitive to drill repetition, unclear character roles, and virtual vs. real-money pricing cues.</p>
           </div>
         </div>
 
-        <div class="participant-item">
+        <div class="participant-block">
           <span class="p-id">Participant 2</span>
-          <p class="p-desc">29-year-old male native English speaker proficient in Korean and Japanese; first-time Duolingo user who navigated quickly but noted multi-tap Continue friction and repetitive post-question animations.</p>
-          <div class="mini-avatar-frame">
-            <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 2" class="crop-p2" />
+          <div class="p-row">
+            <div class="p-avatar">
+              <img src="participant-2.png" alt="Participant 2 character portrait" />
+            </div>
+            <p class="p-desc">29-year-old male native English speaker proficient in Korean and Japanese; first-time Duolingo user who navigated quickly but noted multi-tap Continue friction and repetitive post-question animations.</p>
           </div>
         </div>
 
-        <div class="participant-item">
+        <div class="participant-block">
           <span class="p-id">Participant 3</span>
-          <p class="p-desc">Female participant in her 30s whose native language was Korean; had previously used Duolingo but stopped due to reduced motivation, and focused on linear unit locking, profile placement, and word-level mastery feedback.</p>
-          <div class="mini-avatar-frame">
-            <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 3" class="crop-p3" />
+          <div class="p-row">
+            <div class="p-avatar">
+              <img src="participant-3.png" alt="Participant 3 character portrait" />
+            </div>
+            <p class="p-desc">Female participant in her 30s whose native language was Korean; had previously used Duolingo but stopped due to reduced motivation, and focused on linear unit locking, profile placement, and word-level mastery feedback.</p>
           </div>
         </div>
 
-        <div class="participant-item">
+        <div class="participant-block">
           <span class="p-id">Participant 4</span>
-          <p class="p-desc">29-year-old female native Korean speaker fluent in English with experience in several additional languages; installed Duolingo over a year earlier for a few days before switching to another language app, highlighting third-language native UI gaps, course deletion limits, and buried progress/review views.</p>
-          <div class="mini-avatar-frame">
-            <img src="watermarked_img_16126370403533250834.png" alt="AI-generated character for Participant 4" class="crop-p4" />
+          <div class="p-row">
+            <div class="p-avatar">
+              <img src="participant-4.png" alt="Participant 4 character portrait" />
+            </div>
+            <p class="p-desc">29-year-old female native Korean speaker fluent in English with experience in several additional languages; installed Duolingo over a year earlier for a few days before switching to another language app, highlighting third-language native UI gaps, course deletion limits, and buried progress/review views.</p>
           </div>
         </div>
       </div>
-      <p class="img-note">AI-generated participant portraits (P1–P4).</p>
     </section>
 
     <!-- 4. Key Findings -->
@@ -847,17 +829,17 @@
       <p>
         Streamlined lesson feedback, added an <strong>Explain My Mistake</strong> view showing user vs. correct answers and meanings, and introduced a <strong>Lesson Settings</strong> control panel for toggling character animations and adjusting sound effect volume.
       </p>
-      <div class="redesign-pair">
-        <div>
-          <div class="pair-label">Lesson Flow &amp; Error Feedback</div>
-          <img src="fig2-lesson-feedback.png" alt="Redesigned Lesson Interface and Explain My Mistake screens" />
-          <p>Cleaner prompt progression, clear error explanation, and concise lesson completion summary.</p>
-        </div>
-        <div>
-          <div class="pair-label">Lesson Quick Settings</div>
-          <img src="fig3-lesson-settings.png" alt="Lesson Settings screen with Animations toggle and Sound effects slider" />
-          <p>Direct controls to toggle animations and fine-tune sound effects volume during practice.</p>
-        </div>
+
+      <div class="single-screen-block">
+        <div class="pair-label">Lesson Flow &amp; Error Feedback</div>
+        <img src="fig2-lesson-feedback.png" alt="Redesigned Lesson Interface and Explain My Mistake screens" />
+        <p>Cleaner prompt progression, clear error explanation, and concise lesson completion summary.</p>
+      </div>
+
+      <div class="single-screen-block">
+        <div class="pair-label">Lesson Quick Settings</div>
+        <img src="fig3-lesson-settings.png" alt="Lesson Settings screen with Animations toggle and Sound effects slider" />
+        <p>Direct controls to toggle animations and fine-tune sound effects volume during practice.</p>
       </div>
 
       <h3 class="sub-heading">6.3 Onboarding and Sign-up Simplification</h3>
