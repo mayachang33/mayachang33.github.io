@@ -221,6 +221,13 @@
       color: var(--text-muted);
     }
 
+    .code-legend {
+      margin-top: -12px;
+      margin-bottom: 22px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
     /* Overview Split with Dual Paper Previews */
     .overview-split {
       display: grid;
@@ -362,41 +369,46 @@
       margin-bottom: 0;
     }
 
-    /* Metrics Line */
-    .metrics-line {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--border);
+    /* Theme Group Blocks in Key Findings */
+    .theme-card {
+      padding: 22px 0;
       border-bottom: 1px solid var(--border);
-      margin: 22px 0 24px;
     }
 
-    .metric-cell {
-      padding: 16px 14px;
-      border-right: 1px solid var(--border);
+    .theme-card:last-of-type {
+      border-bottom: none;
     }
 
-    .metric-cell:first-child {
-      padding-left: 0;
-    }
-
-    .metric-cell:last-child {
-      border-right: none;
-      padding-right: 0;
-    }
-
-    .metric-num {
-      font-size: 22px;
-      font-weight: 700;
+    .theme-title {
+      font-size: 17px;
+      font-weight: 650;
       color: var(--text-primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
-    .metric-caption {
-      font-size: 12.5px;
-      line-height: 1.45;
+    .theme-summary {
+      font-size: 14.5px;
       color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .theme-points {
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .theme-points li {
+      margin-bottom: 8px;
+    }
+
+    .theme-points li:last-child {
+      margin-bottom: 0;
+    }
+
+    .theme-points strong {
+      color: var(--text-primary);
+      font-weight: 600;
     }
 
     /* Clean Line Tables */
@@ -434,18 +446,17 @@
 
     .table-caption {
       margin-top: -12px;
-      margin-bottom: 22px;
+      margin-bottom: 10px;
       font-size: 12.5px;
       color: var(--text-muted);
     }
 
     /* Images & Redesign Blocks */
     .figure-block {
-      margin: 22px 0;
+      margin: 20px 0 26px;
     }
 
-    .figure-block img,
-    .figure-block iframe {
+    .figure-block img {
       width: 100%;
       max-height: 460px;
       object-fit: contain;
@@ -454,48 +465,55 @@
       background-color: var(--surface-subtle);
     }
 
+    .figure-block img.borderless-img {
+      border: none;
+      background-color: transparent;
+    }
+
     .figure-caption {
       margin-top: 8px;
       font-size: 13px;
       color: var(--text-muted);
     }
 
-    .single-screen-block {
-      margin: 20px 0 26px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+    /* Results Principles & Takeaway */
+    .principle-block {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .single-screen-block img {
-      width: 100%;
-      max-height: 440px;
-      object-fit: contain;
-      display: block;
-      border: 1px solid var(--border);
-      background-color: var(--surface-subtle);
-      margin-bottom: 10px;
+    .principle-title {
+      font-size: 16.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+      margin-bottom: 6px;
     }
 
-    .single-screen-block img.borderless-img {
-      border: none;
-      background-color: transparent;
-    }
-
-    .pair-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .quote-line {
-      border-left: 2px solid var(--border-strong);
-      padding: 4px 0 4px 16px;
-      margin: 16px 0;
+    .principle-list {
+      padding-left: 18px;
       color: var(--text-secondary);
-      font-style: italic;
+      font-size: 15px;
+    }
+
+    .principle-list li {
+      margin-bottom: 6px;
+    }
+
+    .principle-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .overall-takeaway {
+      margin-top: 22px;
+      padding: 16px 18px;
+      background-color: var(--surface-subtle);
+      border-left: 3px solid var(--burgundy);
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .overall-takeaway strong {
+      color: var(--text-primary);
     }
 
     /* Unnumbered Reference List */
@@ -559,10 +577,6 @@
         font-size: 40px;
       }
 
-      .metrics-line {
-        grid-template-columns: 1fr 1fr;
-      }
-
       .process-row {
         grid-template-columns: 1fr;
         gap: 6px;
@@ -581,10 +595,6 @@
 
     @media (max-width: 520px) {
       .paper-preview-stack {
-        grid-template-columns: 1fr;
-      }
-
-      .metrics-line {
         grid-template-columns: 1fr;
       }
     }
@@ -618,7 +628,7 @@
       <span class="meta-sep" aria-hidden="true">/</span>
       <span class="meta-item"><span class="meta-label">Role:</span> <span class="meta-value">UX Researcher &amp; UI Designer</span></span>
       <span class="meta-sep" aria-hidden="true">/</span>
-      <span class="meta-item"><span class="meta-label">Timeline:</span> <span class="meta-value">09–12 2026</span></span>
+      <span class="meta-item"><span class="meta-label">Timeline:</span> <span class="meta-value">Sep–Dec 2026</span></span>
       <span class="meta-sep" aria-hidden="true">/</span>
       <span class="meta-item"><span class="meta-label">Domain:</span> <span class="meta-value">EdTech, Mobile App UX, UI Design</span></span>
       <span class="meta-sep" aria-hidden="true">/</span>
@@ -639,7 +649,7 @@
             This study examined usability issues in Duolingo and proposed interface redesigns based on human factors principles. An initial heuristic evaluation and exploratory interviews with four participants identified concerns related to navigation, lesson interactions, and onboarding.
           </p>
           <p>
-            Three redesign concepts were developed to address these issues: Navigation and Information Architecture, Lesson Flow and Animation Control, and Onboarding and Sign-up Simplification. The same four participants subsequently evaluated the redesigned prototypes using a five-point Likert scale, yielding positive evaluations across all measured areas (overall mean = 4.25).
+            Three redesigns were developed to address these issues: Navigation and Information Architecture, Lesson Flow and Animation Control, and Onboarding and Sign-up Simplification. The same four participants subsequently evaluated the redesigned prototypes using a five-point Likert scale, yielding positive evaluations across all measured areas (overall mean = 4.25).
           </p>
         </div>
 
@@ -667,7 +677,7 @@
     <section id="research-process-method" class="section">
       <h2 class="section-heading">2. Research Process &amp; Method</h2>
       <p>
-        The study used a mixed qualitative and descriptive evaluation approach. An initial heuristic evaluation and exploratory interviews were conducted to identify usability concerns. Based on the findings, three interface redesigns were developed in Figma. The redesigned prototypes were then evaluated by the same four participants using a five-point Likert scale (1 = Strongly Disagree; 5 = Strongly Agree).
+        The study used a mixed qualitative and descriptive evaluation approach. An initial heuristic evaluation and exploratory interviews were conducted to identify usability concerns. Based on the findings, three redesigns were developed in Figma and evaluated by the same four participants using a five-point Likert scale (1 = Strongly Disagree; 5 = Strongly Agree).
       </p>
 
       <ul class="process-list">
@@ -681,7 +691,7 @@
         </li>
         <li class="process-row">
           <span class="process-step">03. Redesign (Figma)</span>
-          <span class="process-desc">Developed 3 interface concepts in Figma targeting navigation/IA, lesson flow/animation/sound control, and simplified onboarding.</span>
+          <span class="process-desc">Developed 3 redesigns in Figma targeting navigation/IA, lesson flow/animation/sound control, and simplified onboarding.</span>
         </li>
         <li class="process-row">
           <span class="process-step">04. Prototype Review</span>
@@ -694,7 +704,7 @@
     <section id="participant-profile" class="section">
       <h2 class="section-heading">3. Participant Profile</h2>
       <p>
-        Four participants took part in both the initial evaluation and the redesign evaluation. The group consisted of two male and two female participants with varied language backgrounds and prior experience with Duolingo, providing perspectives from both new and returning users.
+        Four participants took part in both the initial evaluation and the redesign evaluation, bringing varied language backgrounds and prior experience with Duolingo.
       </p>
 
       <div class="line-list">
@@ -704,7 +714,7 @@
             <div class="p-avatar">
               <img src="participant-1.png" alt="Participant 1 character portrait" />
             </div>
-            <p class="p-desc">27-year-old male native Mexican Spanish speaker proficient in English; had briefly used Duolingo while preparing for a trip to Japan and was sensitive to drill repetition, unclear character roles, and virtual vs. real-money pricing cues.</p>
+            <p class="p-desc">27-year-old male; native Mexican Spanish speaker proficient in English with brief prior Duolingo use while preparing for a trip to Japan.</p>
           </div>
         </div>
 
@@ -714,7 +724,7 @@
             <div class="p-avatar">
               <img src="participant-2.png" alt="Participant 2 character portrait" />
             </div>
-            <p class="p-desc">29-year-old male native English speaker proficient in Korean and Japanese; first-time Duolingo user who navigated quickly but noted multi-tap Continue friction and repetitive post-question animations.</p>
+            <p class="p-desc">29-year-old male; native English speaker proficient in Korean and Japanese with no prior Duolingo experience.</p>
           </div>
         </div>
 
@@ -724,7 +734,7 @@
             <div class="p-avatar">
               <img src="participant-3.png" alt="Participant 3 character portrait" />
             </div>
-            <p class="p-desc">Female participant in her 30s whose native language was Korean; had previously used Duolingo but stopped due to reduced motivation, and focused on linear unit locking, profile placement, and word-level mastery feedback.</p>
+            <p class="p-desc">Female in her 30s; native Korean speaker who had previously used Duolingo before stepping away.</p>
           </div>
         </div>
 
@@ -734,7 +744,7 @@
             <div class="p-avatar">
               <img src="participant-4.png" alt="Participant 4 character portrait" />
             </div>
-            <p class="p-desc">29-year-old female native Korean speaker fluent in English with experience in several additional languages; installed Duolingo over a year earlier for a few days before switching to another language app, highlighting third-language native UI gaps, course deletion limits, and buried progress/review views.</p>
+            <p class="p-desc">29-year-old female; native Korean speaker fluent in English with experience in several additional languages and brief past Duolingo use.</p>
           </div>
         </div>
       </div>
@@ -745,136 +755,54 @@
     <section id="key-findings" class="section">
       <h2 class="section-heading">4. Key Findings</h2>
       <p>
-        Usability findings were severity-rated using <strong>Jakob Nielsen’s 5-point usability severity scale (0–4)</strong>, accounting for issue frequency, user impact, and persistence across tasks.
+        Findings are grouped into four clear themes so anyone reading for the first time can see what broke down during exploration and lessons, and why it mattered.
       </p>
 
-      <div class="metrics-line">
-        <div class="metric-cell">
-          <div class="metric-num">4 / 5</div>
-          <div class="metric-caption">P4 difficulty rating locating learning progress (0 = very easy, 5 = very difficult)</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-num">4 / 4</div>
-          <div class="metric-caption">Participants recognizing Home icon; 5 other bottom-bar icons showed blind ambiguity</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-num">3 / 4</div>
-          <div class="metric-caption">Participants noting repetitive animations or multi-tap pacing friction in lessons</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-num">9 Issues</div>
-          <div class="metric-caption">F1–F9 consolidated across 4 human factors themes (Severity 2–4)</div>
-        </div>
+      <div class="theme-card">
+        <h3 class="theme-title">Theme 1: Icons &amp; Signifiers Were Hard to Decode at First Glance</h3>
+        <p class="theme-summary">Users recognized the main Home icon, but several other icons, badges, and store prices had unclear meanings.</p>
+        <ul class="theme-points">
+          <li><strong>Bottom navigation ambiguity:</strong> Quests, leaderboards, social feed, paid subscription prompts, and the overflow menu did not always match what users expected on blind inspection.</li>
+          <li><strong>Currency &amp; badge confusion:</strong> Virtual gems and real-money dollar prices felt easy to mix up in the store, and a pink battery icon ("25") appeared without clear explanation.</li>
+          <li><strong>Unexpected profile placement:</strong> Users looked for profile access in familiar spots rather than a top-left character avatar.</li>
+        </ul>
       </div>
 
-      <!-- 4.1 -->
-      <h3 class="sub-heading">4.1 Theme 1: Poor Icon and Signifier Comprehension (F1, F5, F8)</h3>
-      <div class="lens-line">
-        <strong>Theoretical Lens:</strong> Nielsen H2 (Match Between System and the Real World) &amp; H4 (Consistency and Standards); HFE Language and Comprehension, Mental Models, Conceptual Clarity.
+      <div class="theme-card">
+        <h3 class="theme-title">Theme 2: Rigid Progression Limited Control &amp; Flexibility</h3>
+        <p class="theme-summary">A strict step-by-step path made it harder to see the big picture, jump to useful topics, or move at a natural pace.</p>
+        <ul class="theme-points">
+          <li><strong>Long or rigid setup &amp; path:</strong> Onboarding felt lengthy or disorienting without clear skipping, and the linear path made it hard to browse topics or jump straight to practical phrases.</li>
+          <li><strong>Course &amp; language constraints:</strong> Managing or removing added courses and setting a preferred native interface language for additional languages felt restrictive.</li>
+          <li><strong>Too many manual taps:</strong> Repeatedly tapping Continue to advance through steps slowed down momentum.</li>
+        </ul>
       </div>
-      <p>
-        Rather than being solely a memory issue, Duolingo’s navigation bar and status icons showed comprehension breakdowns at initial perception when visual metaphors did not map directly to expected destinations. While all four participants recognized the Home birdhouse icon, blind recognition across the remaining bottom-bar icons varied widely.
-      </p>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Bottom-Bar Function</th>
-              <th>Participant Blind Interpretation &amp; Breakdown</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Main Learning Path (Home)</strong></td>
-              <td>Recognized by P1–P4 as the home button, though P3 noted the linear path screen itself did not resemble a traditional home screen.</td>
-            </tr>
-            <tr>
-              <td><strong>Daily &amp; Monthly Quests</strong></td>
-              <td>P4 linked it to in-lesson treasure chests, whereas P2 and P3 saw it more as a general rewards chest; P3 questioned how quests and the chest related.</td>
-            </tr>
-            <tr>
-              <td><strong>Leaderboards / Achievements</strong></td>
-              <td>P1 had "no clue what the heck this is." P4 expected an achievement reward screen and felt confused when states updated only after finishing a lesson.</td>
-            </tr>
-            <tr>
-              <td><strong>Social / Friend Activity Feed</strong></td>
-              <td>P4 expected a place to save or review favorite words and study notes; finding a social feed felt unexpected and unclear in purpose. P1 also questioned the heart icon.</td>
-            </tr>
-            <tr>
-              <td><strong>Super Duolingo (Paid Subscription)</strong></td>
-              <td>P4 saw a flying character icon without clear cues of what it represented and could not guess that it opened a paid subscription prompt.</td>
-            </tr>
-            <tr>
-              <td><strong>Overflow Menu (Practice Hub, Shop, Feed)</strong></td>
-              <td>Violates standard mobile conventions for settings or overflow options. P3 expected a person icon for profile access, while P4 expected settings and found Shop and Practice mixed together.</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="theme-card">
+        <h3 class="theme-title">Theme 3: Learning Progress &amp; Mastery Feedback Were Buried</h3>
+        <p class="theme-summary">Daily streak counts were visible, but reviewing learned words or seeing actual skill mastery took too much effort.</p>
+        <ul class="theme-points">
+          <li><strong>Hard-to-find progress &amp; review:</strong> Locating study progress and review tools required extra taps (with P4 rating this difficulty 4 out of 5).</li>
+          <li><strong>Streaks over mastery cues:</strong> Streaks tracked consistency, while users also wanted clearer signals that they had actually mastered specific words or topics.</li>
+        </ul>
       </div>
-      <p class="table-caption">Table 1. Bottom navigation bar icons and blind recognition outcomes across P1–P4 during Task 2.</p>
 
-      <ul class="line-list">
-        <li><strong>Conflation of Gems and Real-Money Pricing (F5 — Severity 3):</strong> In the reward store, P1 initially treated gems as spendable currency for items and became confused when merchandise was priced in dollars using similar color styling.</li>
-        <li><strong>Unexplained Pink Battery Icon (F8 — Severity 2):</strong> During lessons, a pink battery icon with a lightning bolt and "25" appeared without a label or tooltip explaining its function, leaving P4 unsure of its role.</li>
-        <li><strong>Profile Placement vs. User Expectations (F8 — Severity 2):</strong> P3 expected a standard person icon in the bottom bar for profile access rather than a character avatar in the top-left corner.</li>
-      </ul>
-
-      <!-- 4.2 -->
-      <h3 class="sub-heading">4.2 Theme 2: Limited User Control and Flexibility (F3, F6, F7)</h3>
-      <div class="lens-line">
-        <strong>Theoretical Lens:</strong> Nielsen H3 (User Control and Freedom) &amp; H7 (Flexibility and Efficiency of Use); HFE Exocentric vs. Egocentric Spatial Perspective, Mental Models.
+      <div class="theme-card">
+        <h3 class="theme-title">Theme 4: Repetitive Animations &amp; Audio Pacing Added Friction</h3>
+        <p class="theme-summary">Extra animations, unlabelled characters, and audio speed/volume mismatches pulled focus away from learning.</p>
+        <ul class="theme-points">
+          <li><strong>Repetitive transitions:</strong> Celebratory animations and post-question transitions felt repetitive during short mobile sessions.</li>
+          <li><strong>Character &amp; audio friction:</strong> Multiple characters without clear roles added visual clutter, while listening speed, volume, and read-aloud consistency varied across prompts.</li>
+        </ul>
       </div>
-      <p>
-        Duolingo’s strict step-by-step sequence creates an egocentric tunnel view rather than an exocentric overview that lets learners orient themselves, see overall course structure, and choose flexible paths.
-      </p>
-      <ul class="line-list">
-        <li><strong>Repetitive or Opaque Onboarding Without Clear Skipping (F3 — Severity 3):</strong> P1 found setup overly long ("It was very long. I'll be honest"), while P3 felt pushed into activities without orientation ("Is this a home screen yet?") and without a clear skip option.</li>
-        <li><strong>"Blindly Following the Route" Without Curriculum Overview (F3 — Severity 3):</strong> P1 described having to "blindly follow the route" without a big-picture course overview.</li>
-        <li><strong>Limited Flexibility in Topic Selection (F3 — Severity 3):</strong> P3 wanted to skip ahead to situational topics such as polite travel expressions ("What if I want to skip that and learn like manners, like how to say thank you, please?") instead of following a fixed sequence.</li>
-        <li><strong>Multilingual UI and Course-Management Constraints (F7 — Severity 3):</strong> P4 could not set native Korean as the learning interface language for a third language like Danish and could not find a control to delete an added course ("I want to delete a course, why won't it delete?").</li>
-        <li><strong>Tethered Step-by-Step Progression (F6 — Severity 3):</strong> Repeated manual Continue presses and long transitions made sessions feel drawn out, with P1 and P2 noting multiple Continue taps and P4 feeling tied to the button.</li>
-      </ul>
-
-      <!-- 4.3 -->
-      <h3 class="sub-heading">4.3 Theme 3: Insufficient Learning Feedback and Self-Monitoring (F2, F4)</h3>
-      <div class="lens-line">
-        <strong>Theoretical Lens:</strong> Nielsen H1 (Visibility of System Status) &amp; H6 (Recognition Rather Than Recall); HFE Feedback Loops and Self-Monitoring.
-      </div>
-      <ul class="line-list">
-        <li><strong>Difficulty Locating Learning Progress and Review Tools (F2 — Severity 4):</strong> Finding learning progress and review tools required extra menu navigation; P4 rated difficulty 4 out of 5, and participants contrasted this with apps like Memrise that surface learned words and sentences more directly.</li>
-        <li><strong>Activity Metrics vs. Word-Level Mastery Validation (F4 — Severity 3):</strong> Streaks tracked daily login consistency rather than linguistic mastery. P3 wanted explicit feedback confirming word or category mastery ("Tell me, 'Oh, you mastered this word'") to build confidence and motivation.</li>
-      </ul>
-
-      <!-- 4.4 -->
-      <h3 class="sub-heading">4.4 Theme 4: Excessive Visual and Attentional Load (F6, F9)</h3>
-      <div class="lens-line">
-        <strong>Theoretical Lens:</strong> Nielsen H8 (Aesthetic and Minimalist Design); HFE Cognitive Load Theory, Selective Attention, and Multimodal Information Processing.
-      </div>
-      <ul class="line-list">
-        <li><strong>Repetitive Animations and Drawn-Out Transitions (F6 — Severity 3):</strong> Repeated celebratory animations and long post-lesson intermissions made even short sessions feel sluggish for P2 and P4.</li>
-        <li><strong>Character Clutter and Unclear Roles (F9 — Severity 2):</strong> Multiple characters without clear names or instructional roles drew attention away from target vocabulary ("Why are there so many characters? I don't even know its name," P1).</li>
-        <li><strong>Multimodal Audio and Pacing Friction (F9 — Severity 2):</strong> P1 wanted more consistent read-aloud support for vocabulary prompts, whereas P4 found listening audio too fast and quiet, compounded by repetitive drills.</li>
-      </ul>
-
-      <blockquote class="quote-line">
-        “Why are there so many characters? I don't even know its name.” — Participant 1 (on lesson character clutter)
-      </blockquote>
     </section>
 
     <!-- 5. Data Analysis -->
     <section id="data-analysis" class="section">
       <h2 class="section-heading">5. Data Analysis</h2>
       <p>
-        Interview observations and participant comments were analyzed qualitatively. Similar usability concerns were grouped into themes related to navigation, progress visibility, lesson flow, and onboarding. For the prototype evaluation, descriptive statistics were calculated for each design. The mean score was calculated by averaging the 16 ratings provided for each design, consisting of four participants responding to four statements. Sample standard deviations were also calculated to describe variation in ratings. The three overall evaluation statements were analyzed separately using 12 responses. No inferential statistical tests were conducted because of the small sample size.
+        Qualitative interview notes and observation logs were organized into recurring usability themes, and quantitative ratings from the prototype evaluation were compiled and summarized using <strong>Excel pivot tables</strong> to extract mean scores (M) and sample standard deviations (SD) across redesigns and evaluation items. Each issue was also rated on <strong>Jakob Nielsen’s 5-point severity scale (0–4)</strong> to prioritize fixes.
       </p>
-
-      <h3 class="sub-heading">Additional Quantitative &amp; Diagnostic Breakdowns</h3>
-      <ul class="line-list">
-        <li><strong>Severity &amp; Remediation Priority Mapping (F1–F9):</strong> Mapped each issue along Jakob Nielsen’s 0–4 severity scale and participant frequency into Priority 1 (Severity 4: F1–F2), Priority 2 (Severity 3: F3–F7), and Priority 3 (Severity 2: F8–F9).</li>
-        <li><strong>Task-Level Friction &amp; Subjective Difficulty:</strong> Paired task observations across Tasks 1–4 with P4’s 4/5 difficulty score on Task 4 (progress/review retrieval) to isolate high-friction screens.</li>
-        <li><strong>Item-Level Mean &amp; Dispersion (SD) Inspection:</strong> Compared item-level means (e.g., navigation separation at 5.00 vs. onboarding step count at 3.75 and auto-transition at 4.25) alongside overall SD (0.45) to pinpoint where preferences varied most.</li>
-      </ul>
 
       <div class="table-wrap">
         <table>
@@ -954,49 +882,51 @@
           </tbody>
         </table>
       </div>
-      <p class="table-caption">Table 2. Consolidated heuristic severity ratings (Jakob Nielsen 0–4 scale) and remediation priority across F1–F9.</p>
+      <p class="table-caption">Table 1. Consolidated heuristic severity ratings (Jakob Nielsen 0–4 scale) and remediation priority across F1–F9.</p>
+      <p class="code-legend">Note: P1–P4 = Participants 1–4; F1–F9 = Usability Findings 1–9.</p>
     </section>
 
     <!-- 6. Redesign -->
     <section id="redesign" class="section">
       <h2 class="section-heading">6. Redesign</h2>
       <p>
-        Three interface redesign concepts were developed in Figma to address navigation clarity, lesson pacing and sensory controls, and onboarding structure while preserving Duolingo’s friendly character tone.
+        Three redesigns were created in Figma to simplify navigation, make lesson flow and controls more direct, and streamline initial onboarding.
       </p>
 
       <h3 class="sub-heading">6.1 Navigation and Information Architecture</h3>
       <p>
-        Reorganized primary navigation into four clear sections—<strong>Home</strong>, <strong>Review</strong> (separating vocabulary, listening, and speaking practice plus recently learned words), <strong>Progress</strong> (words learned, lessons completed, streak, XP, weekly activity, and vocabulary mastery), and <strong>Profile</strong>.
+        Organized primary navigation into four clear sections—<strong>Home</strong>, <strong>Review</strong> (vocabulary, listening, speaking, and recently learned words), <strong>Progress</strong> (words learned, lessons completed, streak, XP, weekly activity, and mastery), and <strong>Profile</strong>.
       </p>
       <div class="figure-block">
         <img src="fig1-navigation-ia.png" alt="Redesigned Navigation and Information Architecture screens in Figma" />
-        <p class="figure-caption">Figure 1. Redesigned Navigation and Information Architecture (Home, Review, Progress, and Profile).</p>
+        <p class="figure-caption">Figure 1. Navigation and Information Architecture.</p>
       </div>
 
-      <h3 class="sub-heading">6.2 Lesson Flow and Animation Control</h3>
+      <h3 class="sub-heading">6.2 Lesson Flow</h3>
       <p>
-        Streamlined lesson feedback, added an <strong>Explain My Mistake</strong> view showing user vs. correct answers and meanings, and introduced a <strong>Lesson Settings</strong> control panel for toggling character animations and adjusting sound effect volume.
-      </p>
-
-      <div class="single-screen-block">
-        <div class="pair-label">Lesson Flow &amp; Error Feedback</div>
-        <img src="fig2-lesson-feedback.png" alt="Redesigned Lesson Interface and Explain My Mistake screens" />
-        <p>Cleaner prompt progression, clear error explanation, and concise lesson completion summary.</p>
-      </div>
-
-      <div class="single-screen-block">
-        <div class="pair-label">Lesson Quick Settings</div>
-        <img src="fig3-lesson-settings.png" alt="Lesson Settings screen with Animations toggle and Sound effects slider" class="borderless-img" />
-        <p>Direct controls to toggle animations and fine-tune sound effects volume during practice.</p>
-      </div>
-
-      <h3 class="sub-heading">6.3 Onboarding and Sign-up Simplification</h3>
-      <p>
-        Structured initial onboarding around four core stages—Welcome, Language Selection, Learning Level Selection, and Account Creation—while deferring optional setup steps until after account creation.
+        Reduced extra animations and step friction, added clearer error explanations, and designed the end-of-lesson flow so tapping <strong>Claim XP</strong> takes the user straight back to the home screen without additional intermediate animations.
       </p>
       <div class="figure-block">
-        <img src="fig4-onboarding-flow.png" alt="Redesigned Onboarding and Sign-up Flow screens" />
-        <p class="figure-caption">Figure 2. Redesigned Onboarding and Sign-up Flow (Welcome, Language Selection, Level Selection, and Account Creation).</p>
+        <img src="fig2-lesson-feedback.png" alt="Redesigned Lesson Flow and feedback screens" />
+        <p class="figure-caption">Figure 2. Lesson Flow.</p>
+      </div>
+
+      <h3 class="sub-heading">6.3 Lesson Quick Settings</h3>
+      <p>
+        Added quick controls during lessons so learners can toggle character animations on or off and adjust sound effects volume without leaving practice.
+      </p>
+      <div class="figure-block">
+        <img src="fig3-lesson-settings.png" alt="Lesson Quick Settings screen with animation toggle and sound effects slider" class="borderless-img" />
+        <p class="figure-caption">Figure 3. Lesson Quick Settings.</p>
+      </div>
+
+      <h3 class="sub-heading">6.4 Onboarding and Sign-up Simplification</h3>
+      <p>
+        Focused first-time onboarding on essential steps—Welcome, Language Selection, Learning Level Selection, and Account Creation—while keeping secondary setup streamlined.
+      </p>
+      <div class="figure-block">
+        <img src="fig4-onboarding-flow.png" alt="Redesigned Onboarding and Sign-up flow screens" />
+        <p class="figure-caption">Figure 4. Onboarding and Sign-up.</p>
       </div>
     </section>
 
@@ -1004,60 +934,44 @@
     <section id="results" class="section">
       <h2 class="section-heading">7. Results</h2>
       <p>
-        All three redesigned prototypes received positive evaluations from the four participants on the five-point Likert scale. Table 3 summarizes the descriptive evaluation results.
+        Across the prototype evaluation, participants responded positively to three core design directions that shaped the final concepts:
       </p>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Evaluation Area</th>
-              <th>Mean (M)</th>
-              <th>SD</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Navigation and Information Architecture</strong></td>
-              <td>4.56</td>
-              <td>0.51</td>
-            </tr>
-            <tr>
-              <td><strong>Lesson Flow and Animation Control</strong></td>
-              <td>4.31</td>
-              <td>0.70</td>
-            </tr>
-            <tr>
-              <td><strong>Onboarding and Sign-up Simplification</strong></td>
-              <td>4.50</td>
-              <td>0.63</td>
-            </tr>
-            <tr>
-              <td><strong>Overall Evaluation</strong></td>
-              <td>4.25</td>
-              <td>0.45</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="principle-block">
+        <h3 class="principle-title">1. Support Learning &amp; Balance Gamification</h3>
+        <ul class="principle-list">
+          <li>Keep meaningful rewards and animations</li>
+          <li>Retain engaging elements while minimizing distractions (Balance Gamification and Usability)</li>
+        </ul>
       </div>
-      <p class="table-caption">Table 3. Mean evaluation scores and standard deviations for the three redesign concepts and overall evaluation.</p>
 
-      <ul class="line-list">
-        <li><strong>Navigation and Information Architecture (M = 4.56, SD = 0.51):</strong> Highest overall concept rating; separation between Home, Review, Progress, and Profile earned a 5.00 mean, and navigation labels/icons scored 4.75.</li>
-        <li><strong>Onboarding and Sign-up Simplification (M = 4.50, SD = 0.63):</strong> Language and learning-level selection scored 5.00, and starting the first lesson without unnecessary setup scored 4.75, while the number of onboarding steps scored 3.75.</li>
-        <li><strong>Lesson Flow and Animation Control (M = 4.31, SD = 0.70):</strong> Incorrect-answer feedback scored 4.75, automatic transition after correct answers scored 4.25, and animation/sound settings scored 4.00.</li>
-        <li><strong>Overall Evaluation (M = 4.25, SD = 0.45):</strong> Perceived organization scored 4.50, comparison with the original interface scored 4.25, and preference for using the redesigned interface scored 4.00.</li>
-      </ul>
+      <div class="principle-block">
+        <h3 class="principle-title">2. Reduce Cognitive Load</h3>
+        <ul class="principle-list">
+          <li>Make navigation and lesson steps easier to follow</li>
+          <li>Reduce unnecessary interactions and repetitive transitions</li>
+        </ul>
+      </div>
+
+      <div class="principle-block">
+        <h3 class="principle-title">3. Give Users Control</h3>
+        <ul class="principle-list">
+          <li>Allow users to adjust animations and sound</li>
+          <li>Support different learning preferences and usage contexts</li>
+        </ul>
+      </div>
+
+      <div class="overall-takeaway">
+        <strong>Overall Takeaway (Mobile App, EdTech &amp; Gamification):</strong> In mobile EdTech apps, game mechanics like streaks, points, and animations work best when they reinforce learning clarity and momentum rather than competing with it. Giving learners clear structure, quick review access, and control over sensory pacing helps turn playful gamification into sustainable everyday study habits.
+      </div>
     </section>
 
     <!-- 8. Limitations -->
     <section id="limitations" class="section">
       <h2 class="section-heading">8. Limitations</h2>
       <ul class="line-list">
-        <li><strong>Small Sample Size:</strong> The study included only four participants, which limits the generalizability of the findings.</li>
-        <li><strong>Varied Prior Familiarity:</strong> Participants had different levels of prior familiarity with Duolingo, which may have influenced their expectations and evaluations.</li>
-        <li><strong>Subjective Prototype Ratings:</strong> The prototype evaluation relied on subjective five-point Likert-scale ratings using a study-specific questionnaire (not a validated scale) rather than objective metrics such as task completion time, navigation errors, or cognitive workload.</li>
-        <li><strong>Short-Term Prototype Scope:</strong> Evaluation captured immediate impressions of Figma prototypes rather than long-term use of a fully implemented application.</li>
+        <li><strong>Small Sample &amp; Prior Familiarity:</strong> The evaluation included four participants with varied prior familiarity with Duolingo and relied on self-reported Likert ratings and Figma prototypes rather than long-term behavioral metrics.</li>
+        <li><strong>Future Multilingual Mental Model Comparison:</strong> In future work, I plan to compare mental models across multilingual user groups—examining how learners with different native languages and second/third-language learning experiences interpret navigation, feedback, and study progression.</li>
       </ul>
     </section>
 
