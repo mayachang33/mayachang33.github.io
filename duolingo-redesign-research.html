@@ -221,6 +221,53 @@
       color: var(--text-muted);
     }
 
+    /* Overview Split with Clickable Paper Preview */
+    .overview-split {
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .paper-preview-card {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      background-color: var(--surface-subtle);
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .paper-preview-card:hover {
+      border-color: var(--burgundy);
+      background-color: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .paper-preview-card img {
+      width: 100%;
+      aspect-ratio: 8.5 / 11;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+    }
+
+    .paper-preview-label {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .paper-preview-card:hover .paper-preview-label {
+      color: var(--burgundy);
+    }
+
     /* Line Lists & Process Rows */
     .line-list {
       list-style: none;
@@ -497,6 +544,11 @@
         font-size: 40px;
       }
 
+      .overview-split {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
       .metrics-line {
         grid-template-columns: 1fr 1fr;
       }
@@ -567,12 +619,24 @@
     <!-- 1. Overview -->
     <section id="overview" class="section">
       <h2 class="section-heading">1. Overview</h2>
-      <p>
-        This study examined usability issues in Duolingo and proposed interface redesigns based on human factors principles. An initial heuristic evaluation and exploratory interviews with four participants identified concerns related to navigation, lesson interactions, and onboarding.
-      </p>
-      <p>
-        Three redesign concepts were developed to address these issues: Navigation and Information Architecture, Lesson Flow and Animation Control, and Onboarding and Sign-up Simplification. The same four participants subsequently evaluated the redesigned prototypes using a five-point Likert scale, yielding positive evaluations across all measured areas (overall mean = 4.25).
-      </p>
+      <div class="overview-split">
+        <div>
+          <p>
+            This study examined usability issues in Duolingo and proposed interface redesigns based on human factors principles. An initial heuristic evaluation and exploratory interviews with four participants identified concerns related to navigation, lesson interactions, and onboarding.
+          </p>
+          <p>
+            Three redesign concepts were developed to address these issues: Navigation and Information Architecture, Lesson Flow and Animation Control, and Onboarding and Sign-up Simplification. The same four participants subsequently evaluated the redesigned prototypes using a five-point Likert scale, yielding positive evaluations across all measured areas (overall mean = 4.25).
+          </p>
+        </div>
+
+        <a href="duolingo-redesign-paper.pdf" target="_blank" rel="noopener" class="paper-preview-card" aria-label="Open full research paper">
+          <img src="duolingo-paper-preview.png" alt="First page preview of the Duolingo Redesign Research paper" />
+          <span class="paper-preview-label">
+            <span>Research Paper (Page 1)</span>
+            <span>Open ↗</span>
+          </span>
+        </a>
+      </div>
     </section>
 
     <!-- 2. Research Process & Method -->
