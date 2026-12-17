@@ -50,6 +50,7 @@
       text-decoration: none;
     }
 
+    /* Top Navigation (Exact Match with index.html) */
     header {
       position: sticky;
       top: 0;
@@ -94,12 +95,14 @@
       font-weight: 600;
     }
 
+    /* Main Container */
     .container {
       max-width: var(--max-width);
       margin: 0 auto;
       padding: 56px 32px 96px;
     }
 
+    /* Title & Subtitle */
     .case-header {
       padding-bottom: 24px;
       border-bottom: 1px solid var(--border);
@@ -121,6 +124,7 @@
       max-width: 780px;
     }
 
+    /* Single-Line Metadata Strip */
     .meta-strip {
       display: flex;
       flex-wrap: wrap;
@@ -150,6 +154,7 @@
       color: var(--border-strong);
     }
 
+    /* Sections */
     .section {
       padding: 46px 0;
       border-bottom: 1px solid var(--border);
@@ -168,6 +173,15 @@
       color: var(--text-primary);
     }
 
+    .sub-heading {
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 600;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
     p {
       color: var(--text-secondary);
       margin-bottom: 14px;
@@ -177,6 +191,156 @@
       margin-bottom: 0;
     }
 
+    /* Summary Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 20px 0 6px;
+    }
+
+    .metric-card {
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      padding: 16px 18px;
+    }
+
+    .metric-num {
+      display: block;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Process Rows */
+    .process-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+    }
+
+    .process-row {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    .process-step {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .process-desc {
+      color: var(--text-secondary);
+    }
+
+    /* Clean Line Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 14px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--surface-subtle);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-caption {
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Startup Case Blocks */
+    .startup-card {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .startup-card:last-of-type {
+      border-bottom: none;
+    }
+
+    .startup-title {
+      font-size: 17px;
+      font-weight: 650;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .startup-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .startup-points {
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .startup-points li {
+      margin-bottom: 6px;
+    }
+
+    .startup-points li:last-child {
+      margin-bottom: 0;
+    }
+
+    .startup-points strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Takeaway Box */
+    .overall-takeaway {
+      margin-top: 22px;
+      padding: 18px 20px;
+      background-color: var(--surface-subtle);
+      border-left: 3px solid var(--burgundy);
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .overall-takeaway strong {
+      color: var(--text-primary);
+    }
+
+    /* Small Footer Link to Research Projects Section on Home */
     .page-footer-nav {
       margin-top: 44px;
       padding-top: 24px;
@@ -213,11 +377,21 @@
       .case-title {
         font-size: 40px;
       }
+
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- Top Navigation -->
   <header>
     <a class="brand" href="index.html">JEE WON (MAYA) CHANG</a>
     <nav class="nav-links" aria-label="Primary Navigation">
@@ -228,46 +402,232 @@
   </header>
 
   <main class="container">
+
+    <!-- Title & Subtitle -->
     <section class="case-header">
       <h1 class="case-title">Startup Early Product Market Fit Research</h1>
       <p class="case-subtitle">
-        Mixed-methods UX research, founder mentoring, and product-market fit validation conducted for early-stage startups at DBDLAB.
+        Mixed-methods UX research and founder mentoring project supporting 7 early-stage startups with product-market fit (PMF) validation.
       </p>
     </section>
 
+    <!-- Single-Line Metadata Strip -->
     <div class="meta-strip" aria-label="Project Metadata">
-      <span class="meta-item"><span class="meta-label">Organization:</span> <span class="meta-value">DBDLAB</span></span>
+      <span class="meta-item"><span class="meta-label">Organization:</span> <span class="meta-value">DBDLAB (Seoul National University Campus Town)</span></span>
       <span class="meta-sep" aria-hidden="true">/</span>
-      <span class="meta-item"><span class="meta-label">Role:</span> <span class="meta-value">UX Research &amp; Operations Manager</span></span>
+      <span class="meta-item"><span class="meta-label">Role:</span> <span class="meta-value">UX Research Manager</span></span>
       <span class="meta-sep" aria-hidden="true">/</span>
-      <span class="meta-item"><span class="meta-label">Timeline:</span> <span class="meta-value">2025</span></span>
+      <span class="meta-item"><span class="meta-label">Timeline:</span> <span class="meta-value">May–Sep 2025</span></span>
       <span class="meta-sep" aria-hidden="true">/</span>
-      <span class="meta-item"><span class="meta-label">Domain:</span> <span class="meta-value">Startup PMF, Mixed-Methods UX, GTM Strategy</span></span>
+      <span class="meta-item"><span class="meta-label">Domain:</span> <span class="meta-value">AI, Healthcare, Pet Tech, Food Tech, Social/Dating</span></span>
     </div>
 
+    <!-- 1. Overview -->
     <section id="overview" class="section">
       <h2 class="section-heading">1. Overview</h2>
-      <p>Content coming soon.</p>
+      <p>
+        Under the Seoul National University Campus Town Market Fit Validation Program (May 21 – September 30, 2025), DBDLAB partnered with seven early-stage startups to test product hypotheses, gather target user feedback, and guide early product and go-to-market decisions.
+      </p>
+      <p>
+        Serving as UX Research Manager, I led research design, questionnaire refinement, respondent screening, data analysis, report delivery, and 1:1 founder review mentoring across web, mobile app, and physical/AI product concepts.
+      </p>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-num">7 Startups</span>
+          <span class="metric-label">Idea &amp; early MVP teams supported across AI, health, pet, food, and social</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-num">785 Panels</span>
+          <span class="metric-label">Screened target responses collected across domestic and overseas cohorts</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-num">1:1 Mentoring</span>
+          <span class="metric-label">Hypothesis validation reviews translating user evidence into product direction</span>
+        </div>
+      </div>
     </section>
 
+    <!-- 2. Research Process & Method -->
     <section id="research-process" class="section">
       <h2 class="section-heading">2. Research Process &amp; Method</h2>
-      <p>Content coming soon.</p>
+      <p>
+        Each startup engagement followed a structured operational workflow from intake to founder mentoring, tailored to the company’s product stage and target audience.
+      </p>
+
+      <ul class="process-list">
+        <li class="process-row">
+          <span class="process-step">01. Intake &amp; Alignment</span>
+          <span class="process-desc">Collected research requests through Userspoon and aligned on PMF hypotheses, target segments, and key decision questions via email, Slack, and 1:1 consultations.</span>
+        </li>
+        <li class="process-row">
+          <span class="process-step">02. Study &amp; Survey Design</span>
+          <span class="process-desc">Drafted screening criteria, product experience/concept questions, and hypothesis items, finalizing instruments with each startup prior to launch.</span>
+        </li>
+        <li class="process-row">
+          <span class="process-step">03. Panel Recruitment</span>
+          <span class="process-desc">Recruited qualified participants through Would You Test (Woojoo Test), covering specific age ranges, behaviors, health/diet habits, and overseas university markets.</span>
+        </li>
+        <li class="process-row">
+          <span class="process-step">04. Analysis &amp; Mentoring</span>
+          <span class="process-desc">Synthesized quantitative and open-ended findings into actionable reports and conducted live 1:1 review meetings with founders to prioritize next steps.</span>
+        </li>
+      </ul>
     </section>
 
+    <!-- 3. Participating Startups & Hypotheses -->
+    <section id="participating-startups" class="section">
+      <h2 class="section-heading">3. Participating Startups &amp; Hypothesis Validation</h2>
+      <p>
+        The seven participating startups spanned software, mobile apps, and connected/physical services. Table 1 summarizes each team’s focus, sample size, core hypotheses, and validation outcomes.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Startup</th>
+              <th>Service / Focus</th>
+              <th>Panel (n)</th>
+              <th>Core Hypotheses &amp; Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>NeuroJourney</strong><br>(뉴로저니)</td>
+              <td>Affective AI video analysis generating UX evaluation reports (Product)</td>
+              <td>5</td>
+              <td>Applied value &amp; usability of affective UX evaluation in real workflows — <strong>Supported</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Nalda</strong><br>(날다)</td>
+              <td>Behavioral &amp; mental wellness productivity app grounded in MBI counseling (App)</td>
+              <td>207</td>
+              <td>Consistency of key data/usage patterns (<strong>Not supported</strong>); consistency of reflection demand (<strong>Neutral</strong>)</td>
+            </tr>
+            <tr>
+              <td><strong>Miracle</strong><br>(미라클)</td>
+              <td>Cognitive care worksheets &amp; caregiver app for mild cognitive impairment (App)</td>
+              <td>208</td>
+              <td>Consistency of photo-based worksheet needs (<strong>Neutral</strong>); consistency of family-newspaper demand (<strong>Not supported</strong>)</td>
+            </tr>
+            <tr>
+              <td><strong>CloudPet</strong><br>(클라우드펫)</td>
+              <td>Personalized pet nutrition design from health data (Product)</td>
+              <td>118<br>(73 / 45)</td>
+              <td>Shared feeding/non-adoption barriers (<strong>Not supported</strong>); health-check diet demand consistency (<strong>Neutral</strong>)</td>
+            </tr>
+            <tr>
+              <td><strong>NuseumLab</strong><br>((주)뉴지엄랩)</td>
+              <td>AI healthcare &amp; personalized nutrition solution from health data (App)</td>
+              <td>102</td>
+              <td>Healthy menu interest in delivery apps &amp; NUSEUM DOCENT satisfaction — <strong>Supported (both)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>SaveTheFarms</strong><br>(주식회사 세이브더팜즈)</td>
+              <td>AI-recommended unmanned salad vending machine for healthy meals (Product)</td>
+              <td>105</td>
+              <td>Prior unmanned salad vending experience (<strong>Neutral</strong>); Green Station demand consistency (<strong>Neutral</strong>)</td>
+            </tr>
+            <tr>
+              <td><strong>Heyem / Heylets</strong><br>(헤엄)</td>
+              <td>Campus community dating &amp; social app for Southeast Asian university students (App)</td>
+              <td>40</td>
+              <td>Existing online relationship pain points (<strong>Neutral</strong>); university student demand for Heylets — <strong>Supported</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">Table 1. Overview of the 7 participating startups, collected panel sizes (total N = 785), and hypothesis validation outcomes.</p>
+    </section>
+
+    <!-- 4. Key Findings & Mentoring -->
     <section id="key-findings" class="section">
-      <h2 class="section-heading">3. Key Findings &amp; Mentoring</h2>
-      <p>Content coming soon.</p>
+      <h2 class="section-heading">4. Key Findings &amp; Founder Mentoring</h2>
+      <p>
+        Across mentoring sessions, findings helped founders separate enthusiastic interest from actual adoption barriers, pricing sensitivity, and retention mechanics.
+      </p>
+
+      <div class="startup-card">
+        <h3 class="startup-title">NeuroJourney — Exploratory Flows &amp; Visual/Social Cues</h3>
+        <p class="startup-meta">Panel: n = 5 (recorded session report) · Mentored: Aug 26, 2025</p>
+        <ul class="startup-points">
+          <li><strong>Exploratory vs. goal-directed tasks:</strong> Exploratory browsing (Task B) drove higher attention, interest, and empathy than goal-directed tasks (Task A), which carried higher information load (mean 3.0 vs. 2.6).</li>
+          <li><strong>Mentoring focus:</strong> Thumbnails, titles, and review credibility acted as key emotional triggers, supporting use of affective metrics to refine recommendation and ranking flows.</li>
+        </ul>
+      </div>
+
+      <div class="startup-card">
+        <h3 class="startup-title">Nalda — Reflection Habits Over Raw Tracking</h3>
+        <p class="startup-meta">Panel: n = 207 · Mentored: Jul 29, 2025</p>
+        <ul class="startup-points">
+          <li><strong>Divergent tracking needs:</strong> Users shared broad time/log goals but varied in which signals (routines, mood, focus) mattered most; over half did not use raw statistics.</li>
+          <li><strong>Mentoring focus:</strong> Guided positioning around reflective check-ins and tailored progress summaries to support habit formation and premium coaching/report pathways.</li>
+        </ul>
+      </div>
+
+      <div class="startup-card">
+        <h3 class="startup-title">Miracle — Caregiver Burden &amp; Low-Friction Family Sharing</h3>
+        <p class="startup-meta">Panel: n = 208 (40s–50s parents/caregivers) · Mentored: Jul 31, 2025</p>
+        <ul class="startup-points">
+          <li><strong>Low baseline vs. care strain:</strong> Prior MCI prevention and worksheet usage were low (26% and 7%), while financial and emotional caregiver strain stood out.</li>
+          <li><strong>Mentoring focus:</strong> Highlighted photo-driven family exchange and low-cost or family-tier pricing to lower creation effort and adoption friction.</li>
+        </ul>
+      </div>
+
+      <div class="startup-card">
+        <h3 class="startup-title">CloudPet — Clinical Trust &amp; Price Accessibility</h3>
+        <p class="startup-meta">Panel: n = 118 (73 current fresh/raw feeders; 45 interested non-users) · Mentored: Jul 15, 2025</p>
+        <ul class="startup-points">
+          <li><strong>High interest, trust &amp; price hurdles:</strong> Interest in health-check-based custom meal plans was strong (91.8% among current feeders; 86.7% among non-users), but ad skepticism, prep effort, and price limited conversion.</li>
+          <li><strong>Mentoring focus:</strong> Advised pairing veterinary/data-backed health reports with transparent value and accessible pricing to convert curious pet owners.</li>
+        </ul>
+      </div>
+
+      <div class="startup-card">
+        <h3 class="startup-title">NuseumLab — Meal Decision Speed &amp; Tiered Subscription Fit</h3>
+        <p class="startup-meta">Panel: n = 102 · Mentored: Aug 5, 2025</p>
+        <ul class="startup-points">
+          <li><strong>Clear daily utility:</strong> Users managing weight, blood sugar, or general health responded positively to NUSEUM DOCENT for faster menu choices and health-aware filtering.</li>
+          <li><strong>Mentoring focus:</strong> Around 80% indicated willingness to pay depending on price (clustered around KRW 3,000–5,000/month), supporting allergy/health-profile personalization and subscription packaging.</li>
+        </ul>
+      </div>
+
+      <div class="startup-card">
+        <h3 class="startup-title">SaveTheFarms — Quick Lunch Context &amp; Commuter Placement</h3>
+        <p class="startup-meta">Panel: n = 105 · Mentored: Aug 18, 2025</p>
+        <ul class="startup-points">
+          <li><strong>Speed &amp; customization:</strong> While prior unmanned salad vending use was low (15%), health and weight goals (51% and 40%) and quick lunch needs aligned with customization (42.9%) and rewards.</li>
+          <li><strong>Mentoring focus:</strong> Recommended prioritizing office and transit hubs with repeat-visit loyalty mechanics.</li>
+        </ul>
+      </div>
+
+      <div class="startup-card">
+        <h3 class="startup-title">Heyem (Heylets) — Lowering First-Contact Friction via Trust</h3>
+        <p class="startup-meta">Panel: n = 40 (university students in Malaysia &amp; Singapore) · Mentored: Aug 6, 2025</p>
+        <ul class="startup-points">
+          <li><strong>Interest paired with safety needs:</strong> Although 75% had tried online relationship channels, superficial connections and safety concerns persisted; Heylets saw 90% positive interest around low-pressure conversation and interest matching.</li>
+          <li><strong>Mentoring focus:</strong> Emphasized verification, profile/review trust cues, and gradual icebreakers to turn interest into safe campus connections.</li>
+        </ul>
+      </div>
     </section>
 
-    <section id="impact" class="section">
-      <h2 class="section-heading">4. Impact &amp; Outcomes</h2>
-      <p>Content coming soon.</p>
+    <!-- 5. Impact & Outcomes -->
+    <section id="impact-outcomes" class="section">
+      <h2 class="section-heading">5. Impact &amp; Outcomes</h2>
+      <p>
+        Across all seven engagements, structured hypothesis testing and 1:1 founder reviews gave early-stage teams concrete user evidence before committing further engineering or go-to-market resources.
+      </p>
+
+      <div class="overall-takeaway">
+        <strong>Overall Takeaway (Early-Stage PMF &amp; Research Operations):</strong> Validating product-market fit early requires testing specific behavioral assumptions—such as willingness to pay, recurring habits, and trust barriers—rather than relying on general interest alone. Pairing standardized research operations with direct founder mentoring helped each team turn raw panel feedback into practical product and positioning decisions.
+      </div>
 
       <div class="page-footer-nav">
         <a href="index.html#research-projects" class="small-projects-btn">More Research Projects →</a>
       </div>
     </section>
+
   </main>
 
 </body>
