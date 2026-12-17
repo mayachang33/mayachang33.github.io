@@ -215,6 +215,12 @@
       margin-bottom: 0;
     }
 
+    .ai-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     /* Line Lists & Process Rows */
     .line-list {
       list-style: none;
@@ -415,7 +421,6 @@
       margin-bottom: 10px;
     }
 
-    /* Borderless Image Modifier for Lesson Quick Settings */
     .single-screen-block img.borderless-img {
       border: none;
       background-color: transparent;
@@ -438,14 +443,49 @@
       font-style: italic;
     }
 
+    /* Unnumbered Reference List */
     .ref-list {
-      padding-left: 20px;
+      list-style: none;
+      padding-left: 0;
       color: var(--text-secondary);
       font-size: 14.5px;
     }
 
     .ref-list li {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ref-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Small Footer Link to Research Projects Section on Home */
+    .page-footer-nav {
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .small-projects-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .small-projects-btn:hover {
+      color: var(--burgundy);
+      border-color: var(--burgundy);
+      background-color: var(--surface-hover);
     }
 
     @media (max-width: 760px) {
@@ -610,6 +650,7 @@
           </div>
         </div>
       </div>
+      <p class="ai-note">AI-generated character illustrations used for participant profiles.</p>
     </section>
 
     <!-- 4. Key Findings -->
@@ -935,10 +976,15 @@
     <!-- 9. References -->
     <section id="references" class="section">
       <h2 class="section-heading">9. References</h2>
-      <ol class="ref-list">
+      <ul class="ref-list">
         <li>Deterding, S., Dixon, D., Khaled, R., &amp; Nacke, L. (2011). From game design elements to gamefulness: Defining "gamification." <em>Proceedings of the 15th International Academic MindTrek Conference: Envisioning Future Media Environments</em>, 9–15. https://doi.org/10.1145/2181037.2181040</li>
+        <li>Nielsen, J. (1994). Severity ratings for usability problems. Nielsen Norman Group. https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/</li>
         <li>Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <em>Cognitive Science</em>, 12(2), 257–285. https://doi.org/10.1207/s15516709cog1202_4</li>
-      </ol>
+      </ul>
+
+      <div class="page-footer-nav">
+        <a href="index.html#research-projects" class="small-projects-btn">More Research Projects →</a>
+      </div>
     </section>
 
   </main>
