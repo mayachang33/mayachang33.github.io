@@ -183,11 +183,11 @@
     }
     .resume-link:hover { background: var(--burgundy-hover); transform: translateY(-2px); }
 
-    /* LARGE 3D LAPTOP STAGE */
+    /* LARGE 3D LAPTOP + CHARACTER HOLDING IT */
     .laptop-stage {
       perspective: 1800px;
       position: relative;
-      padding: 1.25rem 1rem 2rem;
+      padding: 1.25rem 1rem 2.75rem;
       min-width: 0;
     }
 
@@ -233,26 +233,18 @@
         radial-gradient(ellipse at 78% 22%, rgba(164, 34, 68, 0.42), transparent 55%),
         linear-gradient(145deg, #171820 0%, #0d0e12 100%);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      display: flex;
       align-items: stretch;
     }
 
     .screen-nav {
-      padding: clamp(18px, 3.6cqw, 38px);
+      width: 100%;
+      padding: clamp(22px, 4.5cqw, 48px);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: clamp(12px, 2.2cqw, 20px);
+      gap: clamp(14px, 2.6cqw, 24px);
       z-index: 2;
-    }
-
-    .screen-eyebrow {
-      font-size: clamp(10px, 1.5cqw, 12px);
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #f3b8c6;
     }
 
     .screen-link {
@@ -260,10 +252,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: clamp(14px, 2.5cqw, 22px) clamp(16px, 3cqw, 26px);
-      border-radius: 12px;
+      padding: clamp(16px, 2.8cqw, 26px) clamp(18px, 3.2cqw, 30px);
+      border-radius: 14px;
       text-decoration: none;
-      font-size: clamp(14px, 2.4cqw, 22px);
+      font-size: clamp(15px, 2.6cqw, 24px);
       font-weight: 700;
       line-height: 1.2;
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -283,24 +275,6 @@
     }
     .screen-link.primary:hover {
       background: #fcf7f8;
-    }
-
-    .screen-character-pane {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px 14px 0;
-      overflow: hidden;
-    }
-    .screen-character-pane img {
-      width: 100%;
-      max-height: 94%;
-      object-fit: contain;
-      object-position: bottom center;
-      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.45));
-      user-select: none;
-      -webkit-user-drag: none;
     }
 
     .laptop-hinge {
@@ -326,6 +300,24 @@
       margin: 0 auto;
       border-radius: 0 0 8px 8px;
       background: rgba(22, 22, 21, 0.24);
+    }
+
+    /* Character holding/anchoring the laptop from the front edge */
+    .laptop-holder {
+      position: relative;
+      z-index: 4;
+      width: min(290px, 44%);
+      margin: -34px auto 0;
+      transform: translateZ(48px);
+      pointer-events: none;
+    }
+    .laptop-holder img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 18px 28px rgba(22, 22, 21, 0.26));
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     /* MAIN CONTENT */
@@ -497,8 +489,6 @@
     }
 
     @media (max-width: 860px) {
-      .laptop-display { grid-template-columns: 1fr; aspect-ratio: auto; }
-      .screen-character-pane { max-height: 220px; }
       .impact-strip { grid-template-columns: 1fr; }
       .timeline-item { grid-template-columns: 1fr; gap: 0.3rem; }
       .card { grid-template-columns: 1fr; gap: 0.85rem; padding: 1.5rem; }
@@ -546,7 +536,6 @@
             <div class="laptop-camera" aria-hidden="true"></div>
             <div class="laptop-display">
               <nav class="screen-nav" aria-label="Explore my portfolio">
-                <div class="screen-eyebrow">Portfolio OS</div>
                 <a class="screen-link primary" href="#research-projects">
                   <span>Explore Research Projects</span>
                   <span aria-hidden="true">↘</span>
@@ -556,14 +545,14 @@
                   <span aria-hidden="true">↘</span>
                 </a>
               </nav>
-              <div class="screen-character-pane">
-                <img src="maya-3d-character.png" alt="Stylized 3D character of Maya" width="1199" height="1312" fetchpriority="high" />
-              </div>
             </div>
           </div>
           <div class="laptop-hinge" aria-hidden="true"></div>
           <div class="laptop-base" aria-hidden="true">
             <div class="laptop-notch"></div>
+          </div>
+          <div class="laptop-holder" aria-hidden="true">
+            <img src="maya-3d-character.png" alt="" width="1199" height="1312" fetchpriority="high" />
           </div>
         </div>
       </div>
