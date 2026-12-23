@@ -1,658 +1,1162 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jee won (Maya) Chang — Graduate Research Assistant / UX Researcher</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #ffffff;
-      --surface-hover: #fcf7f8;
-      --text: #161615;
-      --muted: #666560;
-      --burgundy: #560015;
-      --burgundy-hover: #3d000f;
-      --line: #eae8e3;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jee won (Maya) Chang — UX Researcher</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #1e1b20;
+    --muted: #70696e;
+    --wine: #560015;
+    --cream: #fbf9f7;
+    --line: #e8e3e0;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+
+  body {
+    margin: 0;
+    background: white;
+    color: var(--ink);
+    line-height: 1.65;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a:focus-visible {
+    outline: 3px solid #a73457;
+    outline-offset: 4px;
+  }
+
+  .skip {
+    position: fixed;
+    left: 12px;
+    top: -100px;
+    z-index: 110;
+    padding: 12px;
+    background: white;
+    color: var(--wine);
+  }
+
+  .skip:focus {
+    top: 12px;
+  }
+
+  /* HEADER */
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem max(5%, calc((100% - 1180px)/2));
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    font-size: .85rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: .035em;
+  }
+
+  .top-nav {
+    display: flex;
+    gap: clamp(.9rem, 3vw, 2rem);
+    align-items: center;
+  }
+
+  .top-nav a {
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .top-nav a:hover,
+  .top-nav .active {
+    color: var(--wine);
+  }
+
+  /* HERO SECTION */
+
+  .hero {
+    overflow: hidden;
+    position: relative;
+    background:
+      radial-gradient(
+        ellipse at 76% 40%,
+        #f4e9e6 0%,
+        transparent 55%
+      ),
+      linear-gradient(
+        120deg,
+        #fff 10%,
+        #fbf8f5 100%
+      );
+  }
+
+  .hero-inner {
+    max-width: 1180px;
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    gap: clamp(1.5rem, 5vw, 4.6rem);
+    align-items: center;
+    min-height: 625px;
+  }
+
+  .intro {
+    padding: 3.6rem 0;
+    z-index: 2;
+  }
+
+  .degree {
+    color: var(--wine);
+    font-size: .82rem;
+    font-weight: 700;
+    margin: 0 0 1.35rem;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 4.7vw, 4.4rem);
+    line-height: 1.05;
+    letter-spacing: -.055em;
+    margin: 0 0 .8rem;
+    font-weight: 800;
+  }
+
+  .role {
+    font-size: 1.05rem;
+    font-weight: 650;
+    color: var(--wine);
+    margin: 0 0 1.5rem;
+  }
+
+  .bio {
+    font-size: .98rem;
+    color: var(--muted);
+    max-width: 55ch;
+    margin: 0 0 1.5rem;
+  }
+
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    font-size: .86rem;
+    margin: 0 0 1.3rem;
+  }
+
+  .contacts a {
+    text-decoration: none;
+    font-weight: 650;
+    border-bottom: 1px solid #b8a9ac;
+  }
+
+  .contacts a:hover {
+    color: var(--wine);
+  }
+
+  .location {
+    color: var(--muted);
+    font-size: .85rem;
+    margin: 0 0 1.6rem;
+  }
+
+  .resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .88rem;
+    padding: .8rem 1.15rem;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 8px;
+    transition:
+      border-color .2s,
+      color .2s,
+      transform .2s;
+  }
+
+  .resume:hover {
+    border-color: var(--wine);
+    color: var(--wine);
+    transform: translateY(-2px);
+  }
+
+  /* INTERACTIVE 3D CHARACTER */
+
+  .stage {
+    perspective: 1200px;
+    position: relative;
+    align-self: end;
+    padding-top: 2.7rem;
+  }
+
+  .avatar {
+    --rx: 0deg;
+    --ry: 0deg;
+    --tx: 0px;
+    --ty: 0px;
+
+    width: 100%;
+    max-width: 540px;
+    margin: auto;
+    position: relative;
+    container-type: inline-size;
+
+    transform-origin: center 58%;
+
+    transform:
+      translate3d(var(--tx), var(--ty), 0)
+      rotateX(var(--rx))
+      rotateY(var(--ry));
+
+    transition: transform .3s cubic-bezier(.2,.7,.25,1);
+  }
+
+  .avatar img {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .avatar:focus-within {
+    transform: none;
+  }
+
+  /* LAPTOP INTERFACE */
+
+  .laptop-menu {
+    position: absolute;
+
+    /* Coordinates for the transparent character image */
+
+    left: 23.7%;
+    top: 58.69%;
+    width: 52%;
+    height: 26%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 6%;
+    padding: 1.8% 2.6%;
+
+    overflow: hidden;
+    background: #fff;
+    border-radius: 1px;
+  }
+
+  .laptop-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5em;
+    flex: 1;
+    min-height: 0;
+    padding: .45em .7em;
+
+    border-radius: clamp(4px, 1.7cqw, 9px);
+    border: 1px solid #ded7d7;
+
+    color: var(--ink);
+    background: white;
+    text-decoration: none;
+
+    font-weight: 700;
+    font-size: clamp(11px, 2.8cqw, 16px);
+    line-height: 1.15;
+
+    transition:
+      background .2s,
+      border-color .2s,
+      box-shadow .2s,
+      color .2s,
+      transform .2s;
+  }
+
+  .laptop-menu .primary {
+    background: var(--wine);
+    border-color: var(--wine);
+    color: white;
+  }
+
+  .laptop-menu a:hover {
+    background: #f6ecee;
+    color: var(--wine);
+    border-color: var(--wine);
+    transform: scale(1.015);
+    box-shadow: 0 3px 12px #56001514;
+  }
+
+  .laptop-menu .primary:hover {
+    background: #740321;
+    color: white;
+  }
+
+  .laptop-menu a:focus-visible {
+    outline: 2px solid #a73457;
+    outline-offset: 1px;
+  }
+
+  .arrow {
+    flex: none;
+  }
+
+  /* MAIN CONTENT */
+
+  main {
+    max-width: 1080px;
+    width: 90%;
+    margin: auto;
+    padding: 4rem 0 6rem;
+  }
+
+  section.content {
+    margin: 0 0 4.8rem;
+  }
+
+  section.content:last-child {
+    margin-bottom: 0;
+  }
+
+  /* CAREER HIGHLIGHTS */
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 4.8rem;
+  }
+
+  .metric {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.5rem;
+    background: white;
+  }
+
+  .metric strong {
+    display: block;
+    color: var(--wine);
+    font-size: 1.7rem;
+    letter-spacing: -.035em;
+    margin: 0 0 .35rem;
+  }
+
+  .metric p {
+    color: var(--muted);
+    font-size: .84rem;
+    margin: 0;
+  }
+
+  h2 {
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    letter-spacing: -.04em;
+    line-height: 1.2;
+    margin: 0 0 1.5rem;
+  }
+
+  /* EXPERIENCE */
+
+  .timeline {
+    border-top: 1px solid var(--line);
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 1.5rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .timeline-row time {
+    color: var(--muted);
+    font-size: .86rem;
+    font-weight: 600;
+  }
+
+  .timeline-row a {
+    text-underline-offset: 3px;
+    font-weight: 700;
+    text-decoration-color: var(--line);
+  }
+
+  .timeline-row a:hover {
+    color: var(--wine);
+    text-decoration-color: var(--wine);
+  }
+
+  /* RESEARCH PROJECTS */
+
+  .project-list,
+  .papers {
+    display: grid;
+    gap: .9rem;
+  }
+
+  .project,
+  .paper {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.65rem 1.8rem;
+
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    justify-content: space-between;
+
+    text-decoration: none;
+    background: white;
+    color: inherit;
+
+    transition:
+      border-color .22s,
+      background .22s,
+      box-shadow .22s;
+  }
+
+  a.project:hover,
+  a.paper:hover {
+    background: #fffbfb;
+    border-color: #56001570;
+    box-shadow: 0 10px 30px #56001508;
+  }
+
+  .context {
+    font-size: .76rem;
+    font-weight: 650;
+    color: var(--muted);
+    margin: 0 0 .4rem;
+  }
+
+  h3 {
+    font-size: 1.17rem;
+    line-height: 1.4;
+    margin: 0 0 .7rem;
+    letter-spacing: -.02em;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+  }
+
+  .tags span {
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: .22rem .55rem;
+    background: #faf8f6;
+    color: var(--muted);
+    font-size: .76rem;
+  }
+
+  .go {
+    display: inline-flex;
+    align-items: center;
+    color: var(--wine);
+    font-size: .83rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  a.project:hover .go,
+  a.paper:hover .go {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .paper p:not(.context) {
+    margin: 0;
+    color: var(--muted);
+    font-size: .85rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .8rem;
+    padding: 2rem 5%;
+    text-align: center;
+  }
+
+  /* SCROLL ANIMATION */
+
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .reveal-ready {
+    transition:
+      opacity .55s ease,
+      transform .55s cubic-bezier(.2,.7,.25,1);
+  }
+
+  .reveal-pending:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 850px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      gap: 0;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
+    .intro {
+      padding: 3rem 0 2rem;
     }
 
-    a:focus-visible { outline: 3px solid #b24160; outline-offset: 4px; }
+    .stage {
+      padding: 0;
+    }
 
+    .avatar {
+      max-width: 475px;
+      transform: none;
+    }
+
+    .metrics {
+      grid-template-columns: 1fr;
+    }
+
+    .project,
+    .paper {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: .75rem;
+      padding: 1.3rem;
+    }
+  }
+
+  @media (max-width: 480px) {
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      padding: 1.35rem 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      gap: 1rem;
+      padding: .9rem 5%;
+      gap: .6rem;
     }
 
     .brand {
-      font-weight: 700;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.88rem;
-      letter-spacing: 0.04em;
-      transition: color 0.15s ease;
-    }
-    .brand:hover { color: var(--burgundy); }
-
-    .nav-links { display: flex; gap: clamp(0.85rem, 3vw, 1.85rem); }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--burgundy);
-      font-weight: 600;
+      font-size: .68rem;
+      max-width: 150px;
+      line-height: 1.3;
     }
 
-    .skip-link {
-      position: fixed;
-      left: 1rem;
-      top: -100px;
-      padding: 0.8rem 1.1rem;
-      background: #ffffff;
-      color: var(--burgundy);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      z-index: 110;
-    }
-    .skip-link:focus { top: 1rem; }
-
-    /* WHITE HERO + FRONT-FACING 3D CHARACTER HOLDING LAPTOP */
-    .hero-3d-section {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 60% 55% at 74% 55%, rgba(86, 0, 21, 0.06), transparent 72%),
-        #ffffff;
-      border-bottom: 1px solid var(--line);
-      padding: clamp(3rem, 6vw, 5rem) 6%;
+    .top-nav {
+      gap: .75rem;
     }
 
-    .hero-3d-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-      align-items: center;
-      gap: clamp(2.5rem, 4.5vw, 4.5rem);
-    }
-
-    .hero-content { position: relative; z-index: 2; }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: #fcf7f8;
-      border: 1px solid rgba(86, 0, 21, 0.18);
-      color: var(--burgundy);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.36rem 0.82rem;
-      border-radius: 999px;
-      margin-bottom: 1.25rem;
-    }
-    .status-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--burgundy);
-      flex: none;
+    .top-nav a {
+      font-size: .76rem;
     }
 
     h1 {
-      font-size: clamp(2.35rem, 3.9vw, 3.35rem);
-      font-weight: 800;
-      line-height: 1.12;
-      margin: 0 0 0.55rem;
-      letter-spacing: -0.035em;
-      color: var(--text);
+      font-size: 2.65rem;
     }
 
-    .role-subtitle {
-      font-size: clamp(0.95rem, 1.4vw, 1.06rem);
-      font-weight: 700;
-      color: var(--burgundy);
-      margin: 0 0 1.4rem;
+    .role {
+      font-size: .95rem;
     }
 
-    .bio {
-      color: var(--text);
-      font-size: 0.98rem;
-      margin: 0 0 1.4rem;
-      max-width: 52ch;
+    .timeline-row {
+      grid-template-columns: 1fr;
+      gap: .25rem;
     }
 
-    .meta-line {
-      display: grid;
-      gap: 0.3rem;
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 1.6rem;
-    }
-    .meta-line strong { color: var(--text); }
-    .meta-line a {
-      color: var(--burgundy);
-      text-decoration: none;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(86, 0, 21, 0.3);
-      overflow-wrap: anywhere;
-    }
-    .meta-line a:hover { border-bottom-color: var(--burgundy); }
-
-    .resume-link {
-      display: inline-flex;
-      gap: 0.65rem;
-      align-items: center;
-      text-decoration: none;
-      color: #ffffff;
-      background: var(--burgundy);
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.8rem 1.25rem;
-      border-radius: 8px;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .resume-link:hover { background: var(--burgundy-hover); transform: translateY(-2px); }
-
-    .holder-stage {
-      perspective: 1400px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 0.75rem 0;
+    .laptop-menu a {
+      font-size: clamp(10px, 3.1cqw, 13px);
     }
 
-    ..holder-rig {--rx: 0deg; --ry: 0deg; position: relative; width: 100%; max-width: 560px; aspect-ratio: 4 / 4.6; border-radius: 24px; overflow: hidden; .holder-rig {background: transparent; border: none; border-radius: 0; box-shadow: none; }
+    main {
+      padding-top: 3rem;
+    }
+  }
 
-    .holder-rig img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
 
-    /* Reference image laptop screen area: adjust top/left/width/height to match your generated PNG */
-    .holder-screen {
-      position: absolute;
-      left: 22.5%;
-      top: 61.5%;
-      width: 55%;
-      height: 25.5%;
-      padding: clamp(8px, 2.2cqw, 18px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: clamp(8px, 2cqw, 14px);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(4px);
-      border-radius: 6px;
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
     }
 
-    .holder-screen a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: clamp(8px, 2cqw, 14px) clamp(10px, 2.6cqw, 18px);
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: clamp(12px, 2.7cqw, 18px);
-      font-weight: 700;
-      line-height: 1.15;
-      border: 1px solid rgba(86, 0, 21, 0.2);
-      background: #ffffff;
-      color: var(--burgundy);
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    .avatar,
+    .reveal-pending {
+      transform: none !important;
+      opacity: 1 !important;
     }
-    .holder-screen a.primary {
-      background: var(--burgundy);
-      color: #ffffff;
-      border-color: var(--burgundy);
-    }
-    .holder-screen a:hover {
-      transform: translateY(-1px);
-      background: var(--surface-hover);
-    }
-    .holder-screen a.primary:hover {
-      background: var(--burgundy-hover);
-    }
-
-    main { max-width: 1080px; margin: 0 auto; padding: 5rem 6% 6.5rem; }
-
-    .impact-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.35rem;
-      margin-bottom: 5.5rem;
-    }
-    .impact-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.65rem 1.85rem;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .impact-num {
-      font-size: 1.9rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: var(--text);
-      display: block;
-      margin-bottom: 0.35rem;
-      transition: color 0.15s ease;
-    }
-    .impact-box:hover .impact-num { color: var(--burgundy); }
-    .impact-desc { font-size: 0.86rem; color: var(--muted); margin: 0; }
-
-    .section-block { margin-bottom: 5.5rem; scroll-margin-top: 100px; }
-    .section-block:last-child { margin-bottom: 0; }
-    .section-head { margin-bottom: 1.85rem; }
-    .section-eyebrow {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-    }
-    .section-head h2 {
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0;
-      line-height: 1.2;
-      color: var(--text);
-    }
-
-    .timeline-list {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 0.5rem 2rem;
-    }
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 1.5rem;
-      align-items: baseline;
-      padding: 1.15rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .timeline-item:last-child { border-bottom: none; }
-    .timeline-period {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      transition: color 0.15s ease;
-    }
-    .timeline-item:hover .timeline-period { color: var(--burgundy); }
-    .timeline-role { font-size: 0.96rem; color: var(--text); font-weight: 500; }
-    .timeline-role a {
-      color: var(--text);
-      font-weight: 700;
-      text-decoration: none;
-      border-bottom: 1px solid var(--line);
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .timeline-role a:hover { color: var(--burgundy); border-bottom-color: var(--burgundy); }
-
-    .project-cards { display: grid; gap: 1.2rem; }
-    .card {
-      display: grid;
-      grid-template-columns: 56px 1fr auto;
-      gap: 1.5rem;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 1.8rem 2.2rem;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
-    }
-    .card:hover { transform: translateY(-2px); background: var(--surface-hover); border-color: var(--burgundy); }
-    .card-index { font-size: 1.35rem; font-weight: 700; color: var(--muted); line-height: 1; letter-spacing: -0.02em; transition: color 0.15s; }
-    .card:hover .card-index, .card:hover .card-arrow { color: var(--burgundy); }
-    .card-context { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem; }
-    .card-title { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 0.85rem; line-height: 1.35; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .tag {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--muted);
-      background: #faf9f7;
-      border: 1px solid var(--line);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .card:hover .tag { border-color: rgba(86, 0, 21, 0.25); color: var(--text); }
-    .card-arrow { font-size: 0.86rem; font-weight: 600; color: var(--muted); white-space: nowrap; transition: color 0.15s; }
-
-    .writing-list { display: grid; gap: 1.05rem; }
-    .writing-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.7rem 2.05rem;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.2s, transform 0.2s, background 0.2s;
-    }
-    a.writing-item:hover { border-color: var(--burgundy); background: var(--surface-hover); transform: translateY(-2px); }
-    a.writing-item:hover .card-arrow { color: var(--burgundy); }
-    .writing-meta { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.45rem; flex-wrap: wrap; }
-    .badge-progress, .badge-article {
-      background: #f7f6f3;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      transition: color 0.15s, border-color 0.15s, background 0.15s;
-    }
-    .writing-item:hover .badge-progress, .writing-item:hover .badge-article {
-      color: var(--burgundy);
-      border-color: rgba(86, 0, 21, 0.28);
-      background: #ffffff;
-    }
-    .writing-venue { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
-    .writing-title { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.35rem; line-height: 1.4; }
-    .writing-desc { font-size: 0.9rem; color: var(--muted); margin: 0; max-width: 68ch; }
-
-    footer {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 2.5rem 6% 3.5rem;
-      border-top: 1px solid var(--line);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    @media (max-width: 980px) {
-      .hero-3d-inner { grid-template-columns: 1fr; gap: 2.25rem; }
-      .holder-rig { transform: none; max-width: 480px; }
-    }
-
-    @media (max-width: 860px) {
-      .impact-strip { grid-template-columns: 1fr; }
-      .timeline-item { grid-template-columns: 1fr; gap: 0.3rem; }
-      .card { grid-template-columns: 1fr; gap: 0.85rem; padding: 1.5rem; }
-      .writing-item { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .holder-rig, .resume-link, .card, .writing-item, .holder-screen a { transition: none; transform: none; }
-    }
-  </style>
+  }
+</style>
 </head>
+
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header>
-    <a class="brand" href="index.html">JEE WON (MAYA) CHANG</a>
-    <nav class="nav-links" aria-label="Primary Navigation">
-      <a class="active" href="index.html" aria-current="page">Home</a>
-      <a href="about.html">About</a>
-      <a href="resume.html">Resume</a>
-    </nav>
-  </header>
+<a class="skip" href="#main-content">
+  Skip to main content
+</a>
 
-  <section class="hero-3d-section" aria-label="Introduction">
-    <div class="hero-3d-inner">
-      <div class="hero-content">
-        <div class="status-pill">M.S. Human Factors &amp; Ergonomics @ SJSU</div>
-        <h1>Jee won (Maya) Chang</h1>
-        <p class="role-subtitle">Graduate Research Assistant / UX Researcher</p>
-        <p class="bio">
-          I’m a mixed-methods UX researcher bridging human factors engineering, large-scale UX research operations, and global B2B operations. I specialize in turning complex behavioral data and multi-stakeholder workflows into clear, evidence-based decisions that elevate both product usability and business strategy.
-        </p>
-        <div class="meta-line">
-          <span><strong>Email:</strong> <a href="mailto:mayachang33@gmail.com">mayachang33@gmail.com</a></span>
-          <span><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/jee-won-maya-chang-9383b0236" target="_blank" rel="noopener noreferrer">Jee won (Maya) Chang</a></span>
-          <span><strong>Location:</strong> San Francisco Bay Area, CA</span>
-        </div>
-        <a class="resume-link" href="resume.html">View Resume <span aria-hidden="true">↗</span></a>
+<!-- HEADER -->
+
+<header>
+  <a class="brand" href="index.html">
+    JEE WON (MAYA) CHANG
+  </a>
+
+  <nav class="top-nav" aria-label="Primary navigation">
+    <a class="active" href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="resume.html">Resume</a>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" aria-label="Introduction">
+
+  <div class="hero-inner">
+
+    <div class="intro">
+
+      <p class="degree">
+        M.S. Human Factors &amp; Ergonomics @ SJSU
+      </p>
+
+      <h1>
+        Jee won<br>
+        (Maya) Chang
+      </h1>
+
+      <p class="role">
+        Graduate Research Assistant / UX Researcher
+      </p>
+
+      <p class="bio">
+        I’m a mixed-methods UX researcher bridging human
+        factors engineering, large-scale UX research operations,
+        and global B2B operations. I specialize in turning
+        complex behavioral data and multi-stakeholder workflows
+        into clear, evidence-based decisions that elevate both
+        product usability and business strategy.
+      </p>
+
+      <div class="contacts">
+
+        <a href="mailto:mayachang33@gmail.com">
+          Email ↗
+        </a>
+
+        <!-- Replace with your actual LinkedIn profile URL -->
+
+        <a href="https://www.linkedin.com"
+           target="_blank"
+           rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+
       </div>
 
-      <div class="holder-stage" id="holderStage">
-        <div class="holder-rig" id="holderRig">
-          <img src="maya-holding-laptop.png" alt="3D character of Maya holding an open laptop in front of her" fetchpriority="high" />
-          <nav class="holder-screen" aria-label="Explore my portfolio">
-            <a class="primary" href="#research-projects">
-              <span>Explore Research Projects</span>
-              <span aria-hidden="true">↘</span>
-            </a>
-            <a href="#writing">
-              <span>Explore Papers &amp; Articles</span>
-              <span aria-hidden="true">↘</span>
-            </a>
-          </nav>
-        </div>
-      </div>
+      <p class="location">
+        San Francisco Bay Area, CA
+      </p>
+
+      <a class="resume" href="resume.html">
+        View Resume
+        <span aria-hidden="true">↗</span>
+      </a>
+
     </div>
+
+    <!-- INTERACTIVE CHARACTER -->
+
+    <div class="stage" id="stage">
+
+      <div class="avatar" id="avatar">
+
+        <img
+          src="maya-character-transparent.png"
+          alt="3D character of Maya holding a silver laptop"
+          width="1199"
+          height="1312"
+          fetchpriority="high"
+        >
+
+        <!-- CLICKABLE LAPTOP SCREEN -->
+
+        <nav class="laptop-menu" aria-label="Explore my work">
+
+          <a class="primary" href="#research-projects">
+            Explore Research Projects
+            <span class="arrow" aria-hidden="true">↘</span>
+          </a>
+
+          <a href="#writing">
+            Papers &amp; Articles
+            <span class="arrow" aria-hidden="true">↘</span>
+          </a>
+
+        </nav>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- MAIN CONTENT -->
+
+<main id="main-content">
+
+  <section class="metrics" aria-label="Career highlights">
+
+    <div class="metric">
+      <strong>1,000+</strong>
+      <p>
+        Research participants engaged across end-to-end
+        UX studies in IT, finance, and telecom
+      </p>
+    </div>
+
+    <div class="metric">
+      <strong>7 Startups</strong>
+      <p>
+        Product-market fit validations &amp; founder mentoring
+        in partnership with National University
+      </p>
+    </div>
+
+    <div class="metric">
+      <strong>$250M+</strong>
+      <p>
+        Global B2B display operations managed with
+        99%+ on-time delivery precision
+      </p>
+    </div>
+
   </section>
 
-  <main id="main-content">
-    <section class="impact-strip" aria-label="Career Highlights">
-      <div class="impact-box">
-        <span class="impact-num">1,000+</span>
-        <p class="impact-desc">Research participants engaged across end-to-end UX studies in IT, finance, and telecom</p>
-      </div>
-      <div class="impact-box">
-        <span class="impact-num">7 Startups</span>
-        <p class="impact-desc">Product-market fit validations &amp; founder mentoring in partnership with National University</p>
-      </div>
-      <div class="impact-box">
-        <span class="impact-num">$250M+</span>
-        <p class="impact-desc">Global B2B display operations managed with 99%+ on-time delivery precision</p>
-      </div>
-    </section>
+  <!-- EXPERIENCE -->
 
-    <section class="section-block" aria-label="Experience Timeline">
-      <div class="section-head">
-        <div class="section-eyebrow">Trajectory</div>
-        <h2>Experience</h2>
-      </div>
-      <div class="timeline-list">
-        <div class="timeline-item">
-          <span class="timeline-period">2026 - Present</span>
-          <span class="timeline-role">Graduate Research Assistant @ <a href="https://www.sjsu.edu" target="_blank" rel="noopener noreferrer">SJSU</a></span>
-        </div>
-        <div class="timeline-item">
-          <span class="timeline-period">2025 - 2026</span>
-          <span class="timeline-role">UX Research &amp; Operation Manager @ <a href="https://dbdlab.io" target="_blank" rel="noopener noreferrer">DBDLAB</a></span>
-        </div>
-        <div class="timeline-item">
-          <span class="timeline-period">2024</span>
-          <span class="timeline-role">UX Research Intern @ <a href="https://www.hrc.co.kr" target="_blank" rel="noopener noreferrer">Hankook Research</a></span>
-        </div>
-        <div class="timeline-item">
-          <span class="timeline-period">2023 - 2024</span>
-          <span class="timeline-role">Sales Operation Specialist @ <a href="https://www.lgdisplay.com" target="_blank" rel="noopener noreferrer">LG Display</a></span>
-        </div>
-        <div class="timeline-item">
-          <span class="timeline-period">2022</span>
-          <span class="timeline-role">Undergraduate Research Assistant @ <a href="https://www.ucdavis.edu" target="_blank" rel="noopener noreferrer">UCDavis</a></span>
-        </div>
-      </div>
-    </section>
+  <section class="content" id="experience">
 
-    <section id="research-projects" class="section-block">
-      <div class="section-head">
-        <div class="section-eyebrow">Selected Work</div>
-        <h2>Research Projects</h2>
-      </div>
-      <div class="project-cards">
-        <a class="card" href="duolingo-redesign-research.html">
-          <span class="card-index">01</span>
-          <div>
-            <div class="card-context">San Jose State University · 2026</div>
-            <h3 class="card-title">Duolingo Redesign Research</h3>
-            <div class="tag-row">
-              <span class="tag">Heuristic Evaluation</span>
-              <span class="tag">User Interviews</span>
-              <span class="tag">Icon Recognition</span>
-              <span class="tag">Figma Redesign</span>
-            </div>
-          </div>
-          <span class="card-arrow">View Project →</span>
-        </a>
-        <a class="card" href="project-pmf.html">
-          <span class="card-index">02</span>
-          <div>
-            <div class="card-context">DBDLAB · 2025</div>
-            <h3 class="card-title">Startup Early Product Market Fit Research</h3>
-            <div class="tag-row">
-              <span class="tag">Mixed-Methods UX Research</span>
-              <span class="tag">Founder Mentoring</span>
-              <span class="tag">Product Pivot &amp; GTM Strategy</span>
-            </div>
-          </div>
-          <span class="card-arrow">View Project →</span>
-        </a>
-        <a class="card" href="project-bixby.html">
-          <span class="card-index">03</span>
-          <div>
-            <div class="card-context">Hankook Research × Samsung Electronics · 2024</div>
-            <h3 class="card-title">Samsung Bixby (Siri Equivalent AI Agent) Research</h3>
-            <div class="tag-row">
-              <span class="tag">Global Expert IDIs</span>
-              <span class="tag">Human-AI Interaction</span>
-              <span class="tag">Strategic Roadmap Synthesis</span>
-            </div>
-          </div>
-          <span class="card-arrow">View Project →</span>
-        </a>
-        <a class="card" href="project-esim.html">
-          <span class="card-index">04</span>
-          <div>
-            <div class="card-context">Hankook Research × SK Telecom · 2024</div>
-            <h3 class="card-title">eSIM Adoption &amp; User Behavior Research</h3>
-            <div class="tag-row">
-              <span class="tag">User Behavior Research</span>
-              <span class="tag">Onboarding Journey</span>
-              <span class="tag">Telecom UX</span>
-            </div>
-          </div>
-          <span class="card-arrow">View Project →</span>
-        </a>
-      </div>
-    </section>
+    <h2>Experience</h2>
 
-    <section id="writing" class="section-block">
-      <div class="section-head">
-        <div class="section-eyebrow">Publications &amp; Writing</div>
-        <h2>Research Papers &amp; Articles</h2>
+    <div class="timeline">
+
+      <div class="timeline-row">
+        <time>2026 – Present</time>
+        <span>
+          Graduate Research Assistant @
+          <a href="https://www.sjsu.edu"
+             target="_blank"
+             rel="noopener noreferrer">SJSU</a>
+        </span>
       </div>
-      <div class="writing-list">
-        <div class="writing-item">
-          <div>
-            <div class="writing-meta">
-              <span class="badge-progress">Paper · In Progress</span>
-              <span class="writing-venue">San Jose State University · Human Factors Engineering</span>
-            </div>
-            <h3 class="writing-title">Evidence Synthesis &amp; Research Trends in Human Factors Engineering: A Scoping Review &amp; Bibliometric Analysis</h3>
-            <p class="writing-desc">Examining how systematic and scoping review methodologies are applied in Human Factors Engineering and mapping HFE research trends to support reproducible evidence synthesis.</p>
+
+      <div class="timeline-row">
+        <time>2025 – 2026</time>
+        <span>
+          UX Research &amp; Operation Manager @
+          <a href="https://dbdlab.io"
+             target="_blank"
+             rel="noopener noreferrer">DBDLAB</a>
+        </span>
+      </div>
+
+      <div class="timeline-row">
+        <time>2024</time>
+        <span>
+          UX Research Intern @
+          <a href="https://www.hrc.co.kr"
+             target="_blank"
+             rel="noopener noreferrer">Hankook Research</a>
+        </span>
+      </div>
+
+      <div class="timeline-row">
+        <time>2023 – 2024</time>
+        <span>
+          Sales Operation Specialist @
+          <a href="https://www.lgdisplay.com"
+             target="_blank"
+             rel="noopener noreferrer">LG Display</a>
+        </span>
+      </div>
+
+      <div class="timeline-row">
+        <time>2022</time>
+        <span>
+          Undergraduate Research Assistant @
+          <a href="https://www.ucdavis.edu"
+             target="_blank"
+             rel="noopener noreferrer">UC Davis</a>
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- RESEARCH PROJECTS -->
+
+  <section class="content" id="research-projects">
+
+    <h2>Research Projects</h2>
+
+    <div class="project-list">
+
+      <a class="project" href="duolingo-redesign-research.html">
+
+        <div>
+
+          <p class="context">
+            San Jose State University · 2026
+          </p>
+
+          <h3>Duolingo Redesign Research</h3>
+
+          <div class="tags">
+            <span>Heuristic Evaluation</span>
+            <span>User Interviews</span>
+            <span>Icon Recognition</span>
+            <span>Figma Redesign</span>
           </div>
-          <span class="card-arrow">2026 – Present</span>
+
         </div>
 
-        <a class="writing-item" href="https://blog.userspoon.com/blog-post/ux-studio-seoul" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="writing-meta">
-              <span class="badge-article">Article</span>
-              <span class="writing-venue">Userspoon / DBDLAB Blog · January 2026</span>
-            </div>
-            <h3 class="writing-title">Hyundai UX Studio Seoul: Validating Mobility UX Through User Participation</h3>
-            <p class="writing-desc">Reflections on Hyundai Motor Group’s UX research space, covering driving-simulation A/B tests, SDV testbeds, Gleo AI interaction, and participatory user research.</p>
+        <span class="go">View Project →</span>
+
+      </a>
+
+      <a class="project" href="project-pmf.html">
+
+        <div>
+
+          <p class="context">DBDLAB · 2025</p>
+
+          <h3>
+            Startup Early Product Market Fit Research
+          </h3>
+
+          <div class="tags">
+            <span>Mixed-Methods UX Research</span>
+            <span>Founder Mentoring</span>
+            <span>Product Pivot &amp; GTM Strategy</span>
           </div>
-          <span class="card-arrow">Read Article ↗</span>
-        </a>
 
-        <a class="writing-item" href="https://blog.userspoon.com/blog-post/tmc-25-review" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="writing-meta">
-              <span class="badge-article">Article</span>
-              <span class="writing-venue">Userspoon / DBDLAB Blog · July 2025</span>
-            </div>
-            <h3 class="writing-title">Toss Makers Conference 2025: Key Takeaways on Mobile Banking UX</h3>
-            <p class="writing-desc">Reflections from a Research Operations Manager on quantifying navigation UX (EVR and TNS), field usability testing, and aligning product teams around user evidence.</p>
+        </div>
+
+        <span class="go">View Project →</span>
+
+      </a>
+
+      <a class="project" href="project-bixby.html">
+
+        <div>
+
+          <p class="context">
+            Hankook Research × Samsung Electronics · 2024
+          </p>
+
+          <h3>
+            Samsung Bixby (Siri Equivalent AI Agent) Research
+          </h3>
+
+          <div class="tags">
+            <span>Global Expert IDIs</span>
+            <span>Human-AI Interaction</span>
+            <span>Strategic Roadmap Synthesis</span>
           </div>
-          <span class="card-arrow">Read Article ↗</span>
-        </a>
-      </div>
-    </section>
-  </main>
 
-  <footer>
-    <span>© 2026 Jee won (Maya) Chang. All rights reserved.</span>
-  </footer>
+        </div>
 
-  <script>
-    const stage = document.getElementById("holderStage");
-    const rig = document.getElementById("holderRig");
-    const motion = window.matchMedia(
-      "(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 981px)"
+        <span class="go">View Project →</span>
+
+      </a>
+
+      <a class="project" href="project-esim.html">
+
+        <div>
+
+          <p class="context">
+            Hankook Research × SK Telecom · 2024
+          </p>
+
+          <h3>
+            eSIM Adoption &amp; User Behavior Research
+          </h3>
+
+          <div class="tags">
+            <span>User Behavior Research</span>
+            <span>Onboarding Journey</span>
+            <span>Telecom UX</span>
+          </div>
+
+        </div>
+
+        <span class="go">View Project →</span>
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- RESEARCH PAPERS & ARTICLES -->
+
+  <section class="content" id="writing">
+
+    <h2>Research Papers &amp; Articles</h2>
+
+    <div class="papers">
+
+      <article class="paper">
+
+        <div>
+
+          <p class="context">
+            Paper · In Progress · San Jose State University ·
+            Human Factors Engineering
+          </p>
+
+          <h3>
+            Evidence Synthesis &amp; Research Trends in
+            Human Factors Engineering: A Scoping Review
+            &amp; Bibliometric Analysis
+          </h3>
+
+          <p>
+            Examining how systematic and scoping review
+            methodologies are applied in Human Factors
+            Engineering and mapping HFE research trends
+            to support reproducible evidence synthesis.
+          </p>
+
+        </div>
+
+        <span class="go">2026 – Present</span>
+
+      </article>
+
+      <a class="paper"
+         href="https://dbdlab.io"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <div>
+
+          <p class="context">
+            Article · DBDLAB Blog · January 2026
+          </p>
+
+          <h3>
+            Hyundai UX Studio Seoul: Validating Mobility UX
+            Through User Participation
+          </h3>
+
+          <p>
+            Reflections on Hyundai Motor Group’s UX research
+            space, covering driving-simulation A/B tests,
+            SDV testbeds, Gleo AI interaction, and
+            participatory user research.
+          </p>
+
+        </div>
+
+        <span class="go">Read Article ↗</span>
+
+      </a>
+
+      <a class="paper"
+         href="https://dbdlab.io"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <div>
+
+          <p class="context">
+            Article · DBDLAB Blog · July 2025
+          </p>
+
+          <h3>
+            Toss Makers Conference 2025:
+            Key Takeaways on Mobile Banking UX
+          </h3>
+
+          <p>
+            Reflections from a Research Operations Manager
+            on quantifying navigation UX (EVR and TNS),
+            field usability testing, and aligning product
+            teams around user evidence.
+          </p>
+
+        </div>
+
+        <span class="go">Read Article ↗</span>
+
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Jee won (Maya) Chang. All rights reserved.
+</footer>
+
+<!-- JAVASCRIPT: 3D CHARACTER INTERACTION -->
+
+<script>
+
+  const stage = document.getElementById('stage');
+  const avatar = document.getElementById('avatar');
+  const menu = avatar.querySelector('.laptop-menu');
+
+  const motion = matchMedia(
+    '(prefers-reduced-motion: no-preference) and ' +
+    '(hover: hover) and (pointer: fine) and ' +
+    '(min-width: 851px)'
+  );
+
+  function reset() {
+    for (const p of ['--rx', '--ry', '--tx', '--ty']) {
+      avatar.style.removeProperty(p);
+    }
+  }
+
+  stage.addEventListener('pointermove', e => {
+
+    if (
+      !motion.matches ||
+      menu.contains(e.target) ||
+      avatar.contains(document.activeElement)
+    ) {
+      return;
+    }
+
+    const r = stage.getBoundingClientRect();
+
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+
+    avatar.style.setProperty(
+      '--rx', (-y * 8).toFixed(2) + 'deg'
     );
 
-    if (stage && rig) {
-      stage.addEventListener("pointermove", (event) => {
-        if (!motion.matches || event.target.closest(".holder-screen") || rig.contains(document.activeElement)) return;
-        const bounds = stage.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        rig.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
-        rig.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
-      });
+    avatar.style.setProperty(
+      '--ry', (x * 12).toFixed(2) + 'deg'
+    );
 
-      stage.addEventListener("pointerleave", () => {
-        rig.style.setProperty("--ry", "0deg");
-        rig.style.setProperty("--rx", "0deg");
-      });
+    avatar.style.setProperty(
+      '--tx', (x * 7).toFixed(2) + 'px'
+    );
+
+    avatar.style.setProperty(
+      '--ty', (y * 5).toFixed(2) + 'px'
+    );
+
+  });
+
+  stage.addEventListener('pointerleave', reset);
+  avatar.addEventListener('focusin', reset);
+  motion.addEventListener('change', reset);
+
+  /* SCROLL REVEAL ANIMATION */
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if ('IntersectionObserver' in window && !reduce.matches) {
+
+    const items = document.querySelectorAll(
+      '.metric, .timeline-row, .project, .paper'
+    );
+
+    const observer = new IntersectionObserver(entries => {
+
+      for (const entry of entries) {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.remove('reveal-pending');
+          observer.unobserve(entry.target);
+
+        }
+
+      }
+
+    }, { threshold: .12 });
+
+    for (const item of items) {
+
+      if (item.getBoundingClientRect().top > innerHeight) {
+
+        item.classList.add('reveal-ready', 'reveal-pending');
+        observer.observe(item);
+
+      }
+
     }
-  </script>
+
+    reduce.addEventListener('change', () => {
+
+      if (reduce.matches) {
+
+        observer.disconnect();
+
+        for (const item of items) {
+          item.classList.remove('reveal-pending');
+        }
+
+      }
+
+    });
+
+  }
+
+</script>
+
 </body>
 </html>
