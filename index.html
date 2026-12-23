@@ -83,28 +83,28 @@
     }
     .skip-link:focus { top: 1rem; }
 
-    /* WHITE 3D LAPTOP HERO */
+    /* WHITE HERO + FRONT-FACING 3D CHARACTER HOLDING LAPTOP */
     .hero-3d-section {
       position: relative;
       isolation: isolate;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 64% 58% at 72% 52%, rgba(86, 0, 21, 0.07), transparent 72%),
+        radial-gradient(ellipse 60% 55% at 74% 55%, rgba(86, 0, 21, 0.06), transparent 72%),
         #ffffff;
       border-bottom: 1px solid var(--line);
-      padding: clamp(3rem, 6vw, 5.25rem) 6%;
+      padding: clamp(3rem, 6vw, 5rem) 6%;
     }
 
     .hero-3d-inner {
-      max-width: 1240px;
+      max-width: 1220px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.38fr);
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
       align-items: center;
       gap: clamp(2.5rem, 4.5vw, 4.5rem);
     }
 
-    .hero-content { position: relative; z-index: 2; padding: 0.75rem 0; }
+    .hero-content { position: relative; z-index: 2; }
 
     .status-pill {
       display: inline-flex;
@@ -148,7 +148,7 @@
       color: var(--text);
       font-size: 0.98rem;
       margin: 0 0 1.4rem;
-      max-width: 50ch;
+      max-width: 52ch;
     }
 
     .meta-line {
@@ -183,144 +183,87 @@
     }
     .resume-link:hover { background: var(--burgundy-hover); transform: translateY(-2px); }
 
-    /* LARGE 3D LAPTOP + CHARACTER HOLDING IT */
-    .laptop-stage {
-      perspective: 1800px;
-      position: relative;
-      padding: 1.25rem 1rem 2.75rem;
-      min-width: 0;
+    .holder-stage {
+      perspective: 1400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.75rem 0;
     }
 
-    .laptop-rig {
-      --rx: 8deg;
-      --ry: -12deg;
-      --pz: 0px;
+    .holder-rig {
+      --rx: 0deg;
+      --ry: 0deg;
       position: relative;
       width: 100%;
-      max-width: 780px;
-      margin: 0 auto;
-      transform-style: preserve-3d;
-      transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--pz));
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 560px;
+      aspect-ratio: 4 / 4.6;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #f7f5f0;
+      border: 1px solid var(--line);
+      box-shadow: 0 26px 60px rgba(22, 22, 21, 0.12);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       container-type: inline-size;
     }
 
-    .laptop-lid {
-      position: relative;
-      background: linear-gradient(155deg, #2d313c 0%, #171920 58%, #0e1015 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 22px 22px 8px 8px;
-      padding: 16px 16px 20px;
-      box-shadow:
-        0 28px 65px rgba(22, 22, 21, 0.24),
-        0 8px 20px rgba(86, 0, 21, 0.1);
-    }
-
-    .laptop-camera {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #484f60;
-      margin: 0 auto 10px;
-    }
-
-    .laptop-display {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      border-radius: 12px;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 78% 22%, rgba(164, 34, 68, 0.42), transparent 55%),
-        linear-gradient(145deg, #171820 0%, #0d0e12 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      align-items: stretch;
-    }
-
-    .screen-nav {
+    .holder-rig img {
       width: 100%;
-      padding: clamp(22px, 4.5cqw, 48px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: clamp(14px, 2.6cqw, 24px);
-      z-index: 2;
-    }
-
-    .screen-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: clamp(16px, 2.8cqw, 26px) clamp(18px, 3.2cqw, 30px);
-      border-radius: 14px;
-      text-decoration: none;
-      font-size: clamp(15px, 2.6cqw, 24px);
-      font-weight: 700;
-      line-height: 1.2;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-    .screen-link.primary {
-      background: #ffffff;
-      color: var(--burgundy);
-      border-color: #ffffff;
-    }
-    .screen-link:hover {
-      transform: translateX(4px);
-      background: #78122b;
-      border-color: #ffd0da;
-    }
-    .screen-link.primary:hover {
-      background: #fcf7f8;
-    }
-
-    .laptop-hinge {
-      height: 10px;
-      margin: 0 -6px;
-      background: linear-gradient(90deg, #1b1e25, #5d6475 50%, #1b1e25);
-      border-radius: 0 0 4px 4px;
-    }
-
-    .laptop-base {
-      position: relative;
-      height: 22px;
-      margin: 0 -38px;
-      border-radius: 2px 2px 18px 18px;
-      background: linear-gradient(180deg, #d7dae0 0%, #aeb4bf 58%, #888f9c 100%);
-      box-shadow:
-        0 26px 46px rgba(22, 22, 21, 0.22),
-        inset 0 2px 3px rgba(255, 255, 255, 0.85);
-    }
-    .laptop-notch {
-      width: 110px;
-      height: 7px;
-      margin: 0 auto;
-      border-radius: 0 0 8px 8px;
-      background: rgba(22, 22, 21, 0.24);
-    }
-
-    /* Character holding/anchoring the laptop from the front edge */
-    .laptop-holder {
-      position: relative;
-      z-index: 4;
-      width: min(290px, 44%);
-      margin: -34px auto 0;
-      transform: translateZ(48px);
-      pointer-events: none;
-    }
-    .laptop-holder img {
-      width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
       display: block;
-      filter: drop-shadow(0 18px 28px rgba(22, 22, 21, 0.26));
       user-select: none;
       -webkit-user-drag: none;
     }
 
-    /* MAIN CONTENT */
+    /* Reference image laptop screen area: adjust top/left/width/height to match your generated PNG */
+    .holder-screen {
+      position: absolute;
+      left: 22.5%;
+      top: 61.5%;
+      width: 55%;
+      height: 25.5%;
+      padding: clamp(8px, 2.2cqw, 18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(8px, 2cqw, 14px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+      border-radius: 6px;
+    }
+
+    .holder-screen a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: clamp(8px, 2cqw, 14px) clamp(10px, 2.6cqw, 18px);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: clamp(12px, 2.7cqw, 18px);
+      font-weight: 700;
+      line-height: 1.15;
+      border: 1px solid rgba(86, 0, 21, 0.2);
+      background: #ffffff;
+      color: var(--burgundy);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .holder-screen a.primary {
+      background: var(--burgundy);
+      color: #ffffff;
+      border-color: var(--burgundy);
+    }
+    .holder-screen a:hover {
+      transform: translateY(-1px);
+      background: var(--surface-hover);
+    }
+    .holder-screen a.primary:hover {
+      background: var(--burgundy-hover);
+    }
+
     main { max-width: 1080px; margin: 0 auto; padding: 5rem 6% 6.5rem; }
 
     .impact-strip {
@@ -483,9 +426,8 @@
     }
 
     @media (max-width: 980px) {
-      .hero-3d-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .laptop-rig { transform: none; max-width: 720px; }
-      .laptop-base { margin: 0 -16px; }
+      .hero-3d-inner { grid-template-columns: 1fr; gap: 2.25rem; }
+      .holder-rig { transform: none; max-width: 480px; }
     }
 
     @media (max-width: 860px) {
@@ -497,7 +439,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .laptop-rig, .resume-link, .card, .writing-item, .screen-link { transition: none; transform: none; }
+      .holder-rig, .resume-link, .card, .writing-item, .holder-screen a { transition: none; transform: none; }
     }
   </style>
 </head>
@@ -530,30 +472,19 @@
         <a class="resume-link" href="resume.html">View Resume <span aria-hidden="true">↗</span></a>
       </div>
 
-      <div class="laptop-stage" id="laptopStage">
-        <div class="laptop-rig" id="laptopRig">
-          <div class="laptop-lid">
-            <div class="laptop-camera" aria-hidden="true"></div>
-            <div class="laptop-display">
-              <nav class="screen-nav" aria-label="Explore my portfolio">
-                <a class="screen-link primary" href="#research-projects">
-                  <span>Explore Research Projects</span>
-                  <span aria-hidden="true">↘</span>
-                </a>
-                <a class="screen-link" href="#writing">
-                  <span>Explore Papers &amp; Articles</span>
-                  <span aria-hidden="true">↘</span>
-                </a>
-              </nav>
-            </div>
-          </div>
-          <div class="laptop-hinge" aria-hidden="true"></div>
-          <div class="laptop-base" aria-hidden="true">
-            <div class="laptop-notch"></div>
-          </div>
-          <div class="laptop-holder" aria-hidden="true">
-            <img src="maya-3d-character.png" alt="" width="1199" height="1312" fetchpriority="high" />
-          </div>
+      <div class="holder-stage" id="holderStage">
+        <div class="holder-rig" id="holderRig">
+          <img src="maya-holding-laptop.png" alt="3D character of Maya holding an open laptop in front of her" fetchpriority="high" />
+          <nav class="holder-screen" aria-label="Explore my portfolio">
+            <a class="primary" href="#research-projects">
+              <span>Explore Research Projects</span>
+              <span aria-hidden="true">↘</span>
+            </a>
+            <a href="#writing">
+              <span>Explore Papers &amp; Articles</span>
+              <span aria-hidden="true">↘</span>
+            </a>
+          </nav>
         </div>
       </div>
     </div>
@@ -716,33 +647,26 @@
   </footer>
 
   <script>
-    const stage = document.getElementById("laptopStage");
-    const rig = document.getElementById("laptopRig");
+    const stage = document.getElementById("holderStage");
+    const rig = document.getElementById("holderRig");
     const motion = window.matchMedia(
       "(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 981px)"
     );
 
-    function resetTilt() {
-      if (!rig) return;
-      rig.style.setProperty("--rx", "8deg");
-      rig.style.setProperty("--ry", "-12deg");
-      rig.style.setProperty("--pz", "0px");
-    }
-
     if (stage && rig) {
       stage.addEventListener("pointermove", (event) => {
-        if (!motion.matches || event.target.closest(".screen-nav") || rig.contains(document.activeElement)) return;
+        if (!motion.matches || event.target.closest(".holder-screen") || rig.contains(document.activeElement)) return;
         const bounds = stage.getBoundingClientRect();
         const x = (event.clientX - bounds.left) / bounds.width - 0.5;
         const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        rig.style.setProperty("--ry", `${(-12 + x * 18).toFixed(2)}deg`);
-        rig.style.setProperty("--rx", `${(8 - y * 12).toFixed(2)}deg`);
-        rig.style.setProperty("--pz", "20px");
+        rig.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+        rig.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
       });
 
-      stage.addEventListener("pointerleave", resetTilt);
-      rig.addEventListener("focusin", resetTilt);
-      motion.addEventListener("change", resetTilt);
+      stage.addEventListener("pointerleave", () => {
+        rig.style.setProperty("--ry", "0deg");
+        rig.style.setProperty("--rx", "0deg");
+      });
     }
   </script>
 </body>
